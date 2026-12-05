@@ -222,6 +222,32 @@
       pointer-events: none;
       animation: snowFootprintFade 7s ease-out forwards;
     }
+    @keyframes reindeerPleadBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-2.5px) rotate(-2deg); }
+      50% { transform: translateY(0) rotate(1.5deg); }
+      75% { transform: translateY(-1.8px) rotate(-1.5deg); }
+    }
+    @keyframes reindeerTeardropFall {
+      0%   { transform: translateY(0) scale(0.8); opacity: 0.95; }
+      75%  { opacity: 0.9; }
+      100% { transform: translateY(9px) scale(1.1); opacity: 0; }
+    }
+    @keyframes guiltBubblePop {
+      0%   { transform: translateY(8px) scale(0.82); opacity: 0; }
+      65%  { transform: translateY(-2px) scale(1.03); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .reindeer-plead-anim {
+      transform-origin: center bottom;
+      animation: reindeerPleadBounce 1.15s ease-in-out infinite;
+    }
+    .reindeer-teardrop {
+      animation: reindeerTeardropFall 1.35s ease-in infinite;
+    }
+    .reindeer-guilt-bubble {
+      animation: guiltBubblePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
     .ornament-node:active {
       cursor: grabbing;
     }
@@ -5652,12 +5678,173 @@
     // -------------------------------------------------------------------------
     // (B) 🦌 LIVING LITTLE REINDEER COMPANION BESIDE THE CHRISTMAS TREE
     // -------------------------------------------------------------------------
+    const REINDEER_GUILT_INTERVAL_MS = 60 * 60 * 1000; // Every 1 hour when ornaments < 5
+    const REINDEER_GUILT_OFFSET_MS = 15 * 60 * 1000;   // Fires at HH:15 so it never clashes with :00/:30 sleigh show
+    let reindeerPleaTimeoutId = null;
+    let lastGuiltLineIdx = -1;
+    state.lastReindeerGuiltSlot = Math.floor((Date.now() - REINDEER_GUILT_OFFSET_MS) / REINDEER_GUILT_INTERVAL_MS);
+
+    // 🦌 Cute Pleading Baby-Reindeer Cry ("嗚咿～ 嗚～") + Tiny Collar Jingle Bell
+    function playCuteReindeerPleaSound() {
+      const ctx = getOrCreateAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + 0.04;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.62, now);
+        master.connect(ctx.destination);
+
+        // Two adorable pleading fawn whimper-bleats ("嗚咿～ ... 嗚～")
+        const cries = [
+          { start: 0.0,  dur: 0.52, fStart: 540, fPeak: 760, fEnd: 460, vol: 0.22 },
+          { start: 0.72, dur: 0.68, fStart: 580, fPeak: 820, fEnd: 430, vol: 0.24 }
+        ];
+        cries.forEach((c) => {
+          const t0 = now + c.start;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const vib = ctx.createOscillator();
+          const vibGain = ctx.createGain();
+          const formant = ctx.createBiquadFilter();
+          const env = ctx.createGain();
+
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(c.fStart, t0);
+          osc1.frequency.exponentialRampToValueAtTime(c.fPeak, t0 + c.dur * 0.32);
+          osc1.frequency.exponentialRampToValueAtTime(c.fEnd, t0 + c.dur);
+
+          osc2.frequency.setValueAtTime(c.fStart * 2, t0);
+          osc2.frequency.exponentialRampToValueAtTime(c.fPeak * 2, t0 + c.dur * 0.32);
+          osc2.frequency.exponentialRampToValueAtTime(c.fEnd * 2, t0 + c.dur);
+
+          // Cute soft trembling vibrato (pleading quiver!)
+          vib.frequency.setValueAtTime(7.5, t0);
+          vibGain.gain.setValueAtTime(14, t0);
+          vib.connect(vibGain);
+          vibGain.connect(osc1.frequency);
+          vibGain.connect(osc2.frequency);
+
+          formant.type = 'bandpass';
+          formant.frequency.setValueAtTime(980, t0);
+          formant.Q.setValueAtTime(2.2, t0);
+
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.28, t0);
+
+          env.gain.setValueAtTime(0.0001, t0);
+          env.gain.linearRampToValueAtTime(c.vol, t0 + 0.07);
+          env.gain.setValueAtTime(c.vol * 0.85, t0 + c.dur * 0.65);
+          env.gain.exponentialRampToValueAtTime(0.0001, t0 + c.dur);
+
+          osc1.connect(formant);
+          osc2.connect(g2);
+          g2.connect(formant);
+          formant.connect(env);
+          env.connect(master);
+
+          osc1.start(t0);
+          osc2.start(t0);
+          vib.start(t0);
+          osc1.stop(t0 + c.dur + 0.04);
+          osc2.stop(t0 + c.dur + 0.04);
+          vib.stop(t0 + c.dur + 0.04);
+        });
+
+        // Tiny collar jingle bell double-shake as the reindeer shakes its head
+        [0.48, 0.62, 1.32].forEach((offset) => {
+          const tBell = now + offset;
+          const bOsc = ctx.createOscillator();
+          const bGain = ctx.createGain();
+          bOsc.type = 'sine';
+          bOsc.frequency.setValueAtTime(2793.83, tBell); // F7 tiny brass bell
+          bGain.gain.setValueAtTime(0.0001, tBell);
+          bGain.gain.linearRampToValueAtTime(0.075, tBell + 0.008);
+          bGain.gain.exponentialRampToValueAtTime(0.0001, tBell + 0.24);
+          bOsc.connect(bGain);
+          bGain.connect(master);
+          bOsc.start(tBell);
+          bOsc.stop(tBell + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function pickReindeerGuiltTripLine(ornamentCount) {
+      const n = Number(ornamentCount) || 0;
+      const lines = [
+        `嗚嗚…樹上才 ${n} 個吊飾，聖誕樹光禿禿的好冷喔，你們都不愛我了嗎 🥺`,
+        `沒關係啦…我就一個人守著這棵空空的樹吹冷風，反正也沒人在乎我 😢`,
+        `我從北極飛那麼遠過來，結果樹上連 5 個吊飾都不到…好想回家找媽媽 🦌💧`,
+        `經過的同事都假裝沒看到左下角 QR Code…沒關係，我習慣被冷落了 🥹`,
+        `隔壁辦公室的聖誕樹都掛滿了，我們這棵空到像被颱風吹過…掃碼救救我啦 😭`,
+        `只要花你 10 秒掃左下角 QR Code，就能拯救一隻心碎的小馴鹿，真的不救嗎 🥺`,
+        `好喔大家繼續忙沒關係，我跟聖誕樹在雪地裡孤單凍僵也沒關係啦 ❄️😢`,
+        `聖誕老人說樹上不到 5 個吊飾的話今年尾牙…我是說，快來幫我掛一個啦！🙏`,
+        `我鼻子都冷到發紅了，樹上還只有 ${n} 個吊飾，求求好心同事賜一顆祝福 🦌❤️`,
+        `我就靜靜看著大家走過去…不掛吊飾也沒關係，我只是眼眶有點濕而已 🥹✨`,
+        `聽說現在掃左下角 QR Code 掛吊飾的人，明年升官加薪中大獎…不試一下嗎 👀🎁`,
+        `樹上空到連雪花都覺得尷尬了…拜託哪位帥哥美女伸出援手掛一顆吧 😭🎄`,
+        `我每天乖乖在這裡顧樹，連一顆新吊飾都不賞給我嗎…鹿心已碎 💔🦌`,
+        `再沒人掛吊飾，我等一下就要躺平裝睡抗議了喔！（偷瞄左下角 QR Code）🥺`,
+        `目前才 ${n} 個吊飾…這棵樹快比我的錢包還空虛了，求求大家行行好 🙏❄️`,
+        `你忍心看一隻這麼可愛的小馴鹿在寒風中獨自哭泣嗎？掃碼只要 10 秒啦 😭🦌`
+      ];
+      let idx = Math.floor(Math.random() * lines.length);
+      if (idx === lastGuiltLineIdx) idx = (idx + 1) % lines.length;
+      lastGuiltLineIdx = idx;
+      return lines[idx];
+    }
+
+    function triggerReindeerGuiltTripPlea(isPreview = false) {
+      if (state.isPureQrScanMode) return;
+      if (!isPreview && state.ornaments.length >= 5) return;
+
+      if (reindeerWalkRafId) {
+        cancelAnimationFrame(reindeerWalkRafId);
+        reindeerWalkRafId = null;
+      }
+      if (reindeerStateTimer) {
+        clearTimeout(reindeerStateTimer);
+        reindeerStateTimer = null;
+      }
+      if (reindeerPleaTimeoutId) {
+        clearTimeout(reindeerPleaTimeoutId);
+        reindeerPleaTimeoutId = null;
+      }
+
+      const displayCount = isPreview ? Math.min(state.ornaments.length, 4) : state.ornaments.length;
+      livingReindeer.pose = 'plead';
+      livingReindeer.pleaText = pickReindeerGuiltTripLine(displayCount);
+      livingReindeer.facingLeft = livingReindeer.xPct > 50;
+      renderLivingReindeerNode();
+      playCuteReindeerPleaSound();
+
+      // Keep the dramatic guilt-trip speech bubble up for 15 seconds, then gently return to resting
+      reindeerPleaTimeoutId = setTimeout(() => {
+        livingReindeer.pleaText = '';
+        if (livingReindeer.pose === 'plead') {
+          livingReindeer.pose = 'sit';
+          renderLivingReindeerNode();
+          scheduleNextReindeerBehavior();
+        }
+      }, 15000);
+    }
+
     function buildLivingReindeerSvg(pose, isBlinking) {
       const eyeSvg = pose === 'sleep'
         ? `<path d="M 62 34 Q 65.5 37 69 34" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round" />`
-        : (isBlinking
-          ? `<line x1="62" y1="33.5" x2="68" y2="33.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />`
-          : `<circle cx="65.5" cy="33" r="2.3" fill="#0f172a" /><circle cx="66.3" cy="32.2" r="0.8" fill="#ffffff" />`);
+        : (pose === 'plead'
+          ? `<g>
+               <!-- Big Shimmering Teary Puppy-Dog Eyes -->
+               <circle cx="65.5" cy="33" r="3.1" fill="#0f172a" />
+               <circle cx="66.5" cy="31.8" r="1.15" fill="#ffffff" />
+               <circle cx="64.5" cy="34.1" r="0.65" fill="#bae6fd" />
+               <!-- Sparkling Falling Tear -->
+               <path class="reindeer-teardrop" d="M 66.2 36.2 C 66.2 36.2, 68.4 39.2, 66.2 40.2 C 64 39.2, 66.2 36.2, 66.2 36.2 Z" fill="#7dd3fc" />
+             </g>`
+          : (isBlinking
+            ? `<line x1="62" y1="33.5" x2="68" y2="33.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />`
+            : `<circle cx="65.5" cy="33" r="2.3" fill="#0f172a" /><circle cx="66.3" cy="32.2" r="0.8" fill="#ffffff" />`));
 
       if (pose === 'sleep') {
         return `
@@ -5733,11 +5920,13 @@
         `;
       }
 
-      // 'stand' or 'walk' articulated SVG
+      // 'stand', 'walk', or 'plead' articulated SVG
+      const bodyAnimCls = pose === 'plead' ? 'reindeer-plead-anim' : (pose === 'stand' ? 'reindeer-breath-anim' : '');
+      const earAngle = pose === 'plead' ? -58 : -28;
       return `
         <svg viewBox="0 0 100 90" class="w-16 h-15 sm:w-20 sm:h-[72px] overflow-visible drop-shadow-[0_4px_8px_rgba(0,0,0,0.48)]">
           <ellipse cx="47" cy="83" rx="25" ry="5.5" fill="rgba(15, 23, 42, 0.34)" />
-          <g class="reindeer-whole ${pose === 'stand' ? 'reindeer-breath-anim' : ''}">
+          <g class="reindeer-whole ${bodyAnimCls}">
             <!-- Back Legs -->
             <g class="reindeer-leg-bl" style="transform-origin: 30px 58px;">
               <rect x="27" y="56" width="6" height="24" rx="2.8" fill="#78350f" />
@@ -5771,7 +5960,7 @@
             <!-- Expressive Head & Antlers -->
             <g class="reindeer-head" style="transform-origin: 60px 33px;">
               <path d="M 56 22 L 50 7 M 53 15 L 46 13 M 62 21 L 66 6 M 64 14 L 71 12" stroke="#fde68a" stroke-width="2.1" stroke-linecap="round" fill="none" />
-              <ellipse cx="52" cy="26" rx="5.5" ry="2.8" transform="rotate(-28 52 26)" fill="#92400e" />
+              <ellipse cx="52" cy="26" rx="5.5" ry="2.8" transform="rotate(${earAngle} 52 26)" fill="#92400e" />
               <ellipse cx="64" cy="33" rx="12" ry="8.8" fill="#b45309" stroke="#78350f" stroke-width="1" />
               <ellipse cx="72" cy="36" rx="5.5" ry="4.4" fill="#fed7aa" fill-opacity="0.72" />
               ${eyeSvg}
@@ -5795,6 +5984,10 @@
         el.style.transform = 'translate(-50%, -100%)';
         el.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (e.target && e.target.closest && e.target.closest('.reindeer-guilt-bubble')) {
+            switchView('mobile');
+            return;
+          }
           petLivingReindeer();
         });
         layer.appendChild(el);
@@ -5804,8 +5997,31 @@
       el.style.top = `${livingReindeer.yPct.toFixed(2)}%`;
 
       const flipX = livingReindeer.facingLeft ? -1 : 1;
+      const isRightSide = livingReindeer.xPct > 55;
+      const bubbleAlignStyle = isRightSide ? 'right: -6px;' : 'left: -6px;';
+      const tailAlignStyle = isRightSide ? 'right: 26px;' : 'left: 26px;';
+      const pleaBubbleHtml = (livingReindeer.pose === 'plead' && livingReindeer.pleaText)
+        ? `
+          <div
+            class="reindeer-guilt-bubble pointer-events-auto cursor-pointer absolute bottom-full mb-2 w-56 sm:w-64 rounded-2xl bg-slate-950/92 backdrop-blur-md border-2 border-amber-300/85 px-3 py-2 shadow-[0_6px_26px_rgba(251,191,36,0.55)] z-30"
+            style="${bubbleAlignStyle}"
+            title="點擊立即幫小馴鹿掛上一個聖誕吊飾！"
+          >
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <span class="text-[10px] font-black text-amber-300">🦌 小馴鹿委屈發言中…</span>
+              <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-rose-500/30 text-rose-200 border border-rose-400/40 font-bold">點我掛吊飾</span>
+            </div>
+            <p class="text-[11px] sm:text-xs font-bold text-white leading-snug break-words">
+              ${escapeHtml(livingReindeer.pleaText)}
+            </p>
+            <div class="absolute -bottom-1.5 w-3 h-3 bg-slate-950 border-r-2 border-b-2 border-amber-300/85 rotate-45" style="${tailAlignStyle}"></div>
+          </div>
+        `
+        : '';
+
       el.innerHTML = `
         <div class="relative flex flex-col items-center">
+          ${pleaBubbleHtml}
           <div id="reindeerReactHost" class="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap"></div>
           <div class="reindeer-flip-wrap" style="transform: scaleX(${flipX});">
             ${buildLivingReindeerSvg(livingReindeer.pose, livingReindeer.isBlinking)}
@@ -5819,8 +6035,13 @@
         cancelAnimationFrame(reindeerWalkRafId);
         reindeerWalkRafId = null;
       }
-      if (livingReindeer.pose === 'sleep') {
+      if (reindeerPleaTimeoutId) {
+        clearTimeout(reindeerPleaTimeoutId);
+        reindeerPleaTimeoutId = null;
+      }
+      if (livingReindeer.pose === 'sleep' || livingReindeer.pose === 'plead') {
         livingReindeer.pose = 'stand';
+        livingReindeer.pleaText = '';
         renderLivingReindeerNode();
       }
       const host = document.getElementById('reindeerReactHost');
@@ -6342,6 +6563,15 @@
           }
         }
 
+        // (A1b) Hourly Emotional-Blackmail Reindeer Plea when ornaments < 5 (fires every hour at HH:15)
+        const currentGuiltSlot = Math.floor((now - REINDEER_GUILT_OFFSET_MS) / REINDEER_GUILT_INTERVAL_MS);
+        if (currentGuiltSlot !== state.lastReindeerGuiltSlot) {
+          state.lastReindeerGuiltSlot = currentGuiltSlot;
+          if (!state.isPureQrScanMode && state.hasCompletedInitialSync && state.ornaments.length < 5) {
+            triggerReindeerGuiltTripPlea(false);
+          }
+        }
+
         // (A2) Update live HUD clock & realtime time-of-day sky phase
         if (!state.isPureQrScanMode) {
           updateHudClock();
@@ -6682,29 +6912,35 @@
         });
       });
 
-      // 🎄 Preview Living Village Random Easter Eggs Button (Cycles Walking Santa -> Rooftop Visitor -> Little Reindeer)
+      // 🎄 Preview Living Village Random Easter Eggs Button (Cycles Reindeer Guilt-Trip -> Walking Santa -> Rooftop Visitor -> Little Reindeer)
       const previewVillageBtn = document.getElementById('previewVillageEasterEggBtn');
       if (previewVillageBtn) {
         previewVillageBtn.addEventListener('click', () => {
           switchView('display');
-          const step = villagePreviewCursor % 5;
+          const step = villagePreviewCursor % 6;
           villagePreviewCursor++;
           if (step === 0) {
+            triggerReindeerGuiltTripPlea(true);
+            showToast('🦌 彩蛋預覽：樹上吊飾不足 5 個時，小馴鹿每小時就會這樣哭哭情勒求掛吊飾！');
+          } else if (step === 1) {
             isWalkingSantaActive = false;
             triggerWalkingSantaStroll();
             showToast('🎅 彩蛋預覽：聖誕老人提著禮物袋與暖光提燈出來散步囉！');
-          } else if (step === 1) {
+          } else if (step === 2) {
             triggerRooftopVisitor();
             showToast('🏠 彩蛋預覽：快看後方雪地小屋的屋頂，有神祕訪客正坐著賞星吹風！');
-          } else if (step === 2) {
+          } else if (step === 3) {
             livingReindeer.pose = 'sleep';
+            livingReindeer.pleaText = '';
             renderLivingReindeerNode();
             showToast('🦌 彩蛋預覽：聖誕樹旁的小馴鹿蜷縮起來打瞌睡了（Zzz...）！');
-          } else if (step === 3) {
+          } else if (step === 4) {
             livingReindeer.pose = 'sit';
+            livingReindeer.pleaText = '';
             renderLivingReindeerNode();
             showToast('🦌 彩蛋預覽：小馴鹿醒來乖乖坐著欣賞聖誕樹！');
           } else {
+            livingReindeer.pleaText = '';
             const targetX = livingReindeer.xPct > 50 ? 16.5 : 82.5;
             const targetY = targetX < 50 ? 70.5 : 73.5;
             walkLivingReindeerTo(targetX, targetY);
