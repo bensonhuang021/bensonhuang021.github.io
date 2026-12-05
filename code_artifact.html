@@ -78,37 +78,61 @@
       100% { transform: translate3d(calc(var(--flake-sway, 18px) * -0.6), 106vh, 0) rotate(360deg); opacity: 0; }
     }
     @keyframes ornamentToStarCore {
-      0% { transform: translate(-50%, -12%) scale(1); filter: brightness(1) drop-shadow(0 0 6px rgba(250, 204, 21, 0.6)); opacity: 1; }
-      55% { transform: translate(-50%, -25%) scale(1.45); filter: brightness(2.6) drop-shadow(0 0 28px rgba(254, 240, 138, 1)); opacity: 1; }
-      100% { transform: translate(-50%, -40%) scale(0.15); filter: brightness(3) drop-shadow(0 0 36px rgba(255, 255, 255, 1)); opacity: 0; }
-    }
-    @keyframes meteorStreakAcross {
       0% {
-        transform: translate3d(0, 0, 0) rotate(-28deg) scale(0.75);
-        opacity: 0;
-      }
-      12% {
+        transform: translate(-50%, -12%) scale(1);
+        filter: brightness(1) drop-shadow(0 0 8px rgba(254, 240, 138, 0.7));
         opacity: 1;
-        transform: translate3d(40px, -20px, 0) rotate(-28deg) scale(1);
       }
-      82% {
+      38% {
+        transform: translate(-50%, -28%) scale(1.28);
+        filter: brightness(2.1) drop-shadow(0 0 22px rgba(254, 240, 138, 0.98)) drop-shadow(0 0 42px rgba(125, 211, 252, 0.85));
         opacity: 1;
+      }
+      72% {
+        transform: translate(-50%, -48%) scale(0.75);
+        filter: brightness(3.0) drop-shadow(0 0 34px rgba(255, 255, 255, 1)) drop-shadow(0 0 60px rgba(253, 224, 71, 0.95));
+        opacity: 0.9;
       }
       100% {
-        transform: translate3d(var(--meteor-dx, 560px), var(--meteor-dy, -280px), 0) rotate(-28deg) scale(0.85);
+        transform: translate(-50%, -68%) scale(0.12);
+        filter: brightness(3.6) drop-shadow(0 0 42px rgba(255, 255, 255, 1));
         opacity: 0;
+      }
+    }
+    @keyframes meteorWishBannerFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.92);
+        filter: blur(4px);
+      }
+      14% {
+        opacity: 1;
+        transform: translate(-50%, 0px) scale(1);
+        filter: blur(0px);
+      }
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -6px) scale(1);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -16px) scale(0.97);
+        filter: blur(3px);
       }
     }
     .ornament-node.departing-meteor {
       pointer-events: none;
       z-index: 45;
-      animation: ornamentToStarCore 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+      animation: ornamentToStarCore 1.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards !important;
     }
-    .shooting-star-entity {
+    .meteor-wish-banner {
       position: absolute;
+      left: 50%;
+      top: 15.5%;
       pointer-events: none;
-      z-index: 36;
-      animation: meteorStreakAcross 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 38;
+      animation: meteorWishBannerFloat 5.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .ornament-node {
@@ -118,7 +142,85 @@
       animation: swing 3.8s ease-in-out infinite;
       cursor: grab;
       z-index: 20;
-      transition: filter 0.25s ease;
+      pointer-events: auto;
+      transition: filter 0.25s ease, left 0.55s ease, top 0.55s ease;
+    }
+    .ornament-node.is-dragging {
+      transition: none !important;
+    }
+
+    /* ===================================================================== */
+    /* LIVING VILLAGE EASTER EGGS (Walking Santa, Little Reindeer, Rooftop)  */
+    /* ===================================================================== */
+    @keyframes zzzFloatUp {
+      0%   { transform: translate(0, 0) scale(0.75); opacity: 0; }
+      20%  { opacity: 0.95; }
+      80%  { opacity: 0.75; }
+      100% { transform: translate(12px, -24px) scale(1.18); opacity: 0; }
+    }
+    @keyframes rooftopLegSwingL {
+      0%, 100% { transform: rotate(-11deg); }
+      50%      { transform: rotate(14deg); }
+    }
+    @keyframes rooftopLegSwingR {
+      0%, 100% { transform: rotate(14deg); }
+      50%      { transform: rotate(-11deg); }
+    }
+    @keyframes scarfFlutter {
+      0%, 100% { transform: rotate(-5deg) scaleX(1); }
+      50%      { transform: rotate(7deg) scaleX(1.06); }
+    }
+    @keyframes cocoaSteamRise {
+      0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+      30%  { opacity: 0.7; }
+      100% { transform: translateY(-14px) scale(1.25); opacity: 0; }
+    }
+    @keyframes reindeerBreathe {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50%      { transform: scaleY(1.035) scaleX(0.985); }
+    }
+    @keyframes reindeerHeartPop {
+      0%   { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+      25%  { transform: translate(-50%, -10px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -30px) scale(0.95); opacity: 0; }
+    }
+    @keyframes snowFootprintFade {
+      0%   { opacity: 0.55; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.85); }
+    }
+    .reindeer-zzz {
+      animation: zzzFloatUp 2.6s ease-in-out infinite;
+    }
+    .reindeer-breath-anim {
+      transform-origin: center bottom;
+      animation: reindeerBreathe 3.2s ease-in-out infinite;
+    }
+    .rooftop-leg-left {
+      transform-origin: 42% 62%;
+      animation: rooftopLegSwingL 2.8s ease-in-out infinite;
+    }
+    .rooftop-leg-right {
+      transform-origin: 58% 62%;
+      animation: rooftopLegSwingR 2.8s ease-in-out infinite;
+    }
+    .rooftop-scarf {
+      transform-origin: 48% 36%;
+      animation: scarfFlutter 3.4s ease-in-out infinite;
+    }
+    .cocoa-steam {
+      animation: cocoaSteamRise 2.4s ease-out infinite;
+    }
+    .reindeer-heart-pop {
+      animation: reindeerHeartPop 1.3s ease-out forwards;
+    }
+    .snow-footprint {
+      position: absolute;
+      width: 6px;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(100, 116, 139, 0.45);
+      pointer-events: none;
+      animation: snowFootprintFade 7s ease-out forwards;
     }
     .ornament-node:active {
       cursor: grabbing;
@@ -274,6 +376,116 @@
       animation: floatSnow linear infinite;
     }
 
+    /* ===================================================================== */
+    /* DYNAMIC TIME-OF-DAY & WEATHER ATMOSPHERE SYSTEM                       */
+    /* ===================================================================== */
+    #displayViewSection {
+      transition: background 2.4s ease;
+    }
+    #treeBgImage {
+      transition: filter 2.4s ease;
+    }
+    #snowContainer,
+    #treeSnowLayer {
+      transition: opacity 2s ease;
+    }
+    #skyAtmosphereOverlay,
+    #ambientTintOverlay,
+    #celestialSun,
+    #celestialMoon,
+    #sunBeamsLayer,
+    #starfieldLayer,
+    #auroraLayer,
+    #cloudsLayer,
+    #treeFairyLightsLayer {
+      transition: opacity 2.2s ease, background 2.2s ease, filter 2.2s ease, transform 2.2s ease;
+    }
+
+    /* Sky cutout mask so daytime/sunset sky changes richly without washing out the green tree */
+    .sky-masked {
+      mask-image: url(#skyTreeCutoutMask);
+      -webkit-mask-image: url(#skyTreeCutoutMask);
+      mask-size: 100% 100%;
+      -webkit-mask-size: 100% 100%;
+    }
+    .sky-unmasked {
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 36%, rgba(0, 0, 0, 0) 58%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 36%, rgba(0, 0, 0, 0) 58%);
+    }
+
+    @keyframes sunRaySpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes sunPulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes sunBeamSway {
+      0%, 100% { opacity: 0.42; transform: skewX(-24deg) translateX(0px); }
+      50% { opacity: 0.68; transform: skewX(-22deg) translateX(10px); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.22; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes auroraWave {
+      0% { transform: translateX(-8%) skewX(-12deg) scaleY(1); opacity: 0.45; }
+      50% { transform: translateX(8%) skewX(8deg) scaleY(1.18); opacity: 0.85; }
+      100% { transform: translateX(-8%) skewX(-12deg) scaleY(1); opacity: 0.45; }
+    }
+    @keyframes cloudDriftSlow {
+      0% { left: -32%; }
+      100% { left: 112%; }
+    }
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+    }
+    @keyframes rainLightningGlow {
+      0% { opacity: 0; }
+      15% { opacity: 0.42; }
+      30% { opacity: 0.08; }
+      48% { opacity: 0.3; }
+      100% { opacity: 0; }
+    }
+
+    .sun-rays-spinner {
+      animation: sunRaySpin 38s linear infinite;
+    }
+    .sun-core-pulse {
+      animation: sunPulseGlow 4.5s ease-in-out infinite;
+    }
+    .sun-beam-shaft {
+      animation: sunBeamSway 7s ease-in-out infinite;
+    }
+    .twinkle-star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 12px rgba(191, 219, 254, 0.7);
+      animation: starTwinkle ease-in-out infinite;
+    }
+    .aurora-ribbon {
+      animation: auroraWave 15s ease-in-out infinite;
+    }
+    .cloud-sprite {
+      position: absolute;
+      left: -32%;
+      filter: blur(1.5px);
+      will-change: left;
+      animation: cloudDriftSlow linear infinite;
+    }
+    .tree-fairy-bulb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: fairyTwinkle ease-in-out infinite;
+    }
+    .lightning-flash-active {
+      animation: rainLightningGlow 0.75s ease-out forwards;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -329,9 +541,9 @@
         <span id="soundBtnLabel">音效：開啟</span>
       </button>
 
-      <!-- Preview Hourly Reindeer & Gift-Laden Santa Sleigh Sky Flyby (10s + Ho Ho Ho sound) -->
-      <button id="triggerSleighFlybyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/50 transition-all shadow-sm" title="立即預覽每小時整點觸發的「馴鹿拖著滿載禮物聖誕老人車飛越天際＋HoHoHo笑聲（10秒）」">
-        <span>🦌 預覽整點雪橇(10s)</span>
+      <!-- Preview Half-Hourly (:00 & :30) Reindeer & Gift-Laden Santa Sleigh Sky Flyby (12s + Christmas Music) -->
+      <button id="triggerSleighFlybyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/50 transition-all shadow-sm" title="立即預覽每整點與 30 分觸發的「聖誕雪橇飛越天際＋溫馨聖誕音樂與祝福（12秒）」">
+        <span>🦌 預覽聖誕雪橇(整點/30分)</span>
       </button>
 
       <!-- Preview 10% Dancing Santa Easter Egg Button (20s Group Dance + Music) -->
@@ -340,14 +552,31 @@
       </button>
 
       <!-- Preview 48h Expiration Shooting Star Button -->
-      <button id="testMeteorEffectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-950/90 hover:bg-indigo-900 text-amber-200 border border-amber-400/40 transition-all" title="模擬最舊或滿 24 小時的吊飾化作流星劃過夜空（附「咻～」流星音效）">
+      <button id="testMeteorEffectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-950/90 hover:bg-indigo-900 text-amber-200 border border-amber-400/40 transition-all" title="預覽夢幻慢速流星劃過夜空（不刪除樹上吊飾）">
         <span>🌠 預覽24h流星</span>
+      </button>
+
+      <!-- Preview Living Village Random Easter Eggs Button (Walking Santa / Rooftop Visitor / Little Reindeer) -->
+      <button id="previewVillageEasterEggBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-400/50 transition-all shadow-sm" title="立即輪流預覽隨機小鎮彩蛋（散步聖誕老人 / 屋頂神秘訪客 / 小馴鹿換動作）">
+        <span>🎄 預覽小鎮彩蛋</span>
       </button>
 
       <!-- Marquee Direction / Mode Button -->
       <button id="toggleMarqueeModeBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-500/30 transition-all" title="切換跑馬燈左右滾動模式">
         <span>🔄 跑馬燈：</span>
         <span id="marqueeModeLabel">由左至右循環</span>
+      </button>
+
+      <!-- Weather Mode Cycle Button -->
+      <button id="toggleWeatherModeBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-sky-900/70 hover:bg-sky-800/80 text-sky-200 border border-sky-400/40 transition-all" title="切換天氣變化模式（自動輪替 / 晴天 / 下雨 / 下雪）">
+        <span id="toolbarWeatherIcon">🌦️</span>
+        <span id="toolbarWeatherLabel">天氣：自動變化</span>
+      </button>
+
+      <!-- Time of Day Mode Cycle Button -->
+      <button id="toggleTimeModeBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-900/70 hover:bg-indigo-800/80 text-amber-200 border border-indigo-400/40 transition-all" title="切換時間光影模式（即時時間 / 自動日夜輪替 / 晨曦 / 白天 / 黃昏 / 夜晚）">
+        <span id="toolbarTimeIcon">🕒</span>
+        <span id="toolbarTimeLabel">時段：即時時間</span>
       </button>
 
       <!-- Settings & Manage Modal Button -->
@@ -594,18 +823,114 @@
         class="absolute inset-0 w-full h-full object-contain object-center pointer-events-none select-none"
       />
 
-      <!-- Shooting Star / Meteor Layer (for ornaments reaching 48-hour expiration) -->
-      <div id="meteorSkyLayer" class="absolute inset-0 z-[15] pointer-events-none overflow-hidden"></div>
+      <!-- SVG Mask Definition for Natural Sky Blending Around the Christmas Tree Silhouette -->
+      <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyHorizonFadeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="68%" stop-color="#ffffff" stop-opacity="0.92" />
+            <stop offset="88%" stop-color="#ffffff" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </linearGradient>
+          <filter id="treeMaskSoftBlur" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur stdDeviation="0.022" />
+          </filter>
+          <mask id="skyTreeCutoutMask" maskContentUnits="objectBoundingBox">
+            <rect x="0" y="0" width="1" height="0.56" fill="url(#skyHorizonFadeGrad)" />
+            <polygon points="0.50,0.032 0.57,0.20 0.65,0.40 0.71,0.58 0.29,0.58 0.35,0.40 0.43,0.20" fill="#000000" filter="url(#treeMaskSoftBlur)" />
+          </mask>
+        </defs>
+      </svg>
+
+      <!-- Dynamic Sky Atmosphere Overlay (Day Blue / Dawn Peach / Sunset Gold / Rain Overcast / Deep Night) -->
+      <div id="skyAtmosphereOverlay" class="sky-masked absolute inset-0 z-[4] pointer-events-none"></div>
+
+      <!-- Subtle Full-Scene Ambient Lighting Tint -->
+      <div id="ambientTintOverlay" class="absolute inset-0 z-[5] pointer-events-none"></div>
+
+      <!-- Celestial Layer: Night Starfield, Northern Lights Aurora, Moon & Daytime/Sunset Sun -->
+      <div id="celestialLayer" class="absolute inset-0 z-[6] pointer-events-none overflow-hidden">
+        <!-- Night Starfield -->
+        <div id="starfieldLayer" class="absolute inset-x-0 top-0 h-[48%] opacity-0"></div>
+
+        <!-- Subtle Northern Lights Aurora Ribbon (Clear Night) -->
+        <div id="auroraLayer" class="absolute inset-x-0 top-0 h-[34%] opacity-0 overflow-hidden">
+          <div class="aurora-ribbon absolute -top-6 -left-[12%] w-[124%] h-full" style="background: radial-gradient(ellipse 65% 42% at 28% 35%, rgba(52, 211, 153, 0.34), transparent 70%), radial-gradient(ellipse 55% 40% at 74% 30%, rgba(56, 189, 248, 0.28), transparent 72%), radial-gradient(ellipse 45% 32% at 52% 20%, rgba(167, 139, 250, 0.22), transparent 70%); filter: blur(16px);"></div>
+        </div>
+
+        <!-- Radiant Sun (Dawn / Day / Sunset) positioned in Upper-Right Open Sky -->
+        <div id="celestialSun" class="absolute right-[10%] top-[8.5%] w-20 h-20 sm:w-24 sm:h-24 opacity-0 flex items-center justify-center">
+          <div class="absolute inset-[-38%] rounded-full" style="background: radial-gradient(circle, rgba(254, 240, 138, 0.65) 0%, rgba(251, 191, 36, 0.26) 45%, transparent 72%);"></div>
+          <svg viewBox="0 0 120 120" class="sun-rays-spinner absolute inset-[-18%] w-[136%] h-[136%] opacity-80">
+            <g stroke="#fef08a" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+              <line x1="60" y1="4" x2="60" y2="18" />
+              <line x1="60" y1="102" x2="60" y2="116" />
+              <line x1="4" y1="60" x2="18" y2="60" />
+              <line x1="102" y1="60" x2="116" y2="60" />
+              <line x1="20" y1="20" x2="30" y2="30" />
+              <line x1="90" y1="90" x2="100" y2="100" />
+              <line x1="100" y1="20" x2="90" y2="30" />
+              <line x1="30" y1="90" x2="20" y2="100" />
+            </g>
+          </svg>
+          <div class="sun-core-pulse relative w-11 h-11 sm:w-13 sm:h-13 rounded-full" style="background: radial-gradient(circle at 38% 38%, #ffffff 0%, #fef9c3 38%, #fbbf24 85%, #f59e0b 100%); box-shadow: 0 0 28px 10px rgba(253, 224, 71, 0.72), 0 0 58px 22px rgba(251, 191, 36, 0.35);"></div>
+        </div>
+
+        <!-- Soft Slanted Sunbeams (Sunny Day / Dawn / Sunset) -->
+        <div id="sunBeamsLayer" class="absolute inset-0 opacity-0 overflow-hidden">
+          <div class="sun-beam-shaft absolute -top-[10%] right-[4%] w-[24%] h-[92%]" style="background: linear-gradient(180deg, rgba(254, 249, 195, 0.30) 0%, rgba(253, 224, 71, 0.12) 48%, transparent 88%); filter: blur(12px);"></div>
+          <div class="sun-beam-shaft absolute -top-[8%] right-[22%] w-[16%] h-[82%]" style="background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(254, 240, 138, 0.08) 52%, transparent 86%); filter: blur(14px); animation-delay: -2.4s;"></div>
+        </div>
+
+        <!-- Luminous Crescent / Full Moon (Night) -->
+        <div id="celestialMoon" class="absolute right-[10%] top-[9%] w-16 h-16 sm:w-20 sm:h-20 opacity-0 flex items-center justify-center">
+          <div class="absolute inset-[-45%] rounded-full" style="background: radial-gradient(circle, rgba(224, 242, 254, 0.42) 0%, rgba(147, 197, 253, 0.16) 45%, transparent 72%);"></div>
+          <svg viewBox="0 0 80 80" class="relative w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_0_16px_rgba(254,249,195,0.85)]">
+            <defs>
+              <radialGradient id="moonDiscGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fffbeb" />
+                <stop offset="65%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </radialGradient>
+            </defs>
+            <path d="M 46 11 A 28 28 0 1 0 69 49 A 22 22 0 1 1 46 11 Z" fill="url(#moonDiscGrad)" />
+            <circle cx="30" cy="40" r="3.2" fill="#cbd5e1" fill-opacity="0.35" />
+            <circle cx="38" cy="54" r="2.2" fill="#cbd5e1" fill-opacity="0.3" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Drifting Clouds Layer (Fluffy Sunlit Clouds / Rain Overcast Clouds / Winter Snow Clouds) -->
+      <div id="cloudsLayer" class="absolute inset-x-0 top-0 h-[44%] z-[7] pointer-events-none overflow-hidden opacity-0"></div>
+
+      <!-- Subtle Distant Lightning Cloud-Glow Flash Layer (Rain only) -->
+      <div id="lightningFlashLayer" class="absolute inset-0 z-[8] pointer-events-none opacity-0" style="background: radial-gradient(ellipse 80% 45% at 65% 15%, rgba(224, 242, 254, 0.65), rgba(148, 163, 184, 0.15) 55%, transparent 80%);"></div>
+
+      <!-- 🏠 Rooftop Mysterious Visitor Layer (後面的小屋屋頂偶爾會有人坐在上面吹風賞星) -->
+      <div id="rooftopVisitorLayer" class="absolute inset-0 z-[11] pointer-events-none overflow-hidden"></div>
+
+      <!-- Warm Twinkling Fairy Lights nestled inside the Christmas Tree (Brightens at Sunset & Night) -->
+      <div id="treeFairyLightsLayer" class="absolute inset-0 z-[12] pointer-events-none overflow-hidden opacity-20"></div>
+
+      <!-- 🎅 Strolling Santa Claus Layer (聖誕老人不定時出來雪地散步＋揮手打招呼) -->
+      <div id="walkingSantaLayer" class="absolute inset-0 z-[18] pointer-events-none overflow-hidden"></div>
+
+      <!-- 🦌 Living Little Reindeer Companion Layer (聖誕樹旁的小馴鹿：或站、或坐、偶爾蜷縮睡覺、偶爾小步漫步) -->
+      <div id="livingReindeerLayer" class="absolute inset-0 z-[22] pointer-events-none overflow-hidden"></div>
+
+      <!-- Dreamy Shooting Star / Meteor Canvas & Poetic Wish Banner Layer -->
+      <canvas id="meteorCanvas" class="absolute inset-0 w-full h-full z-[27] pointer-events-none"></canvas>
+      <div id="meteorSkyLayer" class="absolute inset-0 z-[29] pointer-events-none overflow-hidden"></div>
 
       <!-- 🦌🛷 Hourly Top-of-the-Hour Reindeer & Gift-Laden Santa Sleigh Sky Flyby Layer (每小時整點馴鹿聖誕老人禮物車飛越天際 10 秒動畫層) -->
       <div id="hourlySleighSkyLayer" class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-[28]"></div>
 
-      <!-- Dedicated Fine Snow (細雪) Canvas + DOM Layer directly over the Christmas Tree Page -->
+      <!-- Unified High-FPS Weather Canvas (Snow / Rain + Ground Splashes / Sunny Diamond Motes) + DOM Snow Layer -->
       <canvas id="fineSnowCanvas" class="absolute inset-0 w-full h-full z-[26] pointer-events-none"></canvas>
       <div id="treeSnowLayer" class="absolute inset-0 z-[25] pointer-events-none overflow-hidden"></div>
 
-      <!-- Top Floating Header Banner inside the 1952x2176 Stage -->
-      <div class="relative z-20 pt-2.5 px-3 sm:px-4 flex items-start justify-between gap-2 pointer-events-none">
+      <!-- Top Floating Header Banner inside the 1952x2176 Stage (z-[32] so ornamentsLayer never occludes clicks!) -->
+      <div class="relative z-[32] pt-2.5 px-3 sm:px-4 flex items-start justify-between gap-2 pointer-events-none">
         <div class="bg-slate-950/65 backdrop-blur-md border border-amber-400/30 rounded-xl px-3 py-1.5 shadow-lg pointer-events-auto">
           <div class="flex items-center gap-1.5">
             <span class="text-amber-400 text-xs">✨</span>
@@ -614,10 +939,26 @@
           <p class="text-[10px] text-slate-300 mt-0.5 hidden sm:block">點擊樹上吊飾可看留言，按住吊飾可直接拖曳調整位置</p>
         </div>
 
-        <!-- Quick Add Button on Display Screen -->
-        <button id="quickAddFromScreenBtn" type="button" class="pointer-events-auto shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-bold text-[11px] sm:text-xs shadow-lg shadow-red-950/60 border border-amber-200/40 transition-transform active:scale-95">
-          <span>🎁 立即掛上吊飾 / 寫留言</span>
-        </button>
+        <!-- Top-Right Column: Quick Add Button + Live Time & Weather Atmosphere Pill -->
+        <div class="flex flex-col items-end gap-1.5 shrink-0">
+          <button id="quickAddFromScreenBtn" type="button" class="pointer-events-auto shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-bold text-[11px] sm:text-xs shadow-lg shadow-red-950/60 border border-amber-200/40 transition-transform active:scale-95">
+            <span>🎁 立即掛上吊飾 / 寫留言</span>
+          </button>
+
+          <!-- Sleek Glassmorphic Live Clock, Day/Night & Weather HUD (Click pills to preview/switch modes) -->
+          <div class="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/20 px-2 py-1 shadow-lg text-[10px] sm:text-[11px]">
+            <button id="hudTimePillBtn" type="button" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full hover:bg-white/15 transition-colors text-amber-100 font-semibold" title="點擊切換時段模式（即時時間 / 自動日夜輪替 / 晨曦 / 白天 / 黃昏 / 夜晚）">
+              <span id="hudTimeIcon">🌙</span>
+              <span id="hudClockText" class="font-mono tracking-tight">00:00</span>
+              <span id="hudTimeLabel" class="text-amber-200">夜晚</span>
+            </button>
+            <span class="text-white/30">|</span>
+            <button id="hudWeatherPillBtn" type="button" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full hover:bg-white/15 transition-colors text-sky-100 font-semibold" title="點擊切換天氣（自動變化 / 晴天 / 下雨 / 下雪）">
+              <span id="hudWeatherIcon">❄️</span>
+              <span id="hudWeatherLabel">下雪</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Visual Tree Placement Guide (Shown only when dragging) -->
@@ -671,8 +1012,8 @@
         </div>
       </div>
 
-      <!-- Ornaments Container (populated dynamically by JS using percentage coordinates matching the 1952x2176 image) -->
-      <div id="ornamentsLayer" class="absolute inset-0 w-full h-full z-20"></div>
+      <!-- Ornaments Container (pointer-events-none so background companions & HUD pills stay clickable) -->
+      <div id="ornamentsLayer" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></div>
 
       <!-- 🎅 10% Random Easter Egg: 20-Second Dancing Santa Claus Group Dance Stage (畫面中下方聖誕老人群舞彩蛋舞台) -->
       <div
@@ -771,6 +1112,7 @@
             <div class="flex items-center gap-1.5">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600/90 text-white text-[10px] font-bold shadow">
                 <span>📣 聖誕樹下祝福跑馬燈</span>
+                <span id="marqueeCountBadge" class="px-1.5 py-0.2 rounded-full bg-black/25 text-amber-200 text-[9px] font-bold">0 則</span>
               </span>
               <span id="marqueeStatusHint" class="text-[10px] text-slate-900 font-semibold bg-white/80 backdrop-blur px-2 py-0.5 rounded-full hidden lg:inline">
                 點擊留言可點亮樹上吊飾
@@ -789,9 +1131,9 @@
             <div class="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-slate-950/90 to-transparent z-10"></div>
             <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-slate-950/90 to-transparent z-10"></div>
 
-            <!-- Track 1: Smooth Horizontal Ping-Pong / Continuous Marquee Row -->
+            <!-- Track 1: Smooth Horizontal Continuous Marquee Row -->
             <div id="marqueeContinuousWrapper" class="w-full overflow-hidden">
-              <div id="marqueeTrackPrimary" class="flex items-center gap-3 w-max will-change-transform py-0.5"></div>
+              <div id="marqueeTrackPrimary" class="flex items-center w-max will-change-transform py-0.5"></div>
             </div>
 
             <!-- Track 2: Single Spotlight Left-Right Alternating Card Mode (Hidden unless switched) -->
@@ -1118,8 +1460,9 @@
     const SANTA_EASTER_EGG_PROBABILITY = 0.10; // 10% chance to trigger 20s Dancing Santa Easter Egg when hanging an ornament
     const SANTA_DANCE_DURATION_MS = 20000; // 20 seconds per Easter Egg performance
     const SANTA_GLOW_DURATION_MS = 60000; // 1 minute (60s) glowing frame on the ornament & message that triggered the Easter Egg
-    const STORAGE_KEY = 'xmas_tree_interactive_wall_v5_gsheet';
+    const STORAGE_KEY = 'xmas_tree_interactive_wall_v6_gsheet';
     const LEGACY_STORAGE_KEYS = [
+      'xmas_tree_interactive_wall_v6_gsheet',
       'xmas_tree_interactive_wall_v5_gsheet',
       'xmas_tree_interactive_wall_v4_gsheet',
       'xmas_tree_interactive_wall_v3_gsheet',
@@ -1147,9 +1490,18 @@
       marqueeMode: 'continuous',
       marqueeDirection: 1,
       marqueePaused: false,
+      marqueeHoverPaused: false,
       marqueeSpeed: 2,
       marqueeOffset: 0,
-      spotlightIndex: 0
+      marqueeInitialized: false,
+      lastTreeSignature: '',
+      lastMarqueeSignature: '',
+      spotlightIndex: 0,
+      // Dynamic Weather & Time-of-Day Atmosphere settings
+      weatherMode: 'auto',      // 'auto' | 'sunny' | 'rain' | 'snow'
+      currentWeather: 'snow',   // 'sunny' | 'rain' | 'snow'
+      timeMode: 'realtime',     // 'realtime' | 'cycle' | 'dawn' | 'day' | 'sunset' | 'night'
+      currentTimePhase: 'night' // 'dawn' | 'day' | 'sunset' | 'night'
     };
 
     state.deletedIds = {};
@@ -1279,16 +1631,16 @@
       } catch (e) {}
     }
 
-    // 🌠 2. Shooting Star "咻～" (Whoosh + Starlight Shimmer) Sound when an ornament turns into a meteor
+    // 🌠 2. Dreamy Shooting Star Soundscape (Soft Silk Breeze + Ethereal Celestial Harp Arpeggio)
     function playMeteorWhooshSound() {
       const ctx = getOrCreateAudioContext();
       if (!ctx) return;
       try {
         const now = ctx.currentTime;
-        const whooshDur = 0.88;
+        const breezeDur = 2.4;
 
-        // (A) Aerodynamic "咻～" Sweeping Bandpass Noise
-        const bufSize = Math.max(1, Math.floor(ctx.sampleRate * whooshDur));
+        // (A) Soft Ethereal Silk-Wind Swell (Gentle filtered air, never harsh)
+        const bufSize = Math.max(1, Math.floor(ctx.sampleRate * breezeDur));
         const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const out = noiseBuf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) {
@@ -1299,52 +1651,49 @@
 
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.Q.setValueAtTime(3.2, now);
-        filter.frequency.setValueAtTime(380, now);
-        filter.frequency.exponentialRampToValueAtTime(2600, now + 0.16);
-        filter.frequency.exponentialRampToValueAtTime(290, now + whooshDur);
+        filter.Q.setValueAtTime(2.6, now);
+        filter.frequency.setValueAtTime(420, now);
+        filter.frequency.exponentialRampToValueAtTime(1850, now + 0.85);
+        filter.frequency.exponentialRampToValueAtTime(520, now + breezeDur);
 
         const noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(0.001, now);
-        noiseGain.gain.linearRampToValueAtTime(0.32, now + 0.11);
-        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + whooshDur);
+        noiseGain.gain.setValueAtTime(0.0008, now);
+        noiseGain.gain.linearRampToValueAtTime(0.11, now + 0.65);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0008, now + breezeDur);
 
         noiseSrc.connect(filter);
         filter.connect(noiseGain);
         noiseGain.connect(ctx.destination);
         noiseSrc.start(now);
-        noiseSrc.stop(now + whooshDur);
+        noiseSrc.stop(now + breezeDur);
 
-        // (B) Distinct "咻——" Whistle Pitch Glide (1900 Hz -> 260 Hz)
-        const whooshOsc = ctx.createOscillator();
-        const whooshOscGain = ctx.createGain();
-        whooshOsc.type = 'sine';
-        whooshOsc.frequency.setValueAtTime(1950, now + 0.02);
-        whooshOsc.frequency.exponentialRampToValueAtTime(260, now + 0.72);
+        // (B) Dreamy Ascending Celestial Harp / Celesta Shimmer (E5 -> B5 -> F#6 -> G#6 -> B6 -> E7 -> F#7)
+        const harpNotes = [
+          { freq: 659.25,  t: 0.05, dur: 1.6, vol: 0.08 }, // E5
+          { freq: 987.77,  t: 0.22, dur: 1.6, vol: 0.085 }, // B5
+          { freq: 1479.98, t: 0.40, dur: 1.7, vol: 0.09 }, // F#6
+          { freq: 1661.22, t: 0.60, dur: 1.8, vol: 0.09 }, // G#6
+          { freq: 1975.53, t: 0.82, dur: 2.0, vol: 0.095 }, // B6
+          { freq: 2637.02, t: 1.08, dur: 2.3, vol: 0.09 }, // E7
+          { freq: 2959.96, t: 1.38, dur: 2.4, vol: 0.075 } // F#7
+        ];
 
-        whooshOscGain.gain.setValueAtTime(0.0001, now + 0.02);
-        whooshOscGain.gain.linearRampToValueAtTime(0.16, now + 0.09);
-        whooshOscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.74);
-
-        whooshOsc.connect(whooshOscGain);
-        whooshOscGain.connect(ctx.destination);
-        whooshOsc.start(now + 0.02);
-        whooshOsc.stop(now + 0.76);
-
-        // (C) Subtle Starlight Tail Sparkle Pings
-        [2093.0, 2637.02, 3135.96].forEach((freq, i) => {
-          const tStart = now + 0.18 + i * 0.09;
-          const spOsc = ctx.createOscillator();
-          const spGain = ctx.createGain();
-          spOsc.type = 'sine';
-          spOsc.frequency.setValueAtTime(freq, tStart);
-          spGain.gain.setValueAtTime(0.0001, tStart);
-          spGain.gain.linearRampToValueAtTime(0.06, tStart + 0.006);
-          spGain.gain.exponentialRampToValueAtTime(0.0001, tStart + 0.28);
-          spOsc.connect(spGain);
-          spGain.connect(ctx.destination);
-          spOsc.start(tStart);
-          spOsc.stop(tStart + 0.3);
+        harpNotes.forEach((n) => {
+          [1, 2].forEach((mult, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(n.freq * mult, now + n.t);
+            const peak = idx === 0 ? n.vol : n.vol * 0.26;
+            const d = idx === 0 ? n.dur : n.dur * 0.6;
+            gain.gain.setValueAtTime(0.0001, now + n.t);
+            gain.gain.linearRampToValueAtTime(peak, now + n.t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + d + 0.04);
+          });
         });
       } catch (e) {}
     }
@@ -1782,170 +2131,193 @@
     }
 
     // =========================================================================
-    // 2D. 🦌🛷 HOURLY TOP-OF-THE-HOUR REINDEER & GIFT-LADEN SANTA SLEIGH SKY FLYBY (10s + "Ho! Ho! Ho!" Sound)
+    // 2D. 🦌🛷 HALF-HOURLY (:00 & :30) MAGICAL SANTA SLEIGH SKY SPECTACLE (12s Pure Christmas Music + Magic Effects)
     // =========================================================================
-    const SLEIGH_FLYBY_DURATION_MS = 10000; // 10 seconds across the sky
+    const SLEIGH_INTERVAL_MS = 30 * 60 * 1000; // Every :00 and :30 (every 30 minutes)
+    const SLEIGH_FLYBY_DURATION_MS = 12000;    // 12 seconds smoothly gliding across the sky
     let sleighFlybyRafId = null;
     let isSleighFlybyActive = false;
     let nextSleighDirectionLeftToRight = true;
-    state.lastSleighHourSlot = Math.floor(Date.now() / QR_ROTATION_MS);
+    let sleighMusicStopFns = [];
+    state.lastSleighHalfHourSlot = Math.floor(Date.now() / SLEIGH_INTERVAL_MS);
 
-    // 🎅 Play Jolly "Ho! Ho! Ho!" Laugh + 10-Second Shimmering Sleigh Bells & Magical Stardust Chimes
+    function stopSleighMusic() {
+      while (sleighMusicStopFns.length > 0) {
+        const fn = sleighMusicStopFns.pop();
+        try { fn(); } catch (e) {}
+      }
+    }
+
+    // 🎶 Play Pure 12-Second Concert Celesta + Warm Orchestral Strings + Harmony + Harp + Silvery Sleigh Bells Christmas Suite (NO Speech)
     function playSantaHoHoHoSound10s() {
+      stopSleighMusic();
       if (!state.soundEnabled) return;
 
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-      try {
-        if (!window._santaMp3) {
-          window._santaMp3 = new Audio('https://bensonhuang021.github.io/hohoho.mp3');
-        }
-        window._santaMp3.pause();
-        window._santaMp3.currentTime = 0;
-        window._santaMp3.play().catch(function(){});
-      } catch (e) {}
-      return; // 👈 這行會直接結束函式，讓下面原本的中文語音全部不會執行！
-
-      // Layer A: Browser SpeechSynthesis deep jolly Santa "Ho! Ho! Ho!" voice (when available)
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter1 = new SpeechSynthesisUtterance('Ho! Ho! Ho! Merry Christmas!');
-          utter1.lang = 'en-US';
-          utter1.pitch = 0.55;
-          utter1.rate = 0.85;
-          utter1.volume = 1.0;
-          window.speechSynthesis.speak(utter1);
-
-          setTimeout(() => {
-            if (!isSleighFlybyActive || !state.soundEnabled) return;
-            try {
-              const utter2 = new SpeechSynthesisUtterance('Ho! Ho! Ho! 聖誕快樂！');
-              utter2.lang = 'zh-TW';
-              utter2.pitch = 0.6;
-              utter2.rate = 0.9;
-              utter2.volume = 1.0;
-              window.speechSynthesis.speak(utter2);
-            } catch (e) {}
-          }, 4800);
-        }
-      } catch (e) {}
-
-      // Layer B: Web Audio API Formant-Synthesized Deep Santa "Ho! Ho! Ho!" Vocal + 10s Sleigh Bells & Chimes
       const ctx = getOrCreateAudioContext();
       if (!ctx) return;
       try {
-        const now = ctx.currentTime + 0.04;
+        const now = ctx.currentTime + 0.05;
+
+        // Smooth full-warmth concert master envelope (no voice ducking)
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.75, now);
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.linearRampToValueAtTime(0.80, now + 0.40);
+        master.gain.setValueAtTime(0.80, now + 10.7);
+        master.gain.exponentialRampToValueAtTime(0.001, now + 12.6);
         master.connect(ctx.destination);
 
-        // Helper to synthesize a single resonant male baritone "HO!" syllable using vocal tract formants (F1=460Hz, F2=840Hz)
-        function scheduleHoSyllable(startTime, basePitch, duration) {
-          const hLen = Math.floor(ctx.sampleRate * 0.05);
-          const hBuf = ctx.createBuffer(1, hLen, ctx.sampleRate);
-          const hData = hBuf.getChannelData(0);
-          for (let i = 0; i < hLen; i++) {
-            hData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.02));
-          }
-          const hSrc = ctx.createBufferSource();
-          hSrc.buffer = hBuf;
-          const hFilter = ctx.createBiquadFilter();
-          hFilter.type = 'bandpass';
-          hFilter.frequency.setValueAtTime(750, startTime);
-          hFilter.Q.setValueAtTime(2.0, startTime);
-          const hGain = ctx.createGain();
-          hGain.gain.setValueAtTime(0.22, startTime);
-          hSrc.connect(hFilter);
-          hFilter.connect(hGain);
-          hGain.connect(master);
-          hSrc.start(startTime);
+        // Warm Concert-Hall Shimmer Reverb Bus
+        const reverbSend = ctx.createGain();
+        reverbSend.gain.setValueAtTime(0.36, now);
+        const delay1 = ctx.createDelay(1.0);
+        const delay2 = ctx.createDelay(1.0);
+        delay1.delayTime.setValueAtTime(0.18, now);
+        delay2.delayTime.setValueAtTime(0.31, now);
+        const fb1 = ctx.createGain();
+        const fb2 = ctx.createGain();
+        fb1.gain.setValueAtTime(0.32, now);
+        fb2.gain.setValueAtTime(0.26, now);
+        const rvFilter = ctx.createBiquadFilter();
+        rvFilter.type = 'lowpass';
+        rvFilter.frequency.setValueAtTime(2900, now);
 
-          const glottal = ctx.createOscillator();
-          const subOsc = ctx.createOscillator();
-          glottal.type = 'sawtooth';
-          subOsc.type = 'triangle';
-          glottal.frequency.setValueAtTime(basePitch * 0.95, startTime);
-          glottal.frequency.linearRampToValueAtTime(basePitch * 1.08, startTime + duration * 0.25);
-          glottal.frequency.exponentialRampToValueAtTime(basePitch * 0.82, startTime + duration);
+        reverbSend.connect(delay1);
+        reverbSend.connect(delay2);
+        delay1.connect(rvFilter);
+        delay2.connect(rvFilter);
+        rvFilter.connect(master);
+        delay1.connect(fb1);
+        fb1.connect(delay2);
+        delay2.connect(fb2);
+        fb2.connect(delay1);
 
-          subOsc.frequency.setValueAtTime(basePitch * 0.5, startTime);
-          subOsc.frequency.exponentialRampToValueAtTime(basePitch * 0.41, startTime + duration);
-
-          const f1 = ctx.createBiquadFilter();
-          f1.type = 'bandpass';
-          f1.frequency.setValueAtTime(460, startTime);
-          f1.Q.setValueAtTime(4.5, startTime);
-
-          const f2 = ctx.createBiquadFilter();
-          f2.type = 'bandpass';
-          f2.frequency.setValueAtTime(840, startTime);
-          f2.Q.setValueAtTime(5.0, startTime);
-
-          const vGain = ctx.createGain();
-          vGain.gain.setValueAtTime(0.001, startTime);
-          vGain.gain.linearRampToValueAtTime(0.42, startTime + 0.035);
-          vGain.gain.setValueAtTime(0.38, startTime + duration * 0.55);
-          vGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-          glottal.connect(f1);
-          glottal.connect(f2);
-          subOsc.connect(f1);
-          f1.connect(vGain);
-          f2.connect(vGain);
-          vGain.connect(master);
-
-          glottal.start(startTime);
-          subOsc.start(startTime);
-          glottal.stop(startTime + duration + 0.02);
-          subOsc.stop(startTime + duration + 0.02);
-        }
-
-        // Schedule 3 bursts of "Ho! Ho! Ho!" across the 10-second flyby (at 0.25s, 3.6s, and 7.0s)
-        [0.25, 3.6, 7.0].forEach((burstStart) => {
-          scheduleHoSyllable(now + burstStart, 130, 0.28);
-          scheduleHoSyllable(now + burstStart + 0.34, 124, 0.28);
-          scheduleHoSyllable(now + burstStart + 0.68, 116, 0.42);
+        sleighMusicStopFns.push(() => {
+          try {
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.setValueAtTime(0.0001, ctx.currentTime);
+            master.disconnect();
+          } catch (e) {}
         });
 
-        // Schedule 10 seconds of shimmering Reindeer Sleigh Bells (40 rhythmic jingles)
-        const bellNoiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.09), ctx.sampleRate);
-        const bellData = bellNoiseBuf.getChannelData(0);
-        for (let i = 0; i < bellData.length; i++) {
-          bellData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.025));
+        // Helper: Concert Celesta / Swiss Music Box Note
+        function playCelestaNote(freq, startSec, durSec, vol = 0.16) {
+          const t0 = now + startSec;
+          const layers = [
+            { mult: 1.0, type: 'sine',     gain: vol,        decay: durSec * 1.18 },
+            { mult: 2.0, type: 'sine',     gain: vol * 0.36, decay: durSec * 0.74 },
+            { mult: 3.0, type: 'triangle', gain: vol * 0.08, decay: durSec * 0.42 }
+          ];
+          layers.forEach((l) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = l.type;
+            osc.frequency.setValueAtTime(freq * l.mult, t0);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.linearRampToValueAtTime(l.gain, t0 + 0.014);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(0.08, l.decay));
+            osc.connect(g);
+            g.connect(master);
+            g.connect(reverbSend);
+            osc.start(t0);
+            osc.stop(t0 + l.decay + 0.05);
+          });
         }
 
-        const bellFreqs = [2637, 3136, 3520, 4186];
-        for (let step = 0; step < 40; step++) {
-          const tStep = now + step * 0.24;
+        // Helper: Warm Cinematic String Pad Chord
+        function playWarmStringChord(freqs, startSec, durSec, vol = 0.046) {
+          const t0 = now + startSec;
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(1120, t0);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(vol, t0 + 0.45);
+          g.gain.setValueAtTime(vol * 0.92, t0 + Math.max(0.5, durSec - 0.55));
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + durSec);
+          lp.connect(g);
+          g.connect(master);
+
+          freqs.forEach((f) => {
+            const osc = ctx.createOscillator();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, t0);
+            osc.connect(lp);
+            osc.start(t0);
+            osc.stop(t0 + durSec + 0.06);
+          });
+        }
+
+        // Helper: Shimmering Harp Glissando / Roll
+        function playHarpRoll(freqs, startSec, stepSec = 0.055, vol = 0.095) {
+          freqs.forEach((f, idx) => {
+            playCelestaNote(f, startSec + idx * stepSec, 1.45, vol);
+          });
+        }
+
+        const P = {
+          C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00,
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+          C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+          C6: 1046.50, D6: 1174.66, E6: 1318.51, G6: 1567.98
+        };
+
+        // 1. Magical Opening Harp Cascade
+        playHarpRoll([P.C4, P.E4, P.G4, P.B4, P.C5, P.E5, P.G5, P.C6], 0.0, 0.05, 0.088);
+
+        // 2. Warm Cinematic String Pad Progression
+        playWarmStringChord([P.C3, P.G3, P.E4, P.B4], 0.0, 3.3, 0.050);  // Cmaj7
+        playWarmStringChord([P.A3, P.E4, P.A4, P.C5], 3.1, 2.5, 0.044);  // Am7
+        playWarmStringChord([P.F3, P.C4, P.F4, P.A4], 5.4, 2.2, 0.048);  // Fmaj7
+        playWarmStringChord([P.C3, P.G3, P.E4, P.C5], 7.4, 1.6, 0.048);  // C
+        playWarmStringChord([P.G3, P.D4, P.G4, P.B4], 8.9, 1.4, 0.048);  // G7
+        playWarmStringChord([P.C3, P.G3, P.E4, P.G4, P.D5], 10.1, 2.4, 0.058); // Cmaj9 Grand Finale
+
+        // 3. Beloved Jingle Bells Chorus + Warm Harmony Voice
+        const beat = 0.41;
+        const melody = [
+          // Phrase 1: "Jingle bells, jingle bells, jingle all the way"
+          { b: 1.0, d: 0.9, f: P.E5, h: P.C5 }, { b: 2.0, d: 0.9, f: P.E5, h: P.C5 }, { b: 3.0, d: 1.7, f: P.E5, h: P.G4 },
+          { b: 5.0, d: 0.9, f: P.E5, h: P.C5 }, { b: 6.0, d: 0.9, f: P.E5, h: P.C5 }, { b: 7.0, d: 1.7, f: P.E5, h: P.G4 },
+          { b: 9.0, d: 0.9, f: P.E5, h: P.C5 }, { b: 10.0, d: 0.9, f: P.G5, h: P.E5 }, { b: 11.0, d: 1.3, f: P.C5, h: P.G4 }, { b: 12.3, d: 0.6, f: P.D5, h: P.B4 },
+          { b: 13.0, d: 2.5, f: P.E5, h: P.C5 },
+          // Phrase 2: "Oh what fun it is to ride in a one-horse open sleigh!"
+          { b: 16.0, d: 0.85, f: P.F5, h: P.A4 }, { b: 16.9, d: 0.85, f: P.F5, h: P.A4 }, { b: 17.8, d: 1.1, f: P.F5, h: P.C5 }, { b: 19.0, d: 0.5, f: P.F5 },
+          { b: 19.6, d: 0.85, f: P.F5, h: P.A4 }, { b: 20.5, d: 0.85, f: P.E5, h: P.G4 }, { b: 21.4, d: 0.85, f: P.E5, h: P.G4 }, { b: 22.3, d: 0.45, f: P.E5 },
+          { b: 22.8, d: 0.85, f: P.G5, h: P.B4 }, { b: 23.7, d: 0.85, f: P.G5, h: P.B4 }, { b: 24.6, d: 0.85, f: P.F5, h: P.B4 }, { b: 25.5, d: 0.85, f: P.D5, h: P.G4 },
+          { b: 26.4, d: 3.0, f: P.C5, h: P.E4 }
+        ];
+
+        melody.forEach((n) => {
+          playCelestaNote(n.f, n.b * beat, n.d * beat * 1.18, 0.165);
+          if (n.h) {
+            playCelestaNote(n.h, n.b * beat, n.d * beat * 1.1, 0.068);
+          }
+        });
+
+        // Mid-song dreamy harp sparkle bridge + Grand sparkling finale arpeggio
+        playHarpRoll([P.E5, P.G5, P.C6, P.E6], 5.6, 0.065, 0.075);
+        playHarpRoll([P.C5, P.E5, P.G5, P.B5, P.C6, P.E6, P.G6], 10.45, 0.068, 0.105);
+
+        // 4. Delicate Silvery Sleigh Bells (light, airy holiday rhythm)
+        const bellBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.085), ctx.sampleRate);
+        const bellData = bellBuf.getChannelData(0);
+        for (let i = 0; i < bellData.length; i++) {
+          bellData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.022));
+        }
+        for (let step = 0; step < 28; step++) {
+          const tStep = now + 0.35 + step * beat;
           const nSrc = ctx.createBufferSource();
-          nSrc.buffer = bellNoiseBuf;
+          nSrc.buffer = bellBuf;
           const bp = ctx.createBiquadFilter();
           bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(8400, tStep);
-          bp.Q.setValueAtTime(3.0, tStep);
+          bp.frequency.setValueAtTime(6800, tStep);
+          bp.Q.setValueAtTime(3.2, tStep);
           const nG = ctx.createGain();
-          nG.gain.setValueAtTime(step % 2 === 0 ? 0.11 : 0.06, tStep);
+          nG.gain.setValueAtTime(step % 2 === 0 ? 0.055 : 0.032, tStep);
           nSrc.connect(bp);
           bp.connect(nG);
           nG.connect(master);
           nSrc.start(tStep);
-
-          if (step % 2 === 0) {
-            const bf = bellFreqs[(step / 2) % bellFreqs.length];
-            const bOsc = ctx.createOscillator();
-            const bG = ctx.createGain();
-            bOsc.type = 'sine';
-            bOsc.frequency.setValueAtTime(bf, tStep);
-            bG.gain.setValueAtTime(0.001, tStep);
-            bG.gain.linearRampToValueAtTime(0.05, tStep + 0.008);
-            bG.gain.exponentialRampToValueAtTime(0.0001, tStep + 0.22);
-            bOsc.connect(bG);
-            bG.connect(master);
-            bOsc.start(tStep);
-            bOsc.stop(tStep + 0.24);
-          }
         }
       } catch (e) {}
     }
@@ -1954,15 +2326,8 @@
       const flipTransform = isLeftToRight ? 'scale(1, 1)' : 'scale(-1, 1)';
       return `
         <div class="relative flex flex-col items-center select-none pointer-events-none">
-          <div class="mb-1 px-3.5 py-1 rounded-full bg-gradient-to-r from-red-700/95 via-amber-500/95 to-red-700/95 border-2 border-amber-200 shadow-[0_0_24px_rgba(251,191,36,0.95)] flex items-center gap-2">
-            <span class="text-sm sm:text-base animate-bounce">🎅🦌</span>
-            <span class="text-xs sm:text-sm font-black text-white tracking-wide drop-shadow">
-              Ho! Ho! Ho! 整點報時・聖誕老人滿載禮物飛越天際！
-            </span>
-          </div>
-
           <div style="transform: ${flipTransform};">
-            <svg viewBox="0 0 430 145" class="w-[290px] sm:w-[410px] h-auto overflow-visible drop-shadow-[0_8px_18px_rgba(251,191,36,0.65)]">
+            <svg viewBox="0 0 430 145" class="w-[270px] sm:w-[390px] h-auto overflow-visible drop-shadow-[0_6px_22px_rgba(253,224,71,0.8)]">
               <defs>
                 <linearGradient id="sleighBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#ef4444" />
@@ -2112,58 +2477,369 @@
         : nextSleighDirectionLeftToRight;
       nextSleighDirectionLeftToRight = !isLeftToRight;
 
+      const stageW = skyLayer.clientWidth || 720;
+      const stageH = skyLayer.clientHeight || 800;
+
+      // 1. Enchanted Golden-Emerald Aurora Sky Shimmer Overlay during the sleigh's magical visit
+      const magicAurora = document.createElement('div');
+      magicAurora.className = 'absolute inset-x-0 top-0 h-[45%] pointer-events-none opacity-0 transition-opacity duration-[1600ms]';
+      magicAurora.style.background =
+        'radial-gradient(ellipse 75% 55% at 50% 18%, rgba(254, 240, 138, 0.28), rgba(52, 211, 153, 0.16) 45%, rgba(167, 139, 250, 0.10) 72%, transparent 100%)';
+      skyLayer.appendChild(magicAurora);
+      requestAnimationFrame(() => { magicAurora.style.opacity = '1'; });
+
+      // 2. High-FPS Magical Canvas for Golden Stardust Ribbon Trail, Pixie Dust Cascade, Rudolph Beacon & Enchanted Floating Gifts!
+      const magicCanvas = document.createElement('canvas');
+      magicCanvas.className = 'absolute inset-0 w-full h-full pointer-events-none';
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      magicCanvas.width = Math.max(360, Math.floor(stageW * dpr));
+      magicCanvas.height = Math.max(400, Math.floor(stageH * dpr));
+      skyLayer.appendChild(magicCanvas);
+      const mCtx = magicCanvas.getContext('2d');
+
+      // 3. Dreamy Centered Holiday Calligraphy Greeting Ribbon
+      const greetingBanner = document.createElement('div');
+      greetingBanner.className = 'absolute left-1/2 top-[7.5%] -translate-x-1/2 pointer-events-none select-none opacity-0 transition-all duration-[1400ms]';
+      greetingBanner.style.transform = 'translate(-50%, 8px) scale(0.95)';
+      greetingBanner.innerHTML = `
+        <div class="px-5 py-1.5 rounded-full bg-slate-950/70 backdrop-blur-md border border-amber-300/75 shadow-[0_0_32px_rgba(253,224,71,0.65)] flex items-center gap-2 whitespace-nowrap">
+          <span class="text-sm sm:text-base">✨</span>
+          <span class="text-xs sm:text-sm font-black bg-gradient-to-r from-amber-200 via-yellow-100 to-emerald-200 bg-clip-text text-transparent tracking-wider">
+            Merry Christmas・祝大家聖誕快樂
+          </span>
+          <span class="text-sm sm:text-base">🎄</span>
+        </div>
+      `;
+      skyLayer.appendChild(greetingBanner);
+      setTimeout(() => {
+        if (!isSleighFlybyActive) return;
+        greetingBanner.style.opacity = '1';
+        greetingBanner.style.transform = 'translate(-50%, 0px) scale(1)';
+      }, 280);
+
+      // 4. Articulated Sleigh & Reindeer Team Element
       const wrapper = document.createElement('div');
-      wrapper.className = 'absolute top-[11%] left-0 pointer-events-none select-none will-change-transform';
+      wrapper.className = 'absolute top-[13%] left-0 pointer-events-none select-none will-change-transform';
       wrapper.innerHTML = buildReindeerSantaSleighSvg(isLeftToRight);
       skyLayer.appendChild(wrapper);
 
       playSantaHoHoHoSound10s();
 
       const startPerf = performance.now();
-      const stageWidth = skyLayer.clientWidth || window.innerWidth || 960;
-      const sleighWidth = 420;
-      const startX = isLeftToRight ? -sleighWidth : (stageWidth + 60);
-      const endX = isLeftToRight ? (stageWidth + 60) : -sleighWidth;
+      let lastPerf = startPerf;
+      const sleighWidth = stageW < 640 ? 275 : 395;
+      const sleighBaseY = stageH * 0.13 + 72;
+      const startX = isLeftToRight ? -sleighWidth : (stageW + 40);
+      const endX = isLeftToRight ? (stageW + 40) : -sleighWidth;
 
       const waveArm = wrapper.querySelector('.sleigh-santa-wave-arm');
       const reindeerUnits = Array.from(wrapper.querySelectorAll('.reindeer-unit'));
 
+      // Magic Canvas particle pools
+      const ribbonPoints = [];
+      const pixieDust = [];
+      const floatingGifts = [];
+      const magicBursts = [];
+      let nextGiftDropSec = 1.6;
+      const dustColors = ['255, 255, 255', '254, 240, 138', '167, 243, 208', '186, 230, 253', '253, 186, 116'];
+      const giftPalettes = [
+        { box: '#dc2626', ribbon: '#fef08a', glow: 'rgba(253, 224, 71, 0.85)' },
+        { box: '#059669', ribbon: '#fde047', glow: 'rgba(52, 211, 153, 0.85)' },
+        { box: '#7c3aed', ribbon: '#ffffff', glow: 'rgba(196, 181, 253, 0.85)' },
+        { box: '#0284c7', ribbon: '#fda4af', glow: 'rgba(125, 211, 252, 0.85)' }
+      ];
+
+      const totalVisualDurationMs = SLEIGH_FLYBY_DURATION_MS + 1800; // Extra 1.8s so lingering stardust dissolves gracefully!
+
+      function drawMiniStar(ctx, x, y, r, rot, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const rad = k % 2 === 0 ? r : r * 0.24;
+          const ang = (k * Math.PI) / 4;
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
       function animateFlyby(nowPerf) {
         if (!isSleighFlybyActive) return;
+        const dt = Math.min(0.05, Math.max(0.001, (nowPerf - lastPerf) / 1000));
+        lastPerf = nowPerf;
+
         const elapsed = nowPerf - startPerf;
         const progress = Math.min(1, elapsed / SLEIGH_FLYBY_DURATION_MS);
-
-        const curX = startX + (endX - startX) * progress;
         const tSec = elapsed / 1000;
-        const bobY = Math.sin(tSec * 2.4) * 18;
-        const pitchDeg = Math.cos(tSec * 2.4) * 5 * (isLeftToRight ? 1 : -1);
 
-        wrapper.style.transform = `translate3d(${curX.toFixed(1)}px, ${bobY.toFixed(1)}px, 0) rotate(${pitchDeg.toFixed(1)}deg)`;
+        // Smooth graceful swooping arc across the upper sky
+        const curX = startX + (endX - startX) * progress;
+        const swoopArcY = -Math.sin(progress * Math.PI) * 28;
+        const bobY = swoopArcY + Math.sin(tSec * 2.3) * 14;
+        const pitchDeg = Math.cos(tSec * 2.3) * 4.5 * (isLeftToRight ? 1 : -1);
 
-        if (waveArm) {
-          const armDeg = Math.sin(tSec * 10) * 24;
-          waveArm.style.transform = `rotate(${armDeg.toFixed(1)}deg)`;
+        if (elapsed <= SLEIGH_FLYBY_DURATION_MS) {
+          wrapper.style.transform = `translate3d(${curX.toFixed(1)}px, ${bobY.toFixed(1)}px, 0) rotate(${pitchDeg.toFixed(1)}deg)`;
+
+          if (waveArm) {
+            const armDeg = Math.sin(tSec * 9.5) * 24;
+            waveArm.style.transform = `rotate(${armDeg.toFixed(1)}deg)`;
+          }
+
+          reindeerUnits.forEach((rUnit, rIdx) => {
+            const phase = tSec * 12.5 + rIdx * 1.4;
+            const frontLegs = rUnit.querySelector('.reindeer-legs-front');
+            const backLegs = rUnit.querySelector('.reindeer-legs-back');
+            const rBounce = Math.sin(phase) * 3.5;
+            const baseTx = rIdx === 0 ? 225 : 325;
+            const baseTy = (rIdx === 0 ? 34 : 28) + rBounce;
+            rUnit.setAttribute('transform', `translate(${baseTx}, ${baseTy.toFixed(1)})`);
+            if (frontLegs) frontLegs.style.transform = `rotate(${(Math.sin(phase) * 32).toFixed(1)}deg)`;
+            if (backLegs) backLegs.style.transform = `rotate(${(-Math.sin(phase) * 32).toFixed(1)}deg)`;
+          });
+
+          // Track exact sleigh runner tail & Rudolph nose coordinates for magical effects
+          const tailX = isLeftToRight ? (curX + sleighWidth * 0.14) : (curX + sleighWidth * 0.86);
+          const tailY = sleighBaseY + bobY + 14;
+          const noseX = isLeftToRight ? (curX + sleighWidth * 0.94) : (curX + sleighWidth * 0.06);
+          const noseY = sleighBaseY + bobY - 12;
+
+          ribbonPoints.push({ x: tailX, y: tailY, age: 0 });
+          if (ribbonPoints.length > 90) ribbonPoints.shift();
+
+          // Continuous cascading golden pixie dust shower from the sleigh & reindeer hooves!
+          for (let s = 0; s < 5; s++) {
+            const spreadX = curX + sleighWidth * (0.08 + Math.random() * 0.82);
+            const spreadY = sleighBaseY + bobY + (Math.random() - 0.35) * 34;
+            pixieDust.push({
+              x: spreadX,
+              y: spreadY,
+              vx: (isLeftToRight ? -1 : 1) * (12 + Math.random() * 26) + (Math.random() - 0.5) * 20,
+              vy: 22 + Math.random() * 48,
+              size: 1.5 + Math.random() * 3.2,
+              isStar: Math.random() < 0.55,
+              age: 0,
+              life: 1.6 + Math.random() * 2.2,
+              phase: Math.random() * Math.PI * 2,
+              rgb: dustColors[Math.floor(Math.random() * dustColors.length)]
+            });
+          }
+
+          // Drop floating enchanted mini-gifts & wishing stars across the middle sky
+          if (tSec >= nextGiftDropSec && progress > 0.14 && progress < 0.84) {
+            nextGiftDropSec = tSec + 0.95 + Math.random() * 0.45;
+            const dropX = curX + sleighWidth * (isLeftToRight ? 0.24 : 0.76);
+            const dropY = sleighBaseY + bobY + 12;
+            floatingGifts.push({
+              x: dropX,
+              y: dropY,
+              vy: 42 + Math.random() * 22,
+              swayAmp: 14 + Math.random() * 14,
+              swayPhase: Math.random() * Math.PI * 2,
+              size: 11 + Math.random() * 6,
+              isStar: Math.random() < 0.4,
+              palette: giftPalettes[Math.floor(Math.random() * giftPalettes.length)],
+              age: 0,
+              life: 3.4 + Math.random() * 1.4
+            });
+          }
+
+          // Fade greeting & aurora gracefully near end
+          if (progress > 0.84) {
+            greetingBanner.style.opacity = '0';
+            magicAurora.style.opacity = '0';
+          }
+
+          // Render Rudolph's pulsing ruby-gold beacon light
+          if (mCtx) {
+            mCtx.save();
+            mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            mCtx.clearRect(0, 0, stageW, stageH);
+
+            // (i) Rudolph Glowing Nose Beacon
+            const beaconPulse = 0.85 + 0.25 * Math.sin(tSec * 9);
+            const rGrad = mCtx.createRadialGradient(noseX, noseY, 2, noseX, noseY, 46 * beaconPulse);
+            rGrad.addColorStop(0, 'rgba(255, 230, 230, 0.85)');
+            rGrad.addColorStop(0.28, 'rgba(248, 113, 113, 0.48)');
+            rGrad.addColorStop(0.65, 'rgba(253, 224, 71, 0.18)');
+            rGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            mCtx.fillStyle = rGrad;
+            mCtx.beginPath();
+            mCtx.arc(noseX, noseY, 46 * beaconPulse, 0, Math.PI * 2);
+            mCtx.fill();
+            mCtx.restore();
+          }
+        } else if (mCtx) {
+          mCtx.save();
+          mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          mCtx.clearRect(0, 0, stageW, stageH);
+          mCtx.restore();
+          if (ribbonPoints.length > 0) ribbonPoints.shift();
+          if (ribbonPoints.length > 0) ribbonPoints.shift();
         }
 
-        reindeerUnits.forEach((rUnit, rIdx) => {
-          const phase = tSec * 13 + rIdx * 1.4;
-          const frontLegs = rUnit.querySelector('.reindeer-legs-front');
-          const backLegs = rUnit.querySelector('.reindeer-legs-back');
-          const rBounce = Math.sin(phase) * 3.5;
-          const baseTx = rIdx === 0 ? 225 : 325;
-          const baseTy = (rIdx === 0 ? 34 : 28) + rBounce;
-          rUnit.setAttribute('transform', `translate(${baseTx}, ${baseTy.toFixed(1)})`);
-          if (frontLegs) frontLegs.style.transform = `rotate(${(Math.sin(phase) * 32).toFixed(1)}deg)`;
-          if (backLegs) backLegs.style.transform = `rotate(${(-Math.sin(phase) * 32).toFixed(1)}deg)`;
-        });
+        // Draw Magic Canvas Layers (Golden-Aurora Ribbon, Enchanted Floating Gifts, Pixie Dust Shower & Sparkle Bursts)
+        if (mCtx) {
+          mCtx.save();
+          mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        if (progress < 1) {
+          // (ii) Luminous Golden-Aurora Magic Ribbon Wake
+          for (let i = ribbonPoints.length - 1; i >= 0; i--) {
+            ribbonPoints[i].age += dt;
+            if (ribbonPoints[i].age > 2.4) ribbonPoints.splice(i, 1);
+          }
+          if (ribbonPoints.length >= 2) {
+            mCtx.save();
+            mCtx.lineCap = 'round';
+            for (let i = 1; i < ribbonPoints.length; i++) {
+              const p0 = ribbonPoints[i - 1];
+              const p1 = ribbonPoints[i];
+              const frac = i / (ribbonPoints.length - 1);
+              const ageFade = Math.max(0, 1 - p1.age / 2.4);
+              const alpha = Math.pow(frac, 1.5) * ageFade;
+              if (alpha < 0.01) continue;
+
+              // Outer emerald-cyan aurora glow
+              mCtx.beginPath();
+              mCtx.moveTo(p0.x, p0.y);
+              mCtx.lineTo(p1.x, p1.y);
+              mCtx.strokeStyle = `rgba(110, 231, 183, ${(alpha * 0.24).toFixed(3)})`;
+              mCtx.lineWidth = Math.max(1.5, frac * 22);
+              mCtx.stroke();
+
+              // Middle warm golden stardust ribbon
+              mCtx.beginPath();
+              mCtx.moveTo(p0.x, p0.y);
+              mCtx.lineTo(p1.x, p1.y);
+              mCtx.strokeStyle = `rgba(253, 224, 71, ${(alpha * 0.56).toFixed(3)})`;
+              mCtx.lineWidth = Math.max(1, frac * 9);
+              mCtx.stroke();
+
+              // Pure incandescent starlight core
+              mCtx.beginPath();
+              mCtx.moveTo(p0.x, p0.y);
+              mCtx.lineTo(p1.x, p1.y);
+              mCtx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.88).toFixed(3)})`;
+              mCtx.lineWidth = Math.max(0.6, frac * 2.6);
+              mCtx.stroke();
+            }
+            mCtx.restore();
+          }
+
+          // (iii) Floating Enchanted Mini-Gifts & Wishing Stars drifting down over the tree
+          for (let i = floatingGifts.length - 1; i >= 0; i--) {
+            const g = floatingGifts[i];
+            g.age += dt;
+            if (g.age >= g.life || g.y > stageH * 0.78) {
+              // Dissolve into a joyful burst of golden starlight sparkles!
+              for (let b = 0; b < 10; b++) {
+                const a = (b / 10) * Math.PI * 2 + Math.random() * 0.4;
+                const sp = 18 + Math.random() * 32;
+                magicBursts.push({
+                  x: g.x + Math.sin(g.age * 2.2 + g.swayPhase) * g.swayAmp,
+                  y: g.y,
+                  vx: Math.cos(a) * sp,
+                  vy: Math.sin(a) * sp,
+                  size: 2.2 + Math.random() * 2.4,
+                  age: 0,
+                  life: 0.9 + Math.random() * 0.5,
+                  rgb: dustColors[b % dustColors.length]
+                });
+              }
+              floatingGifts.splice(i, 1);
+              continue;
+            }
+
+            g.y += g.vy * dt;
+            const gx = g.x + Math.sin(g.age * 2.2 + g.swayPhase) * g.swayAmp;
+            const fade = g.age < 0.35 ? (g.age / 0.35) : (g.age > g.life - 0.7 ? Math.max(0, (g.life - g.age) / 0.7) : 1);
+
+            mCtx.save();
+            mCtx.globalAlpha = fade;
+            mCtx.shadowColor = g.palette.glow;
+            mCtx.shadowBlur = 12;
+
+            if (g.isStar) {
+              drawMiniStar(mCtx, gx, g.y, g.size * 0.95, g.age * 1.4, '#fef08a');
+              drawMiniStar(mCtx, gx, g.y, g.size * 0.5, -g.age * 1.4, '#ffffff');
+            } else {
+              const s = g.size;
+              mCtx.translate(gx, g.y);
+              mCtx.rotate(Math.sin(g.age * 2.5 + g.swayPhase) * 0.24);
+              // Tiny glowing fairy gift box
+              mCtx.fillStyle = g.palette.box;
+              mCtx.fillRect(-s / 2, -s / 2, s, s);
+              mCtx.fillStyle = g.palette.ribbon;
+              mCtx.fillRect(-s * 0.14, -s / 2, s * 0.28, s);
+              mCtx.fillRect(-s / 2, -s * 0.14, s, s * 0.28);
+              mCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+              mCtx.lineWidth = 1;
+              mCtx.strokeRect(-s / 2, -s / 2, s, s);
+            }
+            mCtx.restore();
+          }
+
+          // (iv) Cascading Pixie Dust Sparkles
+          for (let i = pixieDust.length - 1; i >= 0; i--) {
+            const p = pixieDust[i];
+            p.age += dt;
+            if (p.age >= p.life) {
+              pixieDust.splice(i, 1);
+              continue;
+            }
+            p.x += p.vx * dt + Math.sin(p.age * 3 + p.phase) * 8 * dt;
+            p.y += p.vy * dt;
+            p.vx *= 0.985;
+            const frac = p.age / p.life;
+            const fade = frac < 0.12 ? (frac / 0.12) : Math.pow(1 - (frac - 0.12) / 0.88, 1.5);
+            const twinkle = 0.4 + 0.6 * Math.sin(p.age * 10 + p.phase);
+            const a = fade * twinkle * 0.92;
+            if (a <= 0.01) continue;
+
+            mCtx.save();
+            mCtx.shadowColor = `rgba(${p.rgb}, 0.88)`;
+            mCtx.shadowBlur = 7;
+            if (p.isStar) {
+              drawMiniStar(mCtx, p.x, p.y, p.size * 2.2, p.phase + p.age, `rgba(${p.rgb}, ${a.toFixed(3)})`);
+            } else {
+              mCtx.beginPath();
+              mCtx.arc(p.x, p.y, p.size * (0.65 + 0.35 * fade), 0, Math.PI * 2);
+              mCtx.fillStyle = `rgba(${p.rgb}, ${a.toFixed(3)})`;
+              mCtx.fill();
+            }
+            mCtx.restore();
+          }
+
+          // (v) Dissolved Gift Starlight Bursts
+          for (let i = magicBursts.length - 1; i >= 0; i--) {
+            const b = magicBursts[i];
+            b.age += dt;
+            if (b.age >= b.life) {
+              magicBursts.splice(i, 1);
+              continue;
+            }
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.vx *= 0.95;
+            b.vy *= 0.95;
+            const alpha = Math.pow(1 - b.age / b.life, 1.4);
+            drawMiniStar(mCtx, b.x, b.y, b.size * 2.0, b.age * 2, `rgba(${b.rgb}, ${alpha.toFixed(3)})`);
+          }
+
+          mCtx.restore();
+        }
+
+        if (elapsed < totalVisualDurationMs) {
           sleighFlybyRafId = requestAnimationFrame(animateFlyby);
         } else {
           isSleighFlybyActive = false;
-          if ('speechSynthesis' in window) {
-            try { window.speechSynthesis.cancel(); } catch (e) {}
-          }
           skyLayer.innerHTML = '';
         }
       }
@@ -2192,6 +2868,31 @@
         if (ageMs > ORNAMENT_TTL_MS) continue;
         const expiresAtMs = createdAtMs + ORNAMENT_TTL_MS;
         if (now >= expiresAtMs) continue;
+        const sheetX = Number(rawItem.x) || 50;
+        const sheetY = Number(rawItem.y) || 42;
+        const localCustomPos = state.customPositions && state.customPositions[idStr];
+        let useLocalCustomPos = false;
+        if (localCustomPos && typeof localCustomPos.x === 'number' && typeof localCustomPos.y === 'number') {
+          const isRecentDrag = typeof localCustomPos.updatedAtMs === 'number' && (now - localCustomPos.updatedAtMs) < 18000;
+          const hasBase = typeof localCustomPos.sheetBaseX === 'number' && typeof localCustomPos.sheetBaseY === 'number';
+          const sheetStillHasOldPos = hasBase &&
+            Math.abs(sheetX - localCustomPos.sheetBaseX) < 0.05 &&
+            Math.abs(sheetY - localCustomPos.sheetBaseY) < 0.05;
+          const sheetMatchesOurMove =
+            Math.abs(sheetX - localCustomPos.x) < 0.05 &&
+            Math.abs(sheetY - localCustomPos.y) < 0.05;
+
+          if (sheetMatchesOurMove) {
+            // Cloud already matches our dragged position — clear temporary override
+            delete state.customPositions[idStr];
+          } else if (isRecentDrag || sheetStillHasOldPos) {
+            // Keep our dragged position so reloading never snaps back before/if cloud updates
+            useLocalCustomPos = true;
+          } else {
+            // Cloud has a brand-new position moved from another device — adopt cloud position!
+            delete state.customPositions[idStr];
+          }
+        }
         seenIds.add(idStr);
         result.push({
           id: idStr,
@@ -2203,12 +2904,10 @@
           author: String(rawItem.author || '匿名同事').slice(0, 20),
           message: String(rawItem.message || '').slice(0, 30),
           theme: String(rawItem.theme || 'amber'),
-          x: (state.customPositions && state.customPositions[idStr] && typeof state.customPositions[idStr].x === 'number')
-            ? state.customPositions[idStr].x
-            : (Number(rawItem.x) || 50),
-          y: (state.customPositions && state.customPositions[idStr] && typeof state.customPositions[idStr].y === 'number')
-            ? state.customPositions[idStr].y
-            : (Number(rawItem.y) || 42),
+          x: useLocalCustomPos ? localCustomPos.x : sheetX,
+          y: useLocalCustomPos ? localCustomPos.y : sheetY,
+          sheetX,
+          sheetY,
           createdAt: rawItem.createdAt || formatRelativeTimeText(createdAtMs),
           createdAtMs,
           expiresAtMs
@@ -2240,16 +2939,16 @@
       return clean;
     }
 
-    function applyParsedStateObject(parsed) {
+    function applyParsedStateObject(parsed, isCurrentVersion = true) {
       if (!parsed || typeof parsed !== 'object') return;
-      if (parsed.deletedIds && typeof parsed.deletedIds === 'object') {
+      if (isCurrentVersion && parsed.deletedIds && typeof parsed.deletedIds === 'object') {
         state.deletedIds = { ...state.deletedIds, ...parsed.deletedIds };
       }
-      if (parsed.customPositions && typeof parsed.customPositions === 'object') {
+      if (isCurrentVersion && parsed.customPositions && typeof parsed.customPositions === 'object') {
         state.customPositions = { ...state.customPositions, ...parsed.customPositions };
       }
       state.customOrnaments = [];
-      if (state.ornaments.length === 0 && Array.isArray(parsed.ornaments)) {
+      if (isCurrentVersion && state.ornaments.length === 0 && Array.isArray(parsed.ornaments)) {
         state.ornaments = filterOrnamentsWithin24Hours(parsed.ornaments);
       }
       if (parsed.title && state.title === '聖誕許願樹・祝福互動牆') state.title = parsed.title;
@@ -2269,26 +2968,36 @@
       if (typeof parsed.googleSheetUrl === 'string' && parsed.googleSheetUrl.trim()) {
         state.googleSheetUrl = parsed.googleSheetUrl.trim();
       }
+      if (parsed.weatherMode && ['auto', 'sunny', 'rain', 'snow'].includes(parsed.weatherMode)) {
+        state.weatherMode = parsed.weatherMode;
+      }
+      if (parsed.timeMode && ['realtime', 'cycle', 'dawn', 'day', 'sunset', 'night'].includes(parsed.timeMode)) {
+        state.timeMode = parsed.timeMode;
+      }
     }
 
     function loadStateFromStorage() {
       // 1. Try window.name first (persists across reloads inside sandboxed about:srcdoc iframes!)
       try {
-        if (window.name && window.name.startsWith('__XMAS_WALL_STATE__:')) {
-          const parsedWin = JSON.parse(window.name.slice('__XMAS_WALL_STATE__:'.length));
-          applyParsedStateObject(parsedWin);
+        if (window.name && window.name.startsWith('__XMAS_WALL_STATE_V6__:')) {
+          const parsedWin = JSON.parse(window.name.slice('__XMAS_WALL_STATE_V6__:'.length));
+          applyParsedStateObject(parsedWin, true);
         }
       } catch (e) {}
 
-      // 2. Try localStorage across current and legacy keys
+      // 2. Try localStorage across current and legacy keys (legacy keys only migrate settings, never stale deletedIds!)
       try {
         for (const key of LEGACY_STORAGE_KEYS) {
           const raw = localStorage.getItem(key);
           if (!raw) continue;
           const parsed = JSON.parse(raw);
-          applyParsedStateObject(parsed);
+          applyParsedStateObject(parsed, key === STORAGE_KEY);
         }
       } catch (e) {}
+
+      // Ensure Google Sheet sync URLs always fall back to defaults if cleared
+      if (!state.googleScriptUrl) state.googleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
+      if (!state.googleSheetUrl) state.googleSheetUrl = DEFAULT_GOOGLE_SHEET_URL;
     }
 
     function saveStateToStorage() {
@@ -2300,6 +3009,8 @@
         qrTargetUrl: state.qrTargetUrl,
         googleScriptUrl: state.googleScriptUrl,
         googleSheetUrl: state.googleSheetUrl,
+        weatherMode: state.weatherMode,
+        timeMode: state.timeMode,
         deletedIds: state.deletedIds,
         customPositions: state.customPositions,
         customOrnaments: [],
@@ -2316,11 +3027,13 @@
           qrTargetUrl: state.qrTargetUrl,
           googleScriptUrl: state.googleScriptUrl,
           googleSheetUrl: state.googleSheetUrl,
+          weatherMode: state.weatherMode,
+          timeMode: state.timeMode,
           deletedIds: state.deletedIds,
           customPositions: state.customPositions,
           ornaments: state.ornaments
         });
-        window.name = '__XMAS_WALL_STATE__:' + lightPayloadStr;
+        window.name = '__XMAS_WALL_STATE_V6__:' + lightPayloadStr;
       } catch (e) {}
     }
 
@@ -2348,14 +3061,34 @@
     async function updateOrnamentPositionInGoogleSheet(itemId, x, y) {
       const gasUrl = (state.googleScriptUrl || '').trim();
       if (!gasUrl || !itemId) return;
+      const payload = JSON.stringify({ action: 'update_position', id: itemId, x: Number(x), y: Number(y) });
       try {
-        await fetch(gasUrl, {
+        const res = await fetch(gasUrl, {
           method: 'POST',
-          mode: 'no-cors',
+          keepalive: true,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'update_position', id: itemId, x: Number(x), y: Number(y) })
+          body: payload
         });
-      } catch (e) {}
+        const data = await res.json().catch(() => null);
+        if (data && data.status === 'position_updated') {
+          showToast('📍 吊飾新位置已同步儲存至 Google Sheet！');
+          return;
+        }
+        if (data && data.status === 'ignored_empty') {
+          showToast('⚠️ 已保留於本機！提醒：雲端 Apps Script 需從「設定」複製新版程式碼重新部署，才可把新位置寫入 Google Sheet 跨裝置同步。');
+          return;
+        }
+      } catch (e) {
+        try {
+          await fetch(gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payload
+          });
+        } catch (err) {}
+      }
     }
 
     async function deleteOrnamentFromGoogleSheet(itemId) {
@@ -2410,8 +3143,14 @@
             const newlyArrived = nextOrnaments.filter(o => !prevIds.has(o.id));
             state.ornaments = nextOrnaments;
             saveStateToStorage();
-            if (!state.isDraggingOrnament) renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
-            renderMarqueeContent();
+            const nextTreeSig = computeTreeRenderSignature();
+            const nextMarqueeSig = computeMarqueeSignature();
+            if (!state.isDraggingOrnament && (newlyArrived.length > 0 || nextTreeSig !== state.lastTreeSignature)) {
+              renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
+            }
+            if (nextMarqueeSig !== state.lastMarqueeSignature) {
+              renderMarqueeContent();
+            }
             renderManageMessagesList();
             if (state.hasCompletedInitialSync && newlyArrived.length > 0 && !state.isPureQrScanMode) {
               playBellChimeSound();
@@ -2502,8 +3241,14 @@
               const newlyArrived = combined.filter(o => !prevIds.has(o.id));
               state.ornaments = combined;
               saveStateToStorage();
-              if (!state.isDraggingOrnament) renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
-              renderMarqueeContent();
+              const nextTreeSig = computeTreeRenderSignature();
+              const nextMarqueeSig = computeMarqueeSignature();
+              if (!state.isDraggingOrnament && (newlyArrived.length > 0 || nextTreeSig !== state.lastTreeSignature)) {
+                renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
+              }
+              if (nextMarqueeSig !== state.lastMarqueeSignature) {
+                renderMarqueeContent();
+              }
               renderManageMessagesList();
               if (state.hasCompletedInitialSync && newlyArrived.length > 0 && !state.isPureQrScanMode) {
                 playBellChimeSound();
@@ -2683,6 +3428,411 @@
       return `${hours}h${String(mins).padStart(2, '0')}m`;
     }
 
+    // =========================================================================
+    // 3B. DREAMY SLOW-GLIDING SHOOTING STAR CANVAS ENGINE (夢幻慢速流星劃過夜空)
+    // =========================================================================
+    const activeDreamyMeteors = [];
+    const meteorSparkles = [];
+    const meteorRipples = [];
+    let meteorCanvasRafId = null;
+    let meteorLastPerfTs = 0;
+
+    function ensureMeteorCanvasSized() {
+      const canvas = document.getElementById('meteorCanvas');
+      if (!canvas) return null;
+      const parent = canvas.parentElement;
+      const rect = parent ? parent.getBoundingClientRect() : { width: 700, height: 780 };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.max(360, Math.floor(rect.width * dpr));
+      const targetH = Math.max(400, Math.floor(rect.height * dpr));
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      return { canvas, ctx: canvas.getContext('2d'), w: rect.width || 700, h: rect.height || 780, dpr };
+    }
+
+    function drawFourPointStar(ctx, x, y, outerR, innerR, rotRad, fillStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotRad);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function evalCubicBezier(p0, p1, p2, p3, t) {
+      const u = 1 - t;
+      const tt = t * t;
+      const uu = u * u;
+      const uuu = uu * u;
+      const ttt = tt * t;
+      return {
+        x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+        y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+      };
+    }
+
+    function easeInOutSine(t) {
+      return -(Math.cos(Math.PI * t) - 1) / 2;
+    }
+
+    function runMeteorCanvasLoop(nowPerf) {
+      const info = ensureMeteorCanvasSized();
+      if (!info || !info.ctx) {
+        meteorCanvasRafId = null;
+        return;
+      }
+      const { ctx, w, h, dpr } = info;
+      const dt = Math.min(0.05, Math.max(0.001, (nowPerf - (meteorLastPerfTs || nowPerf)) / 1000));
+      meteorLastPerfTs = nowPerf;
+
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Expanding starlight bloom ripples at ornament departure spots
+      for (let i = meteorRipples.length - 1; i >= 0; i--) {
+        const rp = meteorRipples[i];
+        rp.age += dt;
+        if (rp.age < 0) continue;
+        const p = rp.age / rp.dur;
+        if (p >= 1) {
+          meteorRipples.splice(i, 1);
+          continue;
+        }
+        const eased = 1 - Math.pow(1 - p, 2.4);
+        const radius = rp.startR + (rp.maxR - rp.startR) * eased;
+        const alpha = (1 - p) * 0.72;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rp.rgb}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.6, (1 - p) * 2.6);
+        ctx.shadowColor = `rgba(${rp.rgb}, 0.9)`;
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Active Dreamy Shooting Stars
+      for (let i = activeDreamyMeteors.length - 1; i >= 0; i--) {
+        const m = activeDreamyMeteors[i];
+        m.age += dt;
+
+        const riseDur = m.riseDur;
+        const glideDur = m.glideDur;
+        const totalFlight = riseDur + glideDur;
+        const fadeOutDur = 1.1;
+
+        if (m.age > totalFlight + fadeOutDur) {
+          activeDreamyMeteors.splice(i, 1);
+          continue;
+        }
+
+        // Compute current head position & brightness
+        let pos;
+        let headAlpha = 1;
+        let isGliding = false;
+
+        if (m.age <= riseDur) {
+          // Phase 1: Softly coalesce at ornament and float upward into the sky entry point
+          const t = easeInOutSine(Math.min(1, m.age / riseDur));
+          pos = evalCubicBezier(m.origin, m.riseCp1, m.riseCp2, m.skyStart, t);
+          headAlpha = Math.min(1, m.age / 0.35);
+        } else if (m.age <= totalFlight) {
+          // Phase 2: Slow, dreamy, poetic arc gliding across the entire night sky!
+          isGliding = true;
+          const rawT = (m.age - riseDur) / glideDur;
+          const t = easeInOutSine(Math.min(1, rawT));
+          pos = evalCubicBezier(m.skyStart, m.skyCp1, m.skyCp2, m.skyEnd, t);
+          // Gently dim right near the very end of the sky arc
+          headAlpha = rawT > 0.84 ? Math.max(0, 1 - (rawT - 0.84) / 0.16) : 1;
+        } else {
+          // Phase 3: Trail finishes dissolving peacefully
+          pos = m.skyEnd;
+          headAlpha = 0;
+        }
+
+        if (m.age <= totalFlight) {
+          m.trail.push({ x: pos.x, y: pos.y, t: m.age });
+          if (m.trail.length > 78) m.trail.shift();
+
+          // Continuously shed delicate glittering stardust along the curved trail
+          const spawnCount = isGliding ? 3 : 2;
+          for (let s = 0; s < spawnCount; s++) {
+            const palette = m.sparkleColors;
+            const col = palette[Math.floor(Math.random() * palette.length)];
+            meteorSparkles.push({
+              x: pos.x + (Math.random() - 0.5) * (isGliding ? 10 : 16),
+              y: pos.y + (Math.random() - 0.5) * (isGliding ? 10 : 16),
+              vx: (Math.random() - 0.5) * (isGliding ? 18 : 26),
+              vy: (isGliding ? (4 + Math.random() * 18) : (-22 + Math.random() * 18)),
+              size: 1.2 + Math.random() * 2.8,
+              isCrossStar: Math.random() < 0.45,
+              age: 0,
+              life: 1.3 + Math.random() * 1.6,
+              phase: Math.random() * Math.PI * 2,
+              rgb: col
+            });
+          }
+        } else if (m.trail.length > 0) {
+          // Gently trim oldest tail points during final dissolve
+          m.trail.shift();
+          if (m.trail.length > 0) m.trail.shift();
+        }
+
+        // Draw multi-layered silky glowing curved stardust tail
+        const trailLen = m.trail.length;
+        if (trailLen >= 2) {
+          const tailFade = m.age > totalFlight
+            ? Math.max(0, 1 - (m.age - totalFlight) / fadeOutDur)
+            : 1;
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          for (let j = 1; j < trailLen; j++) {
+            const frac = j / (trailLen - 1); // 0 = faint end of tail, 1 = bright meteor head
+            const alphaFactor = Math.pow(frac, 2.0) * tailFade;
+            if (alphaFactor < 0.008) continue;
+
+            const pA = m.trail[j - 1];
+            const pB = m.trail[j];
+
+            // Outer dreamy aurora mist ribbon
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.strokeStyle = `rgba(${m.outerRgb}, ${(alphaFactor * 0.24).toFixed(3)})`;
+            ctx.lineWidth = Math.max(1, frac * 15);
+            ctx.stroke();
+
+            // Middle champagne-gold / signature glow ribbon
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.strokeStyle = `rgba(${m.midRgb}, ${(alphaFactor * 0.62).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.8, frac * 6.5);
+            ctx.stroke();
+
+            // Razor-fine incandescent white core
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(alphaFactor * 0.94).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.5, frac * 2.4);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Draw Radiant 4-Point Diamond Star Head
+        if (headAlpha > 0.01) {
+          const pulse = 0.88 + 0.22 * Math.sin(m.age * 7.5);
+          const outerAuraR = 36 * pulse;
+
+          ctx.save();
+          // Soft dreamy celestial halo
+          const haloGrad = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, outerAuraR);
+          haloGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * headAlpha).toFixed(3)})`);
+          haloGrad.addColorStop(0.24, `rgba(${m.midRgb}, ${(0.72 * headAlpha).toFixed(3)})`);
+          haloGrad.addColorStop(0.58, `rgba(${m.outerRgb}, ${(0.28 * headAlpha).toFixed(3)})`);
+          haloGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = haloGrad;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, outerAuraR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Primary 4-point diamond starlight flare
+          drawFourPointStar(
+            ctx,
+            pos.x,
+            pos.y,
+            24 * pulse,
+            2.6 * pulse,
+            m.age * 0.55,
+            `rgba(255, 255, 255, ${(0.94 * headAlpha).toFixed(3)})`
+          );
+          // Secondary diagonal 4-point champagne shimmer
+          drawFourPointStar(
+            ctx,
+            pos.x,
+            pos.y,
+            14 * pulse,
+            1.8 * pulse,
+            m.age * 0.55 + Math.PI / 4,
+            `rgba(${m.midRgb}, ${(0.82 * headAlpha).toFixed(3)})`
+          );
+          ctx.restore();
+        }
+      }
+
+      // 3. Drifting Glittering Stardust Sparkles
+      for (let i = meteorSparkles.length - 1; i >= 0; i--) {
+        const sp = meteorSparkles[i];
+        sp.age += dt;
+        if (sp.age >= sp.life) {
+          meteorSparkles.splice(i, 1);
+          continue;
+        }
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.vx *= 0.985;
+        sp.vy += 6 * dt; // very delicate stardust settling
+
+        const lifeFrac = sp.age / sp.life;
+        const fade = lifeFrac < 0.15 ? (lifeFrac / 0.15) : Math.pow(1 - (lifeFrac - 0.15) / 0.85, 1.5);
+        const twinkle = 0.45 + 0.55 * Math.sin(sp.age * 9.5 + sp.phase);
+        const alpha = fade * twinkle * 0.92;
+        if (alpha <= 0.01) continue;
+
+        ctx.save();
+        ctx.shadowColor = `rgba(${sp.rgb}, 0.85)`;
+        ctx.shadowBlur = 6;
+        if (sp.isCrossStar) {
+          drawFourPointStar(
+            ctx,
+            sp.x,
+            sp.y,
+            sp.size * 2.1,
+            sp.size * 0.35,
+            sp.phase + sp.age * 0.8,
+            `rgba(${sp.rgb}, ${alpha.toFixed(3)})`
+          );
+        } else {
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * (0.6 + 0.4 * fade), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${sp.rgb}, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      if (activeDreamyMeteors.length > 0 || meteorSparkles.length > 0 || meteorRipples.length > 0) {
+        meteorCanvasRafId = requestAnimationFrame(runMeteorCanvasLoop);
+      } else {
+        meteorCanvasRafId = null;
+      }
+    }
+
+    function launchDreamyShootingStar(options = {}) {
+      const info = ensureMeteorCanvasSized();
+      if (!info) return;
+      const { w, h } = info;
+
+      const originXPct = typeof options.originXPct === 'number' ? options.originXPct : 50;
+      const originYPct = typeof options.originYPct === 'number' ? options.originYPct : 38;
+      const origin = { x: (originXPct / 100) * w, y: (originYPct / 100) * h };
+
+      // Alternate graceful sky sweep direction (left-to-right or right-to-left) for organic variety
+      const sweepLeftToRight = typeof options.leftToRight === 'boolean'
+        ? options.leftToRight
+        : (originXPct <= 52);
+
+      const skyStart = sweepLeftToRight
+        ? { x: w * 0.09, y: h * 0.27 }
+        : { x: w * 0.91, y: h * 0.27 };
+      const skyEnd = sweepLeftToRight
+        ? { x: w * 0.94, y: h * 0.13 }
+        : { x: w * 0.06, y: h * 0.13 };
+
+      const riseCp1 = {
+        x: origin.x + (sweepLeftToRight ? -w * 0.14 : w * 0.14),
+        y: Math.max(h * 0.14, origin.y - h * 0.18)
+      };
+      const riseCp2 = {
+        x: skyStart.x + (sweepLeftToRight ? w * 0.08 : -w * 0.08),
+        y: skyStart.y + h * 0.07
+      };
+
+      const skyCp1 = sweepLeftToRight
+        ? { x: w * 0.34, y: h * 0.07 }
+        : { x: w * 0.66, y: h * 0.07 };
+      const skyCp2 = sweepLeftToRight
+        ? { x: w * 0.68, y: h * 0.06 }
+        : { x: w * 0.32, y: h * 0.06 };
+
+      const isCathayPalette = options.palette === 'cathay';
+      const outerRgb = isCathayPalette ? '45, 212, 191' : '165, 180, 252';
+      const midRgb = isCathayPalette ? '153, 246, 228' : '253, 224, 71';
+      const sparkleColors = isCathayPalette
+        ? ['255, 255, 255', '153, 246, 228', '254, 240, 138', '56, 189, 248']
+        : ['255, 255, 255', '254, 240, 138', '186, 230, 253', '249, 168, 212'];
+
+      // 1. Concentric starlight bloom ripples right where the ornament awakens
+      meteorRipples.push(
+        { x: origin.x, y: origin.y, startR: 6, maxR: 58, age: 0, dur: 1.25, rgb: midRgb },
+        { x: origin.x, y: origin.y, startR: 4, maxR: 86, age: -0.18, dur: 1.55, rgb: outerRgb }
+      );
+
+      // 2. Burst of ascending starlight embers from the ornament
+      for (let k = 0; k < 26; k++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 16 + Math.random() * 44;
+        meteorSparkles.push({
+          x: origin.x + (Math.random() - 0.5) * 14,
+          y: origin.y + (Math.random() - 0.5) * 14,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 24,
+          size: 1.5 + Math.random() * 2.8,
+          isCrossStar: Math.random() < 0.55,
+          age: 0,
+          life: 1.2 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+          rgb: sparkleColors[Math.floor(Math.random() * sparkleColors.length)]
+        });
+      }
+
+      // 3. Queue the slow, dreamy shooting star (~1.35s gentle ascent + ~5.1s slow glide across the sky!)
+      activeDreamyMeteors.push({
+        origin,
+        riseCp1,
+        riseCp2,
+        skyStart,
+        skyCp1,
+        skyCp2,
+        skyEnd,
+        riseDur: options.skipRise ? 0.05 : 1.35,
+        glideDur: options.glideDur || 5.1,
+        age: 0,
+        trail: [],
+        outerRgb,
+        midRgb,
+        sparkleColors
+      });
+
+      // 4. Poetic Horizontal Floating Wish Banner in the upper sky (clean & readable!)
+      const skyLayer = document.getElementById('meteorSkyLayer');
+      if (skyLayer && options.bannerHtml) {
+        const banner = document.createElement('div');
+        banner.className = 'meteor-wish-banner';
+        banner.innerHTML = options.bannerHtml;
+        skyLayer.appendChild(banner);
+        setTimeout(() => {
+          if (banner.parentNode) banner.parentNode.removeChild(banner);
+        }, 6100);
+      }
+
+      if (!meteorCanvasRafId) {
+        meteorLastPerfTs = performance.now();
+        meteorCanvasRafId = requestAnimationFrame(runMeteorCanvasLoop);
+      }
+    }
+
     function transformOrnamentToMeteor(itemId) {
       const item = state.ornaments.find(o => o.id === itemId);
       if (!item || state.departingIds[itemId]) return;
@@ -2690,52 +3840,35 @@
       // Record in deletedIds (hidden on screen) so it stays hidden on display, while keeping the row in Google Sheet intact!
       state.deletedIds[itemId] = true;
 
-      // Play shooting star "咻～" whoosh sound effect
+      // Play dreamy celestial harp + soft breeze soundscape
       playMeteorWhooshSound();
 
       if (state.activePopoverId === itemId) {
         closeOrnamentPopover();
       }
 
-      // 1. Animate the ornament on the tree transforming into a radiant star core
+      // 1. Gently glow & dissolve the ornament on the tree into starlight (1.45s)
       const nodeEl = document.querySelector(`.ornament-node[data-id="${itemId}"]`);
       if (nodeEl) {
         nodeEl.classList.add('departing-meteor');
       }
 
-      // 2. Spawn a radiant shooting star (流星) streaking across the Christmas tree night sky background
-      const skyLayer = document.getElementById('meteorSkyLayer');
-      if (skyLayer) {
-        const meteor = document.createElement('div');
-        meteor.className = 'shooting-star-entity';
-        const startX = Math.max(10, Math.min(55, item.x ? item.x - 12 : 25));
-        const startY = Math.max(12, Math.min(52, item.y || 34));
-        meteor.style.left = `${startX}%`;
-        meteor.style.top = `${startY}%`;
-        meteor.style.setProperty('--meteor-dx', '560px');
-        meteor.style.setProperty('--meteor-dy', '-270px');
-
-        meteor.innerHTML = `
-          <div class="relative flex items-center">
-            <!-- Glowing Meteor Tail -->
-            <div class="w-48 sm:w-64 h-1.5 rounded-full bg-gradient-to-r from-transparent via-amber-200/90 to-white shadow-[0_0_22px_rgba(254,240,138,1)]"></div>
-            <!-- Radiant Star Head -->
-            <div class="w-6 h-6 -ml-1.5 rounded-full bg-white shadow-[0_0_28px_10px_rgba(250,204,21,1)] flex items-center justify-center text-xs">
-              ✨
-            </div>
-            <!-- Floating Farewell Label -->
-            <div class="ml-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-300/70 text-[10px] sm:text-[11px] font-bold text-amber-100 whitespace-nowrap shadow-xl">
-              🌠 ${escapeHtml(item.author)}：「${escapeHtml(item.message)}」化作流星劃過夜空
-            </div>
+      // 2. Launch the slow, dreamy shooting star gracefully arcing across the night sky
+      launchDreamyShootingStar({
+        originXPct: typeof item.x === 'number' ? item.x : 50,
+        originYPct: typeof item.y === 'number' ? item.y : 38,
+        glideDur: 5.2,
+        bannerHtml: `
+          <div class="px-4 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-amber-300/60 shadow-[0_0_28px_rgba(253,224,71,0.45)] flex items-center gap-2 whitespace-nowrap">
+            <span class="text-sm">🌠</span>
+            <span class="text-[11px] sm:text-xs font-bold text-amber-100 tracking-wide">
+              ${escapeHtml(item.author)}：「${escapeHtml(item.message)}」化作流星緩緩劃過夜空 ✨
+            </span>
           </div>
-        `;
-        skyLayer.appendChild(meteor);
-        setTimeout(() => {
-          if (meteor.parentNode) meteor.parentNode.removeChild(meteor);
-        }, 2300);
-      }
+        `
+      });
 
-      // 3. Remove ornament from tree and marquee after lift-off
+      // 3. Remove ornament from tree and marquee smoothly after starlight lift-off completes
       setTimeout(() => {
         state.ornaments = state.ornaments.filter(o => o.id !== itemId);
         delete state.departingIds[itemId];
@@ -2743,7 +3876,7 @@
         renderTreeOrnaments();
         renderMarqueeContent();
         renderManageMessagesList();
-      }, 650);
+      }, 1420);
     }
 
     function renderQrCode() {
@@ -2805,6 +3938,8 @@
       const layer = document.getElementById('ornamentsLayer');
       const badge = document.getElementById('ornamentCountBadge');
       if (!layer) return;
+
+      state.lastTreeSignature = computeTreeRenderSignature();
 
       if (badge) {
         badge.textContent = `${ Math.min(state.ornaments.length, MAX_TREE_ORNAMENTS) } / ${MAX_TREE_ORNAMENTS} 個吊飾`;
@@ -2878,6 +4013,7 @@
 
         if (Math.abs(clientX - startX) > 5 || Math.abs(clientY - startY) > 5) {
           moved = true;
+          node.classList.add('is-dragging');
           if (dropHint) dropHint.classList.remove('hidden');
         }
 
@@ -2886,9 +4022,16 @@
           const rect = stage.getBoundingClientRect();
           const relX = ((clientX - rect.left) / rect.width) * 100;
           const relY = ((clientY - rect.top) / rect.height) * 100;
+          const existingPos = state.customPositions[item.id];
+          const baseX = (existingPos && typeof existingPos.sheetBaseX === 'number')
+            ? existingPos.sheetBaseX
+            : (typeof item.sheetX === 'number' ? item.sheetX : item.x);
+          const baseY = (existingPos && typeof existingPos.sheetBaseY === 'number')
+            ? existingPos.sheetBaseY
+            : (typeof item.sheetY === 'number' ? item.sheetY : item.y);
           item.x = Math.max(8, Math.min(92, Number(relX.toFixed(1))));
           item.y = Math.max(6, Math.min(86, Number(relY.toFixed(1))));
-          state.customPositions[item.id] = { x: item.x, y: item.y };
+          state.customPositions[item.id] = { x: item.x, y: item.y, sheetBaseX: baseX, sheetBaseY: baseY, updatedAtMs: Date.now() };
           node.style.left = `${item.x}%`;
           node.style.top = `${item.y}%`;
         }
@@ -2898,6 +4041,7 @@
         if (!isDragging) return;
         isDragging = false;
         state.isDraggingOrnament = false;
+        node.classList.remove('is-dragging');
         if (dropHint) dropHint.classList.add('hidden');
         window.removeEventListener('mousemove', onPointerMove);
         window.removeEventListener('mouseup', onPointerUp);
@@ -2905,9 +4049,19 @@
         window.removeEventListener('touchend', onPointerUp);
 
         if (moved) {
-          state.customPositions[item.id] = { x: item.x, y: item.y };
+          const existingPos = state.customPositions[item.id];
+          const baseX = (existingPos && typeof existingPos.sheetBaseX === 'number')
+            ? existingPos.sheetBaseX
+            : (typeof item.sheetX === 'number' ? item.sheetX : item.x);
+          const baseY = (existingPos && typeof existingPos.sheetBaseY === 'number')
+            ? existingPos.sheetBaseY
+            : (typeof item.sheetY === 'number' ? item.sheetY : item.y);
+          state.customPositions[item.id] = { x: item.x, y: item.y, sheetBaseX: baseX, sheetBaseY: baseY, updatedAtMs: Date.now() };
           saveStateToStorage();
           updateOrnamentPositionInGoogleSheet(item.id, item.x, item.y);
+          if (typeof window.__pushOrnamentMoveToBigScreen === 'function') {
+            window.__pushOrnamentMoveToBigScreen(item.id, item.x, item.y);
+          }
         } else {
           openOrnamentPopover(item.id);
         }
@@ -2971,9 +4125,22 @@
     }
 
     // =========================================================================
-    // 5. BOTTOM MARQUEE ENGINE (Left-Right Ping-Pong, Continuous & Spotlight)
+    // 5. BOTTOM MARQUEE ENGINE (Seamless Full-List Continuous & Spotlight)
     // =========================================================================
     let marqueeAnimFrameId = null;
+    let marqueeLastFrameTs = 0;
+
+    function computeTreeRenderSignature() {
+      return state.ornaments.map(o =>
+        `${o.id}|${o.ornamentId}|${o.author}|${o.message}|${o.x}|${o.y}|${isOrnamentEasterEggGlowing(o.id) ? 1 : 0}`
+      ).join(';;');
+    }
+
+    function computeMarqueeSignature() {
+      return `${state.marqueeMode}::` + state.ornaments.map(o =>
+        `${o.id}|${o.ornamentId}|${o.author}|${o.message}|${o.theme}|${isOrnamentEasterEggGlowing(o.id) ? 1 : 0}`
+      ).join(';;');
+    }
 
     function buildMarqueeItemHtml(item) {
       const theme = BADGE_THEMES[item.theme] || BADGE_THEMES.amber;
@@ -2991,7 +4158,7 @@
               ${isLuckyGlow ? '<span class="px-1.5 py-0.2 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-black shadow">🎅彩蛋發光1分鐘</span>' : ''}
               <span class="text-xs font-extrabold ${isLuckyGlow ? 'text-yellow-200' : theme.name}">${escapeHtml(item.author)}</span>
               <span class="text-[10px] text-slate-200/90">掛上了 ${getOrnamentName(item.ornamentId, item)}</span>
-              <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-900/70 text-sky-200 border border-sky-400/30">⏳ ${formatShortRemaining24h(item)}</span>
+              <span class="marquee-ttl-badge text-[10px] px-1.5 py-0.2 rounded bg-slate-900/70 text-sky-200 border border-sky-400/30" data-ttl-id="${item.id}">⏳ ${formatShortRemaining24h(item)}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold ${isLuckyGlow ? 'text-white' : theme.text} truncate mt-0.5">
               「${escapeHtml(item.message)}」
@@ -3001,19 +4168,28 @@
       `;
     }
 
-    function renderMarqueeContent() {
+    function renderMarqueeContent(options = {}) {
       const trackPrimary = document.getElementById('marqueeTrackPrimary');
       const continuousWrapper = document.getElementById('marqueeContinuousWrapper');
       const spotlightWrapper = document.getElementById('marqueeSpotlightWrapper');
+      const countBadge = document.getElementById('marqueeCountBadge');
       if (!trackPrimary || !continuousWrapper || !spotlightWrapper) return;
 
+      state.lastMarqueeSignature = computeMarqueeSignature();
+      if (countBadge) {
+        countBadge.textContent = `${state.ornaments.length} 則輪播`;
+      }
+
       if (state.ornaments.length === 0) {
+        state.marqueeInitialized = false;
+        state.marqueeOffset = 0;
         const emptyHtml = `
           <div class="px-6 py-2 text-xs sm:text-sm text-amber-200/80 font-medium">
             🎄 目前還沒有留言，快掃描左下角 QR Code 成為第一位掛上聖誕吊飾的同事吧！
           </div>
         `;
         trackPrimary.innerHTML = emptyHtml;
+        trackPrimary.style.transform = 'translate3d(0px, 0, 0)';
         return;
       }
 
@@ -3025,12 +4201,35 @@
         continuousWrapper.classList.remove('hidden');
         spotlightWrapper.classList.add('hidden');
 
-        // Duplicate items enough times for smooth scrolling across wide screens
+        // Build one complete cycle containing ALL ornaments on the tree with exact trailing gap
         const cardsHtml = state.ornaments.map(buildMarqueeItemHtml).join('');
-        trackPrimary.innerHTML = cardsHtml + cardsHtml + cardsHtml;
-        // Start from -oneSetWidth so Left-to-Right scrolling (+X) smoothly moves rightwards
-        const totalW = trackPrimary.scrollWidth || 1200;
-        state.marqueeOffset = -Math.floor(totalW / 3);
+        const oneCycleHtml = `<div class="marquee-cycle-set flex items-center gap-3 shrink-0 pr-3">${cardsHtml}</div>`;
+
+        // Measure 1 cycle width first so we can repeat enough copies to seamlessly fill any screen width
+        trackPrimary.innerHTML = oneCycleHtml;
+        const firstSetEl = trackPrimary.querySelector('.marquee-cycle-set');
+        const measuredSetWidth = firstSetEl ? firstSetEl.getBoundingClientRect().width : 0;
+        const viewportW = (continuousWrapper && continuousWrapper.clientWidth) || window.innerWidth || 960;
+        const repeatCount = measuredSetWidth > 0
+          ? Math.max(2, Math.ceil(viewportW / measuredSetWidth) + 2)
+          : 3;
+
+        trackPrimary.innerHTML = oneCycleHtml.repeat(repeatCount);
+
+        const actualFirstSet = trackPrimary.querySelector('.marquee-cycle-set');
+        const oneSetWidth = actualFirstSet ? actualFirstSet.getBoundingClientRect().width : measuredSetWidth;
+
+        // Only initialize scroll position on first load or explicit mode switch; preserve offset on live data updates!
+        if (oneSetWidth > 0) {
+          if (!state.marqueeInitialized || options.resetPosition) {
+            state.marqueeOffset = state.marqueeMode === 'continuous-rtl' ? 0 : -oneSetWidth;
+            state.marqueeInitialized = true;
+          } else {
+            while (state.marqueeOffset >= 0) state.marqueeOffset -= oneSetWidth;
+            while (state.marqueeOffset < -oneSetWidth) state.marqueeOffset += oneSetWidth;
+          }
+          trackPrimary.style.transform = `translate3d(${state.marqueeOffset}px, 0, 0)`;
+        }
       }
     }
 
@@ -3066,26 +4265,54 @@
       if (marqueeAnimFrameId) {
         cancelAnimationFrame(marqueeAnimFrameId);
       }
+      marqueeLastFrameTs = performance.now();
 
-      const step = () => {
+      const step = (nowTs) => {
+        const dt = Math.min(0.05, Math.max(0.001, (nowTs - marqueeLastFrameTs) / 1000));
+        marqueeLastFrameTs = nowTs;
+
         const track = document.getElementById('marqueeTrackPrimary');
         const viewport = document.getElementById('marqueeViewport');
 
-        if (track && viewport && state.marqueeMode !== 'spotlight' && state.ornaments.length > 0) {
-          const totalWidth = track.scrollWidth;
-          const oneSetWidth = totalWidth / 3;
-          const speedPx = state.marqueeSpeed * 0.55;
+        if (
+          track &&
+          viewport &&
+          state.marqueeMode !== 'spotlight' &&
+          state.ornaments.length > 0 &&
+          !state.marqueeHoverPaused &&
+          !state.marqueePaused
+        ) {
+          const firstSet = track.querySelector('.marquee-cycle-set');
+          const oneSetWidth = firstSet ? firstSet.getBoundingClientRect().width : 0;
+          // Frame-rate independent speed (~68 px/sec at speed 2)
+          const moveDist = state.marqueeSpeed * 34 * dt;
 
           if (oneSetWidth > 0) {
-            if (state.marqueeOffset < -oneSetWidth * 2 || state.marqueeOffset > 0) {
-              state.marqueeOffset = -oneSetWidth;
+            if (!state.marqueeInitialized) {
+              state.marqueeOffset = state.marqueeMode === 'continuous-rtl' ? 0 : -oneSetWidth;
+              state.marqueeInitialized = true;
             }
-            // Always move from Left to Right (+speedPx)
-            state.marqueeOffset += speedPx;
-            if (state.marqueeOffset >= 0) {
-              state.marqueeOffset -= oneSetWidth;
+
+            if (state.marqueeMode === 'continuous-rtl') {
+              // Right-to-Left scrolling (-X): reads newest -> oldest smoothly across ALL ornaments
+              state.marqueeOffset -= moveDist;
+              while (state.marqueeOffset <= -oneSetWidth) {
+                state.marqueeOffset += oneSetWidth;
+              }
+              if (state.marqueeOffset > 0) {
+                state.marqueeOffset -= oneSetWidth;
+              }
+            } else {
+              // Left-to-Right scrolling (+X): smoothly loops through ALL ornaments without resetting
+              state.marqueeOffset += moveDist;
+              while (state.marqueeOffset >= 0) {
+                state.marqueeOffset -= oneSetWidth;
+              }
+              if (state.marqueeOffset < -oneSetWidth) {
+                state.marqueeOffset += oneSetWidth;
+              }
             }
-            track.style.transform = `translate3d(${state.marqueeOffset}px, 0, 0)`;
+            track.style.transform = `translate3d(${state.marqueeOffset.toFixed(2)}px, 0, 0)`;
           }
         }
 
@@ -3322,6 +4549,21 @@
         "    }",
         "    return ContentService.createTextOutput(JSON.stringify({ status: 'position_updated' })).setMimeType(ContentService.MimeType.JSON);",
         "  }",
+        "  if (body.action === 'delete' && body.id) {",
+        "    const rows = sheet.getDataRange().getValues();",
+        "    for (let i = rows.length - 1; i >= 1; i--) {",
+        "      if (String(rows[i][0]) === String(body.id)) {",
+        "        sheet.deleteRow(i + 1);",
+        "        break;",
+        "      }",
+        "    }",
+        "    return ContentService.createTextOutput(JSON.stringify({ status: 'deleted' })).setMimeType(ContentService.MimeType.JSON);",
+        "  }",
+        "  if (body.action === 'clear') {",
+        "    const lastRow = sheet.getLastRow();",
+        "    if (lastRow > 1) sheet.deleteRows(2, lastRow - 1);",
+        "    return ContentService.createTextOutput(JSON.stringify({ status: 'cleared' })).setMimeType(ContentService.MimeType.JSON);",
+        "  }",
         "  const it = body.item || body;",
         "  const author = String(it.author || '').trim().slice(0, 20);",
         "  const message = String(it.message || '').trim().slice(0, MAX_MSG_LEN);",
@@ -3471,9 +4713,48 @@
       if (titleDisplay && titleDisplay.firstElementChild) {
         titleDisplay.firstElementChild.textContent = state.title;
       }
+
+      const skyOverlay = document.getElementById('skyAtmosphereOverlay');
+      if (skyOverlay) {
+        skyOverlay.classList.toggle('sky-masked', !state.customBgDataUrl);
+        skyOverlay.classList.toggle('sky-unmasked', Boolean(state.customBgDataUrl));
+      }
     }
 
+    // =========================================================================
+    // 8B. DYNAMIC WEATHER (SUNNY / RAIN / SNOW) & TIME-OF-DAY ATMOSPHERE ENGINE
+    // =========================================================================
     let fineSnowAnimId = null;
+    let autoWeatherTimer = null;
+    let autoTimeCycleTimer = null;
+    let rainLightningTimer = null;
+    const weatherFadeState = { snow: 1, rain: 0, sunMotes: 0 };
+
+    const TIME_PHASE_META = {
+      dawn:   { icon: '🌅', label: '晨曦' },
+      day:    { icon: '☀️', label: '白天' },
+      sunset: { icon: '🌇', label: '黃昏' },
+      night:  { icon: '🌙', label: '夜晚' }
+    };
+    const WEATHER_META = {
+      sunny: { icon: '☀️', label: '晴天' },
+      rain:  { icon: '🌧️', label: '下雨' },
+      snow:  { icon: '❄️', label: '下雪' }
+    };
+    const TIME_MODE_SEQUENCE = [
+      { key: 'realtime', icon: '🕒', label: '即時時間' },
+      { key: 'cycle',    icon: '🔄', label: '自動日夜' },
+      { key: 'dawn',     icon: '🌅', label: '固定晨曦' },
+      { key: 'day',      icon: '☀️', label: '固定白天' },
+      { key: 'sunset',   icon: '🌇', label: '固定黃昏' },
+      { key: 'night',    icon: '🌙', label: '固定夜晚' }
+    ];
+    const WEATHER_MODE_SEQUENCE = [
+      { key: 'auto',  icon: '🌦️', label: '自動變化' },
+      { key: 'sunny', icon: '☀️', label: '固定晴天' },
+      { key: 'rain',  icon: '🌧️', label: '固定下雨' },
+      { key: 'snow',  icon: '❄️', label: '固定下雪' }
+    ];
 
     function populateSnowLayer(container, count, minSize = 1.6, maxSize = 4.2) {
       if (!container) return;
@@ -3496,6 +4777,441 @@
       }
     }
 
+    function populateAtmosphereDecorations() {
+      // 1. Night Starfield across the open sky (avoiding center tree peak)
+      const starLayer = document.getElementById('starfieldLayer');
+      if (starLayer && starLayer.childElementCount === 0) {
+        const starHtml = [];
+        for (let i = 0; i < 52; i++) {
+          let x = Math.random() * 96 + 2;
+          const y = Math.random() * 88 + 4;
+          // Push stars away from center tree tip zone
+          if (x > 37 && x < 63 && y > 16) {
+            x = x < 50 ? Math.max(2, x - 22) : Math.min(98, x + 22);
+          }
+          const size = (1.3 + Math.random() * 2.4).toFixed(1);
+          const dur = (2.2 + Math.random() * 3.8).toFixed(2);
+          const delay = (-Math.random() * 5).toFixed(2);
+          starHtml.push(
+            `<div class="twinkle-star" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;"></div>`
+          );
+        }
+        starLayer.innerHTML = starHtml.join('');
+      }
+
+      // 2. Layered Drifting SVG Clouds
+      const cloudsLayer = document.getElementById('cloudsLayer');
+      if (cloudsLayer && cloudsLayer.childElementCount === 0) {
+        const cloudConfigs = [
+          { top: '7%',  w: 170, dur: 58, delay: -12, scale: 1.0, opacity: 0.88 },
+          { top: '16%', w: 210, dur: 76, delay: -44, scale: 1.15, opacity: 0.78 },
+          { top: '24%', w: 150, dur: 64, delay: -28, scale: 0.9, opacity: 0.72 },
+          { top: '11%', w: 190, dur: 88, delay: -65, scale: 1.05, opacity: 0.82 }
+        ];
+        cloudsLayer.innerHTML = cloudConfigs.map((c) => `
+          <div class="cloud-sprite" style="top:${c.top};width:${c.w}px;animation-duration:${c.dur}s;animation-delay:${c.delay}s;opacity:${c.opacity};">
+            <svg viewBox="0 0 200 72" class="w-full h-auto overflow-visible">
+              <path class="cloud-shape-fill" d="M 38 62 C 18 62, 10 46, 22 36 C 24 22, 42 15, 56 22 C 66 8, 94 6, 108 18 C 122 10, 148 16, 152 32 C 172 32, 184 48, 168 62 Z" fill="rgba(255, 255, 255, 0.78)" />
+            </svg>
+          </div>
+        `).join('');
+      }
+
+      // 3. Subtle Warm Twinkling Fairy Lights nestled inside the Christmas Tree
+      const fairyLayer = document.getElementById('treeFairyLightsLayer');
+      if (fairyLayer && fairyLayer.childElementCount === 0) {
+        const colors = [
+          { bg: '#fef08a', glow: 'rgba(253, 224, 71, 0.95)' },
+          { bg: '#fde68a', glow: 'rgba(251, 191, 36, 0.92)' },
+          { bg: '#fffbeb', glow: 'rgba(255, 251, 235, 0.95)' },
+          { bg: '#fda4af', glow: 'rgba(251, 113, 133, 0.88)' },
+          { bg: '#a7f3d0', glow: 'rgba(52, 211, 153, 0.82)' }
+        ];
+        const bulbs = [];
+        for (let i = 0; i < 30; i++) {
+          const t = (i + 0.5) / 30; // 0 (top) -> 1 (bottom)
+          const y = 13 + t * 57;    // 13% .. 70%
+          const maxSpread = 2.6 + t * 17.5;
+          const x = 50 + (Math.random() * 2 - 1) * maxSpread;
+          const c = colors[i % colors.length];
+          const size = (3.4 + Math.random() * 2.6).toFixed(1);
+          const dur = (1.8 + Math.random() * 2.4).toFixed(2);
+          const delay = (-Math.random() * 3.5).toFixed(2);
+          bulbs.push(
+            `<div class="tree-fairy-bulb" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${size}px;height:${size}px;background:${c.bg};box-shadow:0 0 8px 2px ${c.glow}, 0 0 16px 4px ${c.glow};animation-duration:${dur}s;animation-delay:${delay}s;"></div>`
+          );
+        }
+        fairyLayer.innerHTML = bulbs.join('');
+      }
+    }
+
+    function getTimePhaseFromClock(dateObj = new Date()) {
+      const totalMins = dateObj.getHours() * 60 + dateObj.getMinutes();
+      if (totalMins >= 330 && totalMins < 480) return 'dawn';    // 05:30 - 07:59
+      if (totalMins >= 480 && totalMins < 990) return 'day';     // 08:00 - 16:29
+      if (totalMins >= 990 && totalMins < 1125) return 'sunset'; // 16:30 - 18:44
+      return 'night';                                            // 18:45 - 05:29
+    }
+
+    function resolveCurrentTimePhase() {
+      if (state.timeMode === 'realtime') {
+        return getTimePhaseFromClock(new Date());
+      }
+      if (state.timeMode === 'cycle') {
+        return state.currentTimePhase || 'day';
+      }
+      if (TIME_PHASE_META[state.timeMode]) {
+        return state.timeMode;
+      }
+      return getTimePhaseFromClock(new Date());
+    }
+
+    function updateHudClock() {
+      const clockEl = document.getElementById('hudClockText');
+      if (!clockEl) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      clockEl.textContent = `${hh}:${mm}`;
+    }
+
+    function applyAtmosphereVisuals() {
+      const phase = resolveCurrentTimePhase();
+      state.currentTimePhase = phase;
+      const weather = state.weatherMode === 'auto' ? (state.currentWeather || 'snow') : state.weatherMode;
+      state.currentWeather = weather;
+
+      const displaySec = document.getElementById('displayViewSection');
+      const bgImg = document.getElementById('treeBgImage');
+      const skyOverlay = document.getElementById('skyAtmosphereOverlay');
+      const tintOverlay = document.getElementById('ambientTintOverlay');
+      const sunEl = document.getElementById('celestialSun');
+      const sunBeamsEl = document.getElementById('sunBeamsLayer');
+      const moonEl = document.getElementById('celestialMoon');
+      const starsEl = document.getElementById('starfieldLayer');
+      const auroraEl = document.getElementById('auroraLayer');
+      const cloudsEl = document.getElementById('cloudsLayer');
+      const fairyEl = document.getElementById('treeFairyLightsLayer');
+      const snowDomOuter = document.getElementById('snowContainer');
+      const snowDomInner = document.getElementById('treeSnowLayer');
+
+      // 1. Outer Full-Screen Ambient Backdrop
+      const outerBgs = {
+        dawn: {
+          sunny: 'linear-gradient(180deg, #3b2d54 0%, #6d466b 45%, #1d2238 100%)',
+          rain:  'linear-gradient(180deg, #272c3f 0%, #3a3f54 48%, #151926 100%)',
+          snow:  'linear-gradient(180deg, #353454 0%, #564a6d 48%, #1a2135 100%)'
+        },
+        day: {
+          sunny: 'linear-gradient(180deg, #1d4e89 0%, #2a6f97 46%, #162942 100%)',
+          rain:  'linear-gradient(180deg, #1e293b 0%, #2b394d 48%, #0f172a 100%)',
+          snow:  'linear-gradient(180deg, #243b55 0%, #355273 48%, #142235 100%)'
+        },
+        sunset: {
+          sunny: 'linear-gradient(180deg, #2d1e42 0%, #7c3543 46%, #1c192d 100%)',
+          rain:  'linear-gradient(180deg, #231e33 0%, #442f3f 48%, #131422 100%)',
+          snow:  'linear-gradient(180deg, #2b2140 0%, #5e394e 48%, #181a2e 100%)'
+        },
+        night: {
+          sunny: 'linear-gradient(180deg, #070d1d 0%, #0f1c38 48%, #060a14 100%)',
+          rain:  'linear-gradient(180deg, #090e1a 0%, #141d2e 48%, #050811 100%)',
+          snow:  'linear-gradient(180deg, #0d1629 0%, #182640 48%, #09101f 100%)'
+        }
+      };
+      if (displaySec) {
+        displaySec.style.background = (outerBgs[phase] && outerBgs[phase][weather]) || outerBgs.night.snow;
+      }
+
+      // 2. Background Image Lighting Filter
+      const imgFilters = {
+        dawn: {
+          sunny: 'brightness(1.16) contrast(1.03) saturate(1.16) sepia(0.10)',
+          rain:  'brightness(0.92) contrast(1.04) saturate(0.84)',
+          snow:  'brightness(1.09) contrast(1.00) saturate(0.98)'
+        },
+        day: {
+          sunny: 'brightness(1.26) contrast(1.03) saturate(1.18)',
+          rain:  'brightness(0.94) contrast(1.05) saturate(0.82)',
+          snow:  'brightness(1.15) contrast(0.99) saturate(0.95)'
+        },
+        sunset: {
+          sunny: 'brightness(1.09) contrast(1.07) saturate(1.28) sepia(0.16)',
+          rain:  'brightness(0.85) contrast(1.06) saturate(0.86)',
+          snow:  'brightness(1.02) contrast(1.02) saturate(1.06)'
+        },
+        night: {
+          sunny: 'brightness(0.82) contrast(1.08) saturate(1.05)',
+          rain:  'brightness(0.72) contrast(1.09) saturate(0.82)',
+          snow:  'brightness(0.88) contrast(1.04) saturate(0.96)'
+        }
+      };
+      if (bgImg) {
+        bgImg.style.filter = (imgFilters[phase] && imgFilters[phase][weather]) || 'none';
+      }
+
+      // 3. Sky Atmosphere Gradient Overlay (Masked around the green Christmas tree!)
+      const skyGrads = {
+        dawn: {
+          sunny: 'linear-gradient(180deg, rgba(78, 114, 186, 0.72) 0%, rgba(244, 152, 138, 0.68) 46%, rgba(254, 215, 152, 0.56) 80%, transparent 100%)',
+          rain:  'linear-gradient(180deg, rgba(56, 65, 86, 0.80) 0%, rgba(102, 108, 128, 0.62) 55%, rgba(148, 145, 160, 0.35) 85%, transparent 100%)',
+          snow:  'linear-gradient(180deg, rgba(112, 130, 174, 0.68) 0%, rgba(212, 168, 176, 0.56) 54%, rgba(240, 214, 206, 0.38) 85%, transparent 100%)'
+        },
+        day: {
+          sunny: 'linear-gradient(180deg, rgba(29, 126, 224, 0.84) 0%, rgba(86, 180, 248, 0.72) 48%, rgba(206, 236, 255, 0.48) 82%, transparent 100%)',
+          rain:  'linear-gradient(180deg, rgba(45, 58, 78, 0.82) 0%, rgba(84, 100, 122, 0.64) 52%, rgba(132, 148, 168, 0.34) 84%, transparent 100%)',
+          snow:  'linear-gradient(180deg, rgba(124, 164, 204, 0.70) 0%, rgba(186, 212, 235, 0.56) 54%, rgba(226, 238, 248, 0.36) 84%, transparent 100%)'
+        },
+        sunset: {
+          sunny: 'linear-gradient(180deg, rgba(64, 52, 126, 0.76) 0%, rgba(224, 96, 86, 0.72) 48%, rgba(251, 176, 72, 0.62) 82%, transparent 100%)',
+          rain:  'linear-gradient(180deg, rgba(48, 44, 72, 0.82) 0%, rgba(96, 72, 86, 0.62) 55%, rgba(138, 102, 102, 0.34) 85%, transparent 100%)',
+          snow:  'linear-gradient(180deg, rgba(84, 72, 128, 0.68) 0%, rgba(186, 118, 122, 0.54) 55%, rgba(235, 178, 146, 0.38) 84%, transparent 100%)'
+        },
+        night: {
+          sunny: 'linear-gradient(180deg, rgba(6, 13, 34, 0.74) 0%, rgba(14, 29, 64, 0.44) 54%, transparent 90%)',
+          rain:  'linear-gradient(180deg, rgba(10, 16, 30, 0.84) 0%, rgba(26, 36, 56, 0.58) 58%, transparent 90%)',
+          snow:  'linear-gradient(180deg, rgba(15, 25, 48, 0.52) 0%, rgba(30, 46, 78, 0.28) 56%, transparent 88%)'
+        }
+      };
+      if (skyOverlay) {
+        skyOverlay.style.background = (skyGrads[phase] && skyGrads[phase][weather]) || skyGrads.night.snow;
+      }
+
+      // 4. Full-Scene Subtle Ambient Lighting Tint
+      const ambientTints = {
+        dawn: {
+          sunny: 'linear-gradient(180deg, rgba(253, 186, 116, 0.14) 0%, rgba(251, 146, 60, 0.08) 55%, rgba(254, 215, 170, 0.09) 100%)',
+          rain:  'linear-gradient(180deg, rgba(71, 85, 105, 0.18) 0%, rgba(51, 65, 85, 0.14) 100%)',
+          snow:  'linear-gradient(180deg, rgba(244, 184, 198, 0.10) 0%, rgba(226, 232, 240, 0.08) 100%)'
+        },
+        day: {
+          sunny: 'linear-gradient(160deg, rgba(254, 249, 195, 0.14) 0%, rgba(186, 230, 253, 0.07) 50%, rgba(255, 255, 255, 0.05) 100%)',
+          rain:  'linear-gradient(180deg, rgba(51, 65, 85, 0.22) 0%, rgba(30, 41, 59, 0.16) 100%)',
+          snow:  'linear-gradient(180deg, rgba(224, 242, 254, 0.12) 0%, rgba(241, 245, 249, 0.08) 100%)'
+        },
+        sunset: {
+          sunny: 'linear-gradient(180deg, rgba(249, 115, 22, 0.15) 0%, rgba(251, 146, 60, 0.14) 55%, rgba(217, 70, 239, 0.07) 100%)',
+          rain:  'linear-gradient(180deg, rgba(55, 48, 80, 0.22) 0%, rgba(30, 41, 59, 0.18) 100%)',
+          snow:  'linear-gradient(180deg, rgba(251, 146, 60, 0.10) 0%, rgba(244, 114, 182, 0.08) 100%)'
+        },
+        night: {
+          sunny: 'linear-gradient(180deg, rgba(15, 23, 42, 0.20) 0%, rgba(30, 58, 138, 0.12) 60%, rgba(15, 23, 42, 0.16) 100%)',
+          rain:  'linear-gradient(180deg, rgba(15, 23, 42, 0.30) 0%, rgba(15, 23, 42, 0.24) 100%)',
+          snow:  'linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(30, 58, 138, 0.08) 100%)'
+        }
+      };
+      if (tintOverlay) {
+        tintOverlay.style.background = (ambientTints[phase] && ambientTints[phase][weather]) || 'none';
+      }
+
+      // 5. Celestial Objects (Sun, Sunbeams, Moon, Stars, Aurora)
+      const isNight = phase === 'night';
+      const isSunny = weather === 'sunny';
+      const isRain = weather === 'rain';
+      const isSnow = weather === 'snow';
+
+      if (sunEl) {
+        if (!isNight && isSunny) {
+          sunEl.style.opacity = '1';
+          sunEl.style.transform = phase === 'day'
+            ? 'translateY(0px) scale(1)'
+            : (phase === 'dawn' ? 'translateY(26px) scale(0.92)' : 'translateY(34px) scale(0.96)');
+          sunEl.style.filter = phase === 'sunset'
+            ? 'hue-rotate(-14deg) saturate(1.35)'
+            : (phase === 'dawn' ? 'hue-rotate(-6deg) saturate(1.15)' : 'none');
+        } else if (!isNight && isSnow) {
+          sunEl.style.opacity = '0.32';
+          sunEl.style.transform = 'translateY(10px) scale(0.9)';
+          sunEl.style.filter = 'blur(3px) saturate(0.7)';
+        } else {
+          sunEl.style.opacity = '0';
+          sunEl.style.transform = 'translateY(-14px) scale(0.75)';
+        }
+      }
+
+      if (sunBeamsEl) {
+        sunBeamsEl.style.opacity = (!isNight && isSunny) ? (phase === 'day' ? '0.95' : '0.78') : '0';
+      }
+
+      if (moonEl) {
+        if (isNight && isSunny) {
+          moonEl.style.opacity = '1';
+          moonEl.style.transform = 'translateY(0px) scale(1)';
+          moonEl.style.filter = 'none';
+        } else if (isNight && isSnow) {
+          moonEl.style.opacity = '0.52';
+          moonEl.style.transform = 'translateY(4px) scale(0.95)';
+          moonEl.style.filter = 'blur(1px)';
+        } else {
+          moonEl.style.opacity = '0';
+          moonEl.style.transform = 'translateY(-12px) scale(0.8)';
+        }
+      }
+
+      if (starsEl) {
+        starsEl.style.opacity = isNight ? (isSunny ? '1' : (isSnow ? '0.42' : '0.06')) : (phase === 'sunset' && isSunny ? '0.28' : '0');
+      }
+
+      if (auroraEl) {
+        auroraEl.style.opacity = (isNight && isSunny) ? '0.85' : ((isNight && isSnow) ? '0.28' : '0');
+      }
+
+      // 6. Clouds Opacity & Color Tint
+      if (cloudsEl) {
+        const cloudOpacity = isRain
+          ? '0.92'
+          : (isSnow ? (isNight ? '0.38' : '0.62') : (isNight ? '0.16' : '0.52'));
+        cloudsEl.style.opacity = cloudOpacity;
+
+        let cloudFill = 'rgba(255, 255, 255, 0.78)';
+        if (isRain) {
+          cloudFill = isNight ? 'rgba(51, 65, 85, 0.78)' : 'rgba(100, 116, 139, 0.82)';
+        } else if (phase === 'sunset') {
+          cloudFill = 'rgba(253, 186, 140, 0.76)';
+        } else if (phase === 'dawn') {
+          cloudFill = 'rgba(254, 215, 202, 0.78)';
+        } else if (isNight) {
+          cloudFill = 'rgba(148, 163, 184, 0.42)';
+        }
+        cloudsEl.querySelectorAll('.cloud-shape-fill').forEach((p) => {
+          p.setAttribute('fill', cloudFill);
+        });
+      }
+
+      // 7. Christmas Tree Fairy Lights Intensity (Glows warmly at Sunset & Night)
+      if (fairyEl) {
+        fairyEl.style.opacity = isNight ? '0.95' : (phase === 'sunset' ? '0.72' : (phase === 'dawn' ? '0.36' : (isRain ? '0.42' : '0.14')));
+      }
+
+      // 8. DOM Snow Layers Smooth Fade (Visible only during Snow weather)
+      const domSnowOpacity = isSnow ? '1' : '0';
+      if (snowDomOuter) snowDomOuter.style.opacity = domSnowOpacity;
+      if (snowDomInner) snowDomInner.style.opacity = domSnowOpacity;
+
+      // 9. Update HUD Pill & Toolbar Controls
+      const tMeta = TIME_PHASE_META[phase] || TIME_PHASE_META.night;
+      const wMeta = WEATHER_META[weather] || WEATHER_META.snow;
+      const hudTimeIcon = document.getElementById('hudTimeIcon');
+      const hudTimeLabel = document.getElementById('hudTimeLabel');
+      const hudWeatherIcon = document.getElementById('hudWeatherIcon');
+      const hudWeatherLabel = document.getElementById('hudWeatherLabel');
+
+      if (hudTimeIcon) hudTimeIcon.textContent = tMeta.icon;
+      if (hudTimeLabel) {
+        hudTimeLabel.textContent = state.timeMode === 'cycle' ? `${tMeta.label}・輪替` : tMeta.label;
+      }
+      if (hudWeatherIcon) {
+        hudWeatherIcon.textContent = (isNight && isSunny) ? '✨' : wMeta.icon;
+      }
+      if (hudWeatherLabel) {
+        const weatherText = (isNight && isSunny) ? '晴朗星夜' : wMeta.label;
+        hudWeatherLabel.textContent = state.weatherMode === 'auto' ? `${weatherText}` : `${weatherText}(鎖定)`;
+      }
+
+      const tbWInfo = WEATHER_MODE_SEQUENCE.find(m => m.key === state.weatherMode) || WEATHER_MODE_SEQUENCE[0];
+      const tbTInfo = TIME_MODE_SEQUENCE.find(m => m.key === state.timeMode) || TIME_MODE_SEQUENCE[0];
+      const tbWIcon = document.getElementById('toolbarWeatherIcon');
+      const tbWLabel = document.getElementById('toolbarWeatherLabel');
+      const tbTIcon = document.getElementById('toolbarTimeIcon');
+      const tbTLabel = document.getElementById('toolbarTimeLabel');
+      if (tbWIcon) tbWIcon.textContent = tbWInfo.icon;
+      if (tbWLabel) tbWLabel.textContent = `天氣：${tbWInfo.label}`;
+      if (tbTIcon) tbTIcon.textContent = tbTInfo.icon;
+      if (tbTLabel) tbTLabel.textContent = `時段：${tbTInfo.label}`;
+
+      updateHudClock();
+    }
+
+    function scheduleNextAutoWeatherChange() {
+      if (autoWeatherTimer) {
+        clearTimeout(autoWeatherTimer);
+        autoWeatherTimer = null;
+      }
+      if (state.weatherMode !== 'auto') return;
+      // Rotate weather naturally every 95 to 145 seconds so colleagues passing by always see fresh variety
+      const delayMs = 95000 + Math.floor(Math.random() * 50000);
+      autoWeatherTimer = setTimeout(() => {
+        if (state.weatherMode !== 'auto') return;
+        const allWeathers = ['sunny', 'rain', 'snow'];
+        const candidates = allWeathers.filter(w => w !== state.currentWeather);
+        state.currentWeather = candidates[Math.floor(Math.random() * candidates.length)];
+        applyAtmosphereVisuals();
+        scheduleNextAutoWeatherChange();
+      }, delayMs);
+    }
+
+    function setupAutoTimeCycleTimer() {
+      if (autoTimeCycleTimer) {
+        clearInterval(autoTimeCycleTimer);
+        autoTimeCycleTimer = null;
+      }
+      if (state.timeMode !== 'cycle') return;
+      const phases = ['dawn', 'day', 'sunset', 'night'];
+      autoTimeCycleTimer = setInterval(() => {
+        if (state.timeMode !== 'cycle') return;
+        const idx = phases.indexOf(state.currentTimePhase);
+        state.currentTimePhase = phases[(idx + 1) % phases.length];
+        applyAtmosphereVisuals();
+      }, 150000); // Smoothly shifts through Dawn -> Day -> Sunset -> Night every 2.5 minutes
+    }
+
+    function scheduleGentleRainLightning() {
+      if (rainLightningTimer) clearTimeout(rainLightningTimer);
+      const nextMs = 16000 + Math.floor(Math.random() * 18000);
+      rainLightningTimer = setTimeout(() => {
+        if (!state.isPureQrScanMode && state.currentWeather === 'rain') {
+          const flashEl = document.getElementById('lightningFlashLayer');
+          if (flashEl) {
+            flashEl.classList.remove('lightning-flash-active');
+            void flashEl.offsetWidth;
+            flashEl.classList.add('lightning-flash-active');
+          }
+        }
+        scheduleGentleRainLightning();
+      }, nextMs);
+    }
+
+    function cycleWeatherMode() {
+      const idx = WEATHER_MODE_SEQUENCE.findIndex(m => m.key === state.weatherMode);
+      const next = WEATHER_MODE_SEQUENCE[(idx + 1) % WEATHER_MODE_SEQUENCE.length];
+      state.weatherMode = next.key;
+      if (next.key === 'auto') {
+        const allWeathers = ['sunny', 'rain', 'snow'];
+        const candidates = allWeathers.filter(w => w !== state.currentWeather);
+        state.currentWeather = candidates[Math.floor(Math.random() * candidates.length)];
+        scheduleNextAutoWeatherChange();
+        showToast(`🌦️ 天氣已切換為「自動隨機變化」（目前：${WEATHER_META[state.currentWeather].label}）`);
+      } else {
+        if (autoWeatherTimer) clearTimeout(autoWeatherTimer);
+        state.currentWeather = next.key;
+        showToast(`${next.icon} 天氣已切換為「${next.label}」`);
+      }
+      applyAtmosphereVisuals();
+      saveStateToStorage();
+    }
+
+    function cycleTimeMode() {
+      const idx = TIME_MODE_SEQUENCE.findIndex(m => m.key === state.timeMode);
+      const next = TIME_MODE_SEQUENCE[(idx + 1) % TIME_MODE_SEQUENCE.length];
+      state.timeMode = next.key;
+      if (next.key === 'realtime') {
+        state.currentTimePhase = getTimePhaseFromClock(new Date());
+        setupAutoTimeCycleTimer();
+        showToast(`🕒 時段已切換為「即時時間」（目前：${TIME_PHASE_META[state.currentTimePhase].label}）`);
+      } else if (next.key === 'cycle') {
+        const phases = ['dawn', 'day', 'sunset', 'night'];
+        const curIdx = phases.indexOf(state.currentTimePhase);
+        state.currentTimePhase = phases[(curIdx + 1) % phases.length];
+        setupAutoTimeCycleTimer();
+        showToast(`🔄 時段已切換為「自動日夜輪替」（目前：${TIME_PHASE_META[state.currentTimePhase].label}）`);
+      } else {
+        state.currentTimePhase = next.key;
+        setupAutoTimeCycleTimer();
+        showToast(`${next.icon} 時段已切換為「${next.label}」`);
+      }
+      applyAtmosphereVisuals();
+      saveStateToStorage();
+    }
+
     function startFineSnowCanvas() {
       const canvas = document.getElementById('fineSnowCanvas');
       if (!canvas) return;
@@ -3510,50 +5226,912 @@
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
 
-      // 110 delicate fine snow particles (細雪) drifting across the Christmas tree
-      const particles = Array.from({ length: 110 }, () => ({
+      // (A) 130 delicate fine snow particles (細雪) with gentle wind sway
+      const snowParticles = Array.from({ length: 130 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 0.9 + Math.random() * 2.2,
-        vy: 0.45 + Math.random() * 1.15,
+        r: 0.9 + Math.random() * 2.3,
+        vy: 0.45 + Math.random() * 1.25,
         vx: (Math.random() - 0.5) * 0.45,
         phase: Math.random() * Math.PI * 2,
         alpha: 0.45 + Math.random() * 0.5
       }));
 
+      // (B) 155 realistic multi-depth raindrops + ground splash ripples
+      const rainDrops = Array.from({ length: 155 }, () => {
+        const depth = Math.random(); // 0 = far/fine, 1 = close/bold
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 10 + depth * 18,
+          vy: 7.5 + depth * 9.5,
+          vx: -1.4 - depth * 1.6,
+          width: 0.7 + depth * 0.95,
+          alpha: 0.18 + depth * 0.42
+        };
+      });
+      const rainSplashes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * canvas.width,
+        y: canvas.height * (0.74 + Math.random() * 0.22),
+        r: Math.random() * 6,
+        maxR: 4 + Math.random() * 6,
+        alpha: Math.random()
+      }));
+
+      // (C) 44 shimmering sunlit diamond motes / clear-night stardust glints
+      const sunMotes = Array.from({ length: 44 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * 0.85,
+        r: 1.0 + Math.random() * 2.2,
+        vy: -0.15 - Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.25,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.03
+      }));
+
+      let windClock = 0;
       if (fineSnowAnimId) cancelAnimationFrame(fineSnowAnimId);
 
-      const renderSnowFrame = () => {
+      const renderWeatherFrame = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.phase += 0.018;
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(p.phase) * 0.35;
+        windClock += 0.008;
 
-          if (p.y > canvas.height + 6) {
-            p.y = -6;
-            p.x = Math.random() * canvas.width;
-          }
-          if (p.x > canvas.width + 6) p.x = -6;
-          if (p.x < -6) p.x = canvas.width + 6;
+        // Smoothly crossfade weather layer intensities (~2s transition)
+        const targetSnow = state.currentWeather === 'snow' ? 1 : 0;
+        const targetRain = state.currentWeather === 'rain' ? 1 : 0;
+        const targetSun  = state.currentWeather === 'sunny' ? 1 : 0;
+        weatherFadeState.snow += (targetSnow - weatherFadeState.snow) * 0.025;
+        weatherFadeState.rain += (targetRain - weatherFadeState.rain) * 0.03;
+        weatherFadeState.sunMotes += (targetSun - weatherFadeState.sunMotes) * 0.025;
 
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-          ctx.shadowColor = 'rgba(224, 242, 254, 0.9)';
+        // 1. Render Snowflakes
+        if (weatherFadeState.snow > 0.01) {
+          const gustX = Math.sin(windClock) * 0.48;
+          ctx.save();
+          ctx.shadowColor = 'rgba(224, 242, 254, 0.85)';
           ctx.shadowBlur = 4;
-          ctx.fill();
+          for (let i = 0; i < snowParticles.length; i++) {
+            const p = snowParticles[i];
+            p.phase += 0.018;
+            p.y += p.vy;
+            p.x += p.vx + gustX + Math.sin(p.phase) * 0.35;
+
+            if (p.y > canvas.height + 6) {
+              p.y = -6;
+              p.x = Math.random() * canvas.width;
+            }
+            if (p.x > canvas.width + 6) p.x = -6;
+            if (p.x < -6) p.x = canvas.width + 6;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${(p.alpha * weatherFadeState.snow).toFixed(3)})`;
+            ctx.fill();
+          }
+          ctx.restore();
         }
-        fineSnowAnimId = requestAnimationFrame(renderSnowFrame);
+
+        // 2. Render Rain Streaks & Ground Splash Ripples
+        if (weatherFadeState.rain > 0.01) {
+          const isNightRain = state.currentTimePhase === 'night';
+          const rainRgb = isNightRain ? '191, 219, 254' : '226, 240, 255';
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let i = 0; i < rainDrops.length; i++) {
+            const d = rainDrops[i];
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.y > canvas.height + 24 || d.x < -24) {
+              d.y = -Math.random() * 60;
+              d.x = Math.random() * (canvas.width + 90);
+            }
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x + d.vx * 1.4, d.y + d.len);
+            ctx.strokeStyle = `rgba(${rainRgb}, ${(d.alpha * weatherFadeState.rain).toFixed(3)})`;
+            ctx.lineWidth = d.width;
+            ctx.stroke();
+          }
+
+          // Subtle ground splash ripples in the lower snow area
+          for (let i = 0; i < rainSplashes.length; i++) {
+            const sp = rainSplashes[i];
+            sp.r += 0.24;
+            sp.alpha -= 0.025;
+            if (sp.alpha <= 0 || sp.r >= sp.maxR) {
+              sp.x = Math.random() * canvas.width;
+              sp.y = canvas.height * (0.74 + Math.random() * 0.22);
+              sp.r = 0.8;
+              sp.maxR = 4.5 + Math.random() * 6.5;
+              sp.alpha = 0.45 + Math.random() * 0.35;
+            }
+            ctx.beginPath();
+            ctx.ellipse(sp.x, sp.y, sp.r, sp.r * 0.35, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${rainRgb}, ${(sp.alpha * weatherFadeState.rain * 0.7).toFixed(3)})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 3. Render Sunny Floating Golden Motes / Clear-Night Stardust Glints
+        if (weatherFadeState.sunMotes > 0.01) {
+          const isNightClear = state.currentTimePhase === 'night';
+          const moteRgb = isNightClear ? '224, 242, 254' : '254, 240, 138';
+          ctx.save();
+          ctx.shadowColor = isNightClear ? 'rgba(186, 230, 253, 0.9)' : 'rgba(253, 224, 71, 0.95)';
+          ctx.shadowBlur = 7;
+          for (let i = 0; i < sunMotes.length; i++) {
+            const m = sunMotes[i];
+            m.phase += m.speed;
+            m.y += m.vy;
+            m.x += m.vx + Math.sin(m.phase) * 0.22;
+            if (m.y < -8) {
+              m.y = canvas.height * 0.88;
+              m.x = Math.random() * canvas.width;
+            }
+            if (m.x < -8) m.x = canvas.width + 6;
+            if (m.x > canvas.width + 8) m.x = -6;
+            const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(m.phase * 1.7));
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${moteRgb}, ${(twinkle * 0.75 * weatherFadeState.sunMotes).toFixed(3)})`;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        fineSnowAnimId = requestAnimationFrame(renderWeatherFrame);
       };
-      fineSnowAnimId = requestAnimationFrame(renderSnowFrame);
+      fineSnowAnimId = requestAnimationFrame(renderWeatherFrame);
     }
 
     function createSnowflakes() {
       populateSnowLayer(document.getElementById('snowContainer'), 48, 1.5, 3.8);
       populateSnowLayer(document.getElementById('treeSnowLayer'), 56, 1.4, 3.5);
+      populateAtmosphereDecorations();
+      // Pick initial weather randomly in auto mode so each session starts lively
+      if (state.weatherMode === 'auto') {
+        const pool = ['snow', 'sunny', 'rain'];
+        state.currentWeather = pool[Math.floor(Math.random() * pool.length)];
+      } else {
+        state.currentWeather = state.weatherMode;
+      }
+      weatherFadeState.snow = state.currentWeather === 'snow' ? 1 : 0;
+      weatherFadeState.rain = state.currentWeather === 'rain' ? 1 : 0;
+      weatherFadeState.sunMotes = state.currentWeather === 'sunny' ? 1 : 0;
+
+      applyAtmosphereVisuals();
       startFineSnowCanvas();
+      scheduleNextAutoWeatherChange();
+      setupAutoTimeCycleTimer();
+      scheduleGentleRainLightning();
+      initLivingVillageEasterEggs();
+    }
+
+    // =========================================================================
+    // 8C. LIVING CHRISTMAS VILLAGE RANDOM EASTER EGGS ENGINE
+    //     (a) Walking Santa Claus Stroll (不定時出來散步的聖誕老人)
+    //     (b) Living Little Reindeer Companion (樹旁會站/坐/睡覺/漫步的小馴鹿)
+    //     (c) Rooftop Mysterious Visitor (後面小屋屋頂偶爾坐著吹風賞星的人)
+    // =========================================================================
+    let walkingSantaTimer = null;
+    let walkingSantaRafId = null;
+    let isWalkingSantaActive = false;
+
+    let rooftopVisitorTimer = null;
+    let rooftopHideTimer = null;
+    let isRooftopVisitorActive = false;
+
+    let reindeerStateTimer = null;
+    let reindeerBlinkTimer = null;
+    let reindeerWalkRafId = null;
+    let villagePreviewCursor = 0;
+
+    const livingReindeer = {
+      pose: 'stand', // 'stand' | 'sit' | 'sleep' | 'walk'
+      xPct: 82.5,
+      yPct: 73.2,
+      facingLeft: true, // Face toward the Christmas tree on the left!
+      isBlinking: false
+    };
+
+    function spawnSnowFootprint(container, xPct, yPct) {
+      if (!container) return;
+      const fp = document.createElement('div');
+      fp.className = 'snow-footprint';
+      fp.style.left = `${xPct.toFixed(2)}%`;
+      fp.style.top = `${yPct.toFixed(2)}%`;
+      container.appendChild(fp);
+      setTimeout(() => {
+        if (fp.parentNode) fp.parentNode.removeChild(fp);
+      }, 7100);
+    }
+
+    // -------------------------------------------------------------------------
+    // (A) 🎅 WALKING SANTA CLAUS STROLLING ACROSS THE SNOWY VILLAGE
+    // -------------------------------------------------------------------------
+    function buildWalkingSantaSvg(isNightGlow) {
+      const lanternAura = isNightGlow
+        ? '<circle cx="80" cy="70" r="18" fill="rgba(253, 224, 71, 0.36)" /><circle cx="80" cy="70" r="9" fill="rgba(254, 249, 195, 0.72)" />'
+        : '<circle cx="80" cy="70" r="8" fill="rgba(253, 224, 71, 0.25)" />';
+      return `
+        <svg viewBox="0 0 100 116" class="w-12 h-14 sm:w-16 sm:h-[74px] overflow-visible drop-shadow-[0_5px_8px_rgba(0,0,0,0.55)]">
+          <!-- Soft Ground Shadow -->
+          <ellipse cx="48" cy="108" rx="22" ry="5" fill="rgba(15, 23, 42, 0.36)" />
+          <g class="walk-santa-body" style="transform-origin: 48px 82px;">
+            <!-- Plump Gift Sack Over Left Shoulder -->
+            <g class="walk-santa-sack" style="transform-origin: 36px 56px;">
+              <ellipse cx="26" cy="54" rx="18" ry="20" fill="#92400e" stroke="#78350f" stroke-width="1.5" />
+              <path d="M 16 40 Q 26 44 36 39" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <rect x="20" y="30" width="11" height="10" rx="2" transform="rotate(-14 25 35)" fill="#059669" stroke="#a7f3d0" stroke-width="1" />
+              <rect x="28" y="32" width="9" height="9" rx="2" transform="rotate(10 32 36)" fill="#eab308" />
+            </g>
+
+            <!-- Back Leg & Boot -->
+            <g class="walk-santa-leg-back" style="transform-origin: 44px 82px;">
+              <rect x="40" y="80" width="9" height="19" rx="3.5" fill="#b91c1c" />
+              <rect x="38" y="94" width="12" height="4.5" rx="2" fill="#ffffff" />
+              <path d="M 38 98 L 51 98 L 54 106 C 54 108 38 108 38 105 Z" fill="#1e293b" />
+            </g>
+
+            <!-- Front Leg & Boot -->
+            <g class="walk-santa-leg-front" style="transform-origin: 53px 82px;">
+              <rect x="49" y="80" width="9" height="19" rx="3.5" fill="#dc2626" />
+              <rect x="47" y="94" width="12" height="4.5" rx="2" fill="#ffffff" />
+              <path d="M 47 98 L 60 98 L 63 106 C 63 108 47 108 47 105 Z" fill="#0f172a" />
+            </g>
+
+            <!-- Red Santa Coat & Belly -->
+            <ellipse cx="48" cy="67" rx="18" ry="20" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+            <rect x="47" y="47" width="6" height="38" rx="3" fill="#ffffff" />
+            <rect x="30" y="80" width="36" height="6.5" rx="3" fill="#ffffff" />
+            <rect x="30.5" y="68" width="35" height="6" rx="1.8" fill="#0f172a" />
+            <rect x="47" y="66.5" width="9" height="9" rx="1.8" fill="none" stroke="#fbbf24" stroke-width="2.2" />
+
+            <!-- Front Swinging Arm with Warm Glowing Lantern -->
+            <g class="walk-santa-arm-front" style="transform-origin: 54px 55px;">
+              <path d="M 52 54 C 62 56, 70 61, 74 66" stroke="#dc2626" stroke-width="8" stroke-linecap="round" fill="none" />
+              <circle cx="75" cy="66" r="4.2" fill="#15803d" stroke="#bbf7d0" stroke-width="1" />
+              <!-- Hanging Brass Lantern -->
+              <g class="walk-santa-lantern">
+                ${lanternAura}
+                <line x1="77" y1="67" x2="80" y2="71" stroke="#fbbf24" stroke-width="1.6" />
+                <rect x="75.5" y="71" width="9" height="11" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="1.6" />
+                <line x1="80" y1="71" x2="80" y2="82" stroke="#b45309" stroke-width="1" />
+              </g>
+            </g>
+
+            <!-- Jolly Head, Fluffy Beard & Santa Hat -->
+            <g class="walk-santa-head" style="transform-origin: 49px 42px;">
+              <circle cx="50" cy="36" r="11.5" fill="#fed7aa" />
+              <circle cx="56" cy="37" r="2.2" fill="#fb7185" fill-opacity="0.7" />
+              <circle cx="55.5" cy="34" r="1.6" fill="#1e293b" />
+              <ellipse cx="61" cy="36.5" rx="2.4" ry="2" fill="#ef4444" />
+              <!-- Fluffy White Beard -->
+              <path d="M 41 39 C 40 50, 48 58, 57 56 C 63 54, 65 46, 61 40 C 56 42, 48 42, 41 39 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
+              <!-- Santa Hat -->
+              <path d="M 38 30 C 40 16, 54 14, 62 27 L 38 30 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+              <path d="M 40 20 C 31 18, 26 24, 25 30" stroke="#dc2626" stroke-width="6" stroke-linecap="round" fill="none" />
+              <rect x="36.5" y="26.5" width="26.5" height="5.5" rx="2.8" fill="#ffffff" />
+              <circle cx="24" cy="31" r="4.2" fill="#ffffff" />
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function triggerWalkingSantaStroll(forcedDirection = null) {
+      if (state.isPureQrScanMode || isWalkingSantaActive) return;
+      const layer = document.getElementById('walkingSantaLayer');
+      if (!layer) return;
+
+      isWalkingSantaActive = true;
+      layer.innerHTML = '';
+
+      const leftToRight = typeof forcedDirection === 'boolean' ? forcedDirection : (Math.random() < 0.5);
+      const startXPct = leftToRight ? -9 : 109;
+      const endXPct = leftToRight ? 109 : -9;
+      const baseYPct = 68.5 + Math.random() * 3.5; // Walks naturally along the village snow clearing
+      const pauseAtProgress = leftToRight ? (0.28 + Math.random() * 0.14) : (0.58 + Math.random() * 0.14);
+      const isNightGlow = state.currentTimePhase === 'night' || state.currentTimePhase === 'sunset';
+
+      const greetings = [
+        'Ho Ho~ 樹上吊飾好漂亮 🎄',
+        '大家工作辛苦囉，聖誕快樂 🎁',
+        '今晚的雪景真浪漫呀 ✨',
+        '小馴鹿～別偷偷打瞌睡喔 🦌',
+        '祝大家願望通通實現 🌟'
+      ];
+      const greetingText = greetings[Math.floor(Math.random() * greetings.length)];
+
+      const walker = document.createElement('div');
+      walker.className = 'absolute pointer-events-none select-none will-change-transform';
+      walker.style.left = `${startXPct}%`;
+      walker.style.top = `${baseYPct}%`;
+      walker.style.transform = 'translate(-50%, -100%)';
+      walker.innerHTML = `
+        <div class="relative flex flex-col items-center">
+          <div class="walk-santa-bubble opacity-0 transition-opacity duration-500 mb-1 px-2.5 py-1 rounded-full bg-slate-950/85 border border-amber-300/60 text-[10px] sm:text-[11px] font-bold text-amber-100 whitespace-nowrap shadow-lg">
+            ${greetingText}
+          </div>
+          <div class="walk-santa-flip" style="transform: scaleX(${leftToRight ? 1 : -1});">
+            ${buildWalkingSantaSvg(isNightGlow)}
+          </div>
+        </div>
+      `;
+      layer.appendChild(walker);
+
+      const bubbleEl = walker.querySelector('.walk-santa-bubble');
+      const bodyEl = walker.querySelector('.walk-santa-body');
+      const legFront = walker.querySelector('.walk-santa-leg-front');
+      const legBack = walker.querySelector('.walk-santa-leg-back');
+      const armFront = walker.querySelector('.walk-santa-arm-front');
+      const sackEl = walker.querySelector('.walk-santa-sack');
+
+      const walkSegment1Ms = 7800;
+      const pauseMs = 3400;
+      const walkSegment2Ms = 8800;
+      const totalMs = walkSegment1Ms + pauseMs + walkSegment2Ms;
+      const startPerf = performance.now();
+      let lastFootprintTime = 0;
+
+      function animateWalk(nowPerf) {
+        if (!isWalkingSantaActive) return;
+        const elapsed = nowPerf - startPerf;
+        if (elapsed >= totalMs) {
+          isWalkingSantaActive = false;
+          layer.innerHTML = '';
+          return;
+        }
+
+        let progress = 0;
+        let isPaused = false;
+
+        if (elapsed < walkSegment1Ms) {
+          progress = (elapsed / walkSegment1Ms) * pauseAtProgress;
+        } else if (elapsed < walkSegment1Ms + pauseMs) {
+          progress = pauseAtProgress;
+          isPaused = true;
+        } else {
+          const seg2Frac = (elapsed - walkSegment1Ms - pauseMs) / walkSegment2Ms;
+          progress = pauseAtProgress + seg2Frac * (1 - pauseAtProgress);
+        }
+
+        const curX = startXPct + (endXPct - startXPct) * progress;
+        const tSec = elapsed / 1000;
+        // Subtle natural snow-path undulation
+        const pathYOffset = Math.sin(progress * Math.PI * 2) * 1.1;
+        walker.style.left = `${curX.toFixed(2)}%`;
+        walker.style.top = `${(baseYPct + pathYOffset).toFixed(2)}%`;
+
+        if (isPaused) {
+          if (bubbleEl) bubbleEl.style.opacity = '1';
+          const waveDeg = -32 + Math.sin(tSec * 7.5) * 18;
+          if (armFront) armFront.style.transform = `rotate(${waveDeg.toFixed(1)}deg)`;
+          if (legFront) legFront.style.transform = 'rotate(0deg)';
+          if (legBack) legBack.style.transform = 'rotate(0deg)';
+          if (bodyEl) bodyEl.style.transform = `translateY(${(Math.sin(tSec * 2.5) * 1.2).toFixed(1)}px)`;
+          if (sackEl) sackEl.style.transform = 'rotate(0deg)';
+        } else {
+          if (bubbleEl) bubbleEl.style.opacity = '0';
+          const stride = tSec * 6.2;
+          const legDeg = Math.sin(stride) * 24;
+          const bobY = -Math.abs(Math.sin(stride)) * 3.2;
+          const armDeg = -Math.sin(stride) * 14;
+          const sackDeg = Math.sin(stride) * 4.5;
+          if (legFront) legFront.style.transform = `rotate(${legDeg.toFixed(1)}deg)`;
+          if (legBack) legBack.style.transform = `rotate(${(-legDeg).toFixed(1)}deg)`;
+          if (bodyEl) bodyEl.style.transform = `translateY(${bobY.toFixed(1)}px)`;
+          if (armFront) armFront.style.transform = `rotate(${armDeg.toFixed(1)}deg)`;
+          if (sackEl) sackEl.style.transform = `rotate(${sackDeg.toFixed(1)}deg)`;
+
+          if (elapsed - lastFootprintTime > 480 && curX > 3 && curX < 97) {
+            lastFootprintTime = elapsed;
+            spawnSnowFootprint(layer, curX, baseYPct + pathYOffset - 0.5);
+          }
+        }
+
+        walkingSantaRafId = requestAnimationFrame(animateWalk);
+      }
+
+      walkingSantaRafId = requestAnimationFrame(animateWalk);
+    }
+
+    function scheduleNextWalkingSanta(initialDelayMs = null) {
+      if (walkingSantaTimer) clearTimeout(walkingSantaTimer);
+      const delay = initialDelayMs !== null ? initialDelayMs : (85000 + Math.floor(Math.random() * 85000));
+      walkingSantaTimer = setTimeout(() => {
+        if (!state.isPureQrScanMode && !isSantaEasterEggActive) {
+          triggerWalkingSantaStroll();
+        }
+        scheduleNextWalkingSanta();
+      }, delay);
+    }
+
+    // -------------------------------------------------------------------------
+    // (B) 🦌 LIVING LITTLE REINDEER COMPANION BESIDE THE CHRISTMAS TREE
+    // -------------------------------------------------------------------------
+    function buildLivingReindeerSvg(pose, isBlinking) {
+      const eyeSvg = pose === 'sleep'
+        ? `<path d="M 62 34 Q 65.5 37 69 34" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round" />`
+        : (isBlinking
+          ? `<line x1="62" y1="33.5" x2="68" y2="33.5" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />`
+          : `<circle cx="65.5" cy="33" r="2.3" fill="#0f172a" /><circle cx="66.3" cy="32.2" r="0.8" fill="#ffffff" />`);
+
+      if (pose === 'sleep') {
+        return `
+          <div class="relative flex flex-col items-center">
+            <!-- Floating Sleepy Zzz Bubbles -->
+            <span class="reindeer-zzz absolute -top-4 right-1 text-[11px] font-black text-sky-200 drop-shadow" style="animation-delay:0s;">Z</span>
+            <span class="reindeer-zzz absolute -top-2 right-4 text-[9px] font-bold text-amber-200 drop-shadow" style="animation-delay:0.85s;">z</span>
+            <span class="reindeer-zzz absolute -top-1 right-7 text-[8px] font-bold text-sky-100 drop-shadow" style="animation-delay:1.65s;">z</span>
+            <svg viewBox="0 0 100 72" class="w-16 h-12 sm:w-20 sm:h-14 overflow-visible drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]">
+              <ellipse cx="48" cy="64" rx="30" ry="6" fill="rgba(15, 23, 42, 0.34)" />
+              <g class="reindeer-breath-anim">
+                <!-- Curled Cozy Sleeping Body -->
+                <ellipse cx="44" cy="51" rx="24" ry="13.5" fill="#b45309" stroke="#78350f" stroke-width="1.2" />
+                <ellipse cx="46" cy="54" rx="16" ry="8" fill="#fde68a" fill-opacity="0.35" />
+                <!-- Fluffy Tail -->
+                <circle cx="19" cy="48" r="4.8" fill="#fef3c7" />
+                <!-- Tucked Front Paws -->
+                <ellipse cx="64" cy="59" rx="9" ry="4" fill="#92400e" />
+                <ellipse cx="72" cy="60" rx="3.2" ry="2.6" fill="#292524" />
+                <!-- Cozy Red Scarf -->
+                <path d="M 55 43 Q 63 49 69 44" stroke="#dc2626" stroke-width="5.2" stroke-linecap="round" fill="none" />
+                <circle cx="65" cy="49" r="2.6" fill="#fbbf24" />
+                <!-- Resting Head on Paws -->
+                <g transform="translate(8, 13)">
+                  <!-- Tiny Antlers -->
+                  <path d="M 54 22 L 49 10 M 51 16 L 45 14 M 59 22 L 62 10 M 60 16 L 66 14" stroke="#fde68a" stroke-width="2" stroke-linecap="round" fill="none" />
+                  <!-- Relaxed Ears -->
+                  <ellipse cx="51" cy="26" rx="5.5" ry="2.8" transform="rotate(-24 51 26)" fill="#92400e" />
+                  <ellipse cx="62" cy="34" rx="12" ry="8.5" fill="#b45309" stroke="#78350f" stroke-width="1" />
+                  <ellipse cx="70" cy="37" rx="5.5" ry="4.2" fill="#fed7aa" fill-opacity="0.7" />
+                  ${eyeSvg}
+                  <!-- Softly Glowing Red Nose -->
+                  <circle cx="75" cy="35.5" r="3.4" fill="#ef4444" />
+                  <circle cx="75" cy="35.5" r="6.5" fill="#ef4444" fill-opacity="0.35" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (pose === 'sit') {
+        return `
+          <svg viewBox="0 0 100 84" class="w-16 h-14 sm:w-20 sm:h-16 overflow-visible drop-shadow-[0_4px_8px_rgba(0,0,0,0.48)]">
+            <ellipse cx="48" cy="76" rx="26" ry="5.5" fill="rgba(15, 23, 42, 0.34)" />
+            <g class="reindeer-breath-anim">
+              <!-- Sitting Haunches & Back Leg Folded -->
+              <ellipse cx="38" cy="61" rx="20" ry="14" fill="#b45309" stroke="#78350f" stroke-width="1.2" />
+              <ellipse cx="44" cy="71" rx="14" ry="5" fill="#92400e" />
+              <circle cx="17" cy="56" r="4.6" fill="#fef3c7" />
+              <!-- Neat Seated Front Legs -->
+              <rect x="52" y="53" width="6.5" height="20" rx="3" fill="#92400e" />
+              <rect x="59" y="54" width="6.5" height="19" rx="3" fill="#b45309" />
+              <rect x="52" y="70" width="6.5" height="4" rx="1.5" fill="#292524" />
+              <rect x="59" y="70" width="6.5" height="4" rx="1.5" fill="#292524" />
+              <!-- Neck & Scarf -->
+              <path d="M 48 52 L 54 32 L 66 35 L 61 56 Z" fill="#b45309" />
+              <path d="M 49 46 Q 58 51 67 46" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round" fill="none" />
+              <path d="M 55 49 L 51 58" stroke="#16a34a" stroke-width="4" stroke-linecap="round" />
+              <circle cx="59" cy="50" r="2.6" fill="#fbbf24" />
+              <!-- Cute Head -->
+              <g class="reindeer-head" style="transform-origin: 60px 34px;">
+                <path d="M 56 22 L 50 7 M 53 15 L 46 13 M 62 21 L 66 6 M 64 14 L 71 12" stroke="#fde68a" stroke-width="2.1" stroke-linecap="round" fill="none" />
+                <ellipse cx="52" cy="26" rx="5.5" ry="2.8" transform="rotate(-28 52 26)" fill="#92400e" />
+                <ellipse cx="64" cy="33" rx="12" ry="8.8" fill="#b45309" stroke="#78350f" stroke-width="1" />
+                <ellipse cx="72" cy="36" rx="5.5" ry="4.4" fill="#fed7aa" fill-opacity="0.72" />
+                ${eyeSvg}
+                <circle cx="77" cy="34.5" r="3.5" fill="#ef4444" />
+                <circle cx="77" cy="34.5" r="7" fill="#ef4444" fill-opacity="0.38" />
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      // 'stand' or 'walk' articulated SVG
+      return `
+        <svg viewBox="0 0 100 90" class="w-16 h-15 sm:w-20 sm:h-[72px] overflow-visible drop-shadow-[0_4px_8px_rgba(0,0,0,0.48)]">
+          <ellipse cx="47" cy="83" rx="25" ry="5.5" fill="rgba(15, 23, 42, 0.34)" />
+          <g class="reindeer-whole ${pose === 'stand' ? 'reindeer-breath-anim' : ''}">
+            <!-- Back Legs -->
+            <g class="reindeer-leg-bl" style="transform-origin: 30px 58px;">
+              <rect x="27" y="56" width="6" height="24" rx="2.8" fill="#78350f" />
+              <rect x="27" y="77" width="6.5" height="4" rx="1.5" fill="#292524" />
+            </g>
+            <g class="reindeer-leg-br" style="transform-origin: 37px 58px;">
+              <rect x="34" y="56" width="6" height="24" rx="2.8" fill="#92400e" />
+              <rect x="34" y="77" width="6.5" height="4" rx="1.5" fill="#292524" />
+            </g>
+            <!-- Front Legs -->
+            <g class="reindeer-leg-fl" style="transform-origin: 54px 58px;">
+              <rect x="51" y="56" width="6" height="24" rx="2.8" fill="#92400e" />
+              <rect x="51" y="77" width="6.5" height="4" rx="1.5" fill="#292524" />
+            </g>
+            <g class="reindeer-leg-fr" style="transform-origin: 60px 58px;">
+              <rect x="57" y="56" width="6" height="24" rx="2.8" fill="#b45309" />
+              <rect x="57" y="77" width="6.5" height="4" rx="1.5" fill="#292524" />
+            </g>
+
+            <!-- Fluffy Tail -->
+            <circle class="reindeer-tail" cx="19" cy="48" r="4.6" fill="#fef3c7" />
+            <!-- Body & Cream Belly -->
+            <ellipse cx="44" cy="52" rx="22" ry="12.5" fill="#b45309" stroke="#78350f" stroke-width="1.2" />
+            <ellipse cx="45" cy="56" rx="15" ry="6.5" fill="#fde68a" fill-opacity="0.38" />
+            <!-- Neck & Festive Scarf -->
+            <path d="M 52 49 L 56 30 L 67 33 L 63 52 Z" fill="#b45309" />
+            <path d="M 51 44 Q 59 49 68 44" stroke="#dc2626" stroke-width="5.2" stroke-linecap="round" fill="none" />
+            <path d="M 55 47 L 50 56" stroke="#16a34a" stroke-width="3.8" stroke-linecap="round" />
+            <circle cx="60" cy="48" r="2.6" fill="#fbbf24" />
+
+            <!-- Expressive Head & Antlers -->
+            <g class="reindeer-head" style="transform-origin: 60px 33px;">
+              <path d="M 56 22 L 50 7 M 53 15 L 46 13 M 62 21 L 66 6 M 64 14 L 71 12" stroke="#fde68a" stroke-width="2.1" stroke-linecap="round" fill="none" />
+              <ellipse cx="52" cy="26" rx="5.5" ry="2.8" transform="rotate(-28 52 26)" fill="#92400e" />
+              <ellipse cx="64" cy="33" rx="12" ry="8.8" fill="#b45309" stroke="#78350f" stroke-width="1" />
+              <ellipse cx="72" cy="36" rx="5.5" ry="4.4" fill="#fed7aa" fill-opacity="0.72" />
+              ${eyeSvg}
+              <circle cx="77" cy="34.5" r="3.6" fill="#ef4444" />
+              <circle cx="77" cy="34.5" r="7.5" fill="#ef4444" fill-opacity="0.42" />
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderLivingReindeerNode() {
+      const layer = document.getElementById('livingReindeerLayer');
+      if (!layer) return;
+      let el = document.getElementById('livingReindeerCompanion');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'livingReindeerCompanion';
+        el.className = 'absolute pointer-events-auto cursor-pointer select-none transition-transform duration-300';
+        el.title = '聖誕樹旁的小馴鹿 — 點擊可以摸摸牠喔！';
+        el.style.transform = 'translate(-50%, -100%)';
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          petLivingReindeer();
+        });
+        layer.appendChild(el);
+      }
+
+      el.style.left = `${livingReindeer.xPct.toFixed(2)}%`;
+      el.style.top = `${livingReindeer.yPct.toFixed(2)}%`;
+
+      const flipX = livingReindeer.facingLeft ? -1 : 1;
+      el.innerHTML = `
+        <div class="relative flex flex-col items-center">
+          <div id="reindeerReactHost" class="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap"></div>
+          <div class="reindeer-flip-wrap" style="transform: scaleX(${flipX});">
+            ${buildLivingReindeerSvg(livingReindeer.pose, livingReindeer.isBlinking)}
+          </div>
+        </div>
+      `;
+    }
+
+    function petLivingReindeer() {
+      if (reindeerWalkRafId) {
+        cancelAnimationFrame(reindeerWalkRafId);
+        reindeerWalkRafId = null;
+      }
+      if (livingReindeer.pose === 'sleep') {
+        livingReindeer.pose = 'stand';
+        renderLivingReindeerNode();
+      }
+      const host = document.getElementById('reindeerReactHost');
+      if (host) {
+        const msgs = ['❤️ 呼嚕嚕～', '✨ 啾！', '🦌 開心～', '❄️ 摸摸頭 ❤️'];
+        const chosen = msgs[Math.floor(Math.random() * msgs.length)];
+        const pop = document.createElement('div');
+        pop.className = 'reindeer-heart-pop px-2 py-0.5 rounded-full bg-rose-600/90 text-white text-[10px] font-bold shadow';
+        pop.textContent = chosen;
+        host.appendChild(pop);
+        setTimeout(() => { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 1350);
+      }
+      // Subtle happy hop
+      const comp = document.getElementById('livingReindeerCompanion');
+      if (comp) {
+        comp.style.transform = 'translate(-50%, -115%) scale(1.06)';
+        setTimeout(() => {
+          comp.style.transform = 'translate(-50%, -100%) scale(1)';
+        }, 260);
+      }
+      scheduleNextReindeerBehavior(16000);
+    }
+
+    function walkLivingReindeerTo(targetXPct, targetYPct) {
+      if (reindeerWalkRafId) cancelAnimationFrame(reindeerWalkRafId);
+      const startX = livingReindeer.xPct;
+      const startY = livingReindeer.yPct;
+      livingReindeer.pose = 'walk';
+      livingReindeer.facingLeft = targetXPct < startX;
+      renderLivingReindeerNode();
+
+      const layer = document.getElementById('livingReindeerLayer');
+      const el = document.getElementById('livingReindeerCompanion');
+      const dist = Math.hypot(targetXPct - startX, targetYPct - startY);
+      const durationMs = Math.max(2400, Math.min(7200, dist * 165));
+      const startPerf = performance.now();
+      let lastFp = 0;
+
+      function stepReindeerWalk(nowPerf) {
+        const elapsed = nowPerf - startPerf;
+        const t = Math.min(1, elapsed / durationMs);
+        const eased = -(Math.cos(Math.PI * t) - 1) / 2;
+        livingReindeer.xPct = startX + (targetXPct - startX) * eased;
+        livingReindeer.yPct = startY + (targetYPct - startY) * eased;
+
+        if (el) {
+          el.style.left = `${livingReindeer.xPct.toFixed(2)}%`;
+          el.style.top = `${livingReindeer.yPct.toFixed(2)}%`;
+          const stride = (elapsed / 1000) * 8.5;
+          const fl = el.querySelector('.reindeer-leg-fl');
+          const fr = el.querySelector('.reindeer-leg-fr');
+          const bl = el.querySelector('.reindeer-leg-bl');
+          const br = el.querySelector('.reindeer-leg-br');
+          const whole = el.querySelector('.reindeer-whole');
+          const legDeg = Math.sin(stride) * 26;
+          if (fl) fl.style.transform = `rotate(${legDeg.toFixed(1)}deg)`;
+          if (fr) fr.style.transform = `rotate(${(-legDeg).toFixed(1)}deg)`;
+          if (bl) bl.style.transform = `rotate(${(-legDeg).toFixed(1)}deg)`;
+          if (br) br.style.transform = `rotate(${legDeg.toFixed(1)}deg)`;
+          if (whole) whole.style.transform = `translateY(${(-Math.abs(Math.sin(stride)) * 3).toFixed(1)}px)`;
+        }
+
+        if (elapsed - lastFp > 420) {
+          lastFp = elapsed;
+          spawnSnowFootprint(layer, livingReindeer.xPct, livingReindeer.yPct - 0.4);
+        }
+
+        if (t < 1) {
+          reindeerWalkRafId = requestAnimationFrame(stepReindeerWalk);
+        } else {
+          reindeerWalkRafId = null;
+          // Face back toward the Christmas tree when resting
+          livingReindeer.facingLeft = livingReindeer.xPct > 50;
+          livingReindeer.pose = Math.random() < 0.55 ? 'sit' : 'stand';
+          renderLivingReindeerNode();
+          scheduleNextReindeerBehavior();
+        }
+      }
+
+      reindeerWalkRafId = requestAnimationFrame(stepReindeerWalk);
+    }
+
+    function scheduleNextReindeerBehavior(overrideDelayMs = null) {
+      if (reindeerStateTimer) clearTimeout(reindeerStateTimer);
+      const delay = overrideDelayMs !== null ? overrideDelayMs : (14000 + Math.floor(Math.random() * 16000));
+      reindeerStateTimer = setTimeout(() => {
+        if (state.isPureQrScanMode) {
+          scheduleNextReindeerBehavior();
+          return;
+        }
+        const isNight = state.currentTimePhase === 'night';
+        const r = Math.random();
+
+        // Time-aware natural living choices
+        if (livingReindeer.pose === 'sleep') {
+          // Wake up gently to sit or stand
+          livingReindeer.pose = r < 0.55 ? 'sit' : 'stand';
+          renderLivingReindeerNode();
+          scheduleNextReindeerBehavior();
+        } else if (r < (isNight ? 0.34 : 0.16)) {
+          livingReindeer.pose = 'sleep';
+          renderLivingReindeerNode();
+          scheduleNextReindeerBehavior(22000 + Math.floor(Math.random() * 14000));
+        } else if (r < (isNight ? 0.68 : 0.46)) {
+          livingReindeer.pose = 'sit';
+          livingReindeer.facingLeft = livingReindeer.xPct > 50;
+          renderLivingReindeerNode();
+          scheduleNextReindeerBehavior();
+        } else if (r < (isNight ? 0.86 : 0.72)) {
+          livingReindeer.pose = 'stand';
+          livingReindeer.facingLeft = Math.random() < 0.75 ? (livingReindeer.xPct > 50) : (livingReindeer.xPct <= 50);
+          renderLivingReindeerNode();
+          scheduleNextReindeerBehavior();
+        } else {
+          // Trot gently to a cozy snow spot beside the tree (right clearing or left clearing!)
+          const spots = [
+            { x: 80.5, y: 73.5 },
+            { x: 87.5, y: 74.5 },
+            { x: 76.5, y: 71.5 },
+            { x: 16.5, y: 70.5 }
+          ];
+          const candidates = spots.filter(s => Math.abs(s.x - livingReindeer.xPct) > 4.5);
+          const nextSpot = candidates[Math.floor(Math.random() * candidates.length)] || spots[0];
+          walkLivingReindeerTo(nextSpot.x, nextSpot.y);
+        }
+      }, delay);
+    }
+
+    function startLivingReindeerBlinkLoop() {
+      if (reindeerBlinkTimer) clearTimeout(reindeerBlinkTimer);
+      const nextBlink = 2800 + Math.floor(Math.random() * 3200);
+      reindeerBlinkTimer = setTimeout(() => {
+        if (!state.isPureQrScanMode && (livingReindeer.pose === 'stand' || livingReindeer.pose === 'sit')) {
+          livingReindeer.isBlinking = true;
+          renderLivingReindeerNode();
+          setTimeout(() => {
+            livingReindeer.isBlinking = false;
+            if (livingReindeer.pose === 'stand' || livingReindeer.pose === 'sit') {
+              renderLivingReindeerNode();
+            }
+          }, 170);
+        }
+        startLivingReindeerBlinkLoop();
+      }, nextBlink);
+    }
+
+    // -------------------------------------------------------------------------
+    // (C) 🏠 ROOFTOP MYSTERIOUS VISITOR SITTING ON THE COTTAGES BEHIND
+    // -------------------------------------------------------------------------
+    function buildRooftopVisitorSvg(variant, isNightGlow) {
+      const lanternLight = isNightGlow
+        ? '<circle cx="64" cy="48" r="14" fill="rgba(253, 224, 71, 0.35)" /><circle cx="64" cy="48" r="5" fill="rgba(255, 251, 235, 0.85)" />'
+        : '<circle cx="64" cy="48" r="5" fill="rgba(253, 224, 71, 0.3)" />';
+
+      if (variant === 'cocoa') {
+        // Cozy scarfed villager with steaming mug of hot cocoa gazing at the tree
+        return `
+          <svg viewBox="0 0 80 86" class="w-9 h-10 sm:w-11 sm:h-12 overflow-visible drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)]">
+            <!-- Dangling Legs Swinging Over Roof Edge -->
+            <g class="rooftop-leg-left">
+              <path d="M 33 50 L 29 73" stroke="#1e3a5f" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="27" cy="75" rx="5.5" ry="3.2" fill="#451a03" />
+            </g>
+            <g class="rooftop-leg-right">
+              <path d="M 45 50 L 49 73" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="51" cy="75" rx="5.5" ry="3.2" fill="#451a03" />
+            </g>
+            <!-- Cozy Winter Parka -->
+            <path d="M 27 52 C 26 36, 52 36, 51 52 Z" fill="#0f766e" stroke="#134e4a" stroke-width="1.2" />
+            <!-- Fluttering Warm Red Scarf -->
+            <g class="rooftop-scarf">
+              <path d="M 32 34 Q 20 38 14 45" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" fill="none" />
+            </g>
+            <path d="M 31 35 Q 39 39 47 35" stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="none" />
+            <!-- Head & Knit Beanie -->
+            <circle cx="39" cy="26" r="8.5" fill="#fed7aa" />
+            <path d="M 30 24 C 31 12, 47 12, 48 24 Z" fill="#b91c1c" />
+            <rect x="29.5" y="21.5" width="19" height="4" rx="2" fill="#fef3c7" />
+            <circle cx="39" cy="12" r="3.4" fill="#ffffff" />
+            <!-- Steaming Mug of Hot Cocoa -->
+            <rect x="50" y="38" width="8.5" height="9" rx="1.8" fill="#fef3c7" stroke="#b45309" stroke-width="1" />
+            <path class="cocoa-steam" d="M 53 35 Q 51 30 54 25" stroke="rgba(255,255,255,0.75)" stroke-width="1.4" fill="none" stroke-linecap="round" />
+            <path class="cocoa-steam" d="M 56.5 36 Q 58 31 55.5 26" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" fill="none" stroke-linecap="round" style="animation-delay:1.1s;" />
+          </svg>
+        `;
+      }
+
+      if (variant === 'santa-rest') {
+        // Santa taking a cozy breather on the snowy rooftop with a glowing lantern
+        return `
+          <svg viewBox="0 0 80 86" class="w-9 h-10 sm:w-11 sm:h-12 overflow-visible drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)]">
+            <g class="rooftop-leg-left">
+              <path d="M 33 50 L 29 73" stroke="#b91c1c" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="27" cy="75" rx="5.5" ry="3.2" fill="#0f172a" />
+            </g>
+            <g class="rooftop-leg-right">
+              <path d="M 45 50 L 49 73" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="51" cy="75" rx="5.5" ry="3.2" fill="#0f172a" />
+            </g>
+            <path d="M 26 52 C 25 34, 53 34, 52 52 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+            <rect x="27" y="45" width="24" height="4.2" rx="1.5" fill="#0f172a" />
+            <rect x="36" y="44.2" width="6" height="5.8" rx="1.2" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+            <circle cx="39" cy="26" r="8.5" fill="#fed7aa" />
+            <path d="M 31 28 C 31 37, 47 37, 47 28 Z" fill="#ffffff" />
+            <path d="M 30 23 C 33 10, 47 10, 52 21 Z" fill="#dc2626" />
+            <rect x="29.5" y="21" width="20" height="4" rx="2" fill="#ffffff" />
+            <circle cx="53" cy="20" r="3.4" fill="#ffffff" />
+            ${lanternLight}
+            <rect x="60" y="43" width="8" height="10" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="1.3" />
+          </svg>
+        `;
+      }
+
+      // Default: Cute Christmas Elf with pointy green hat & glowing lantern swinging boots
+      return `
+        <svg viewBox="0 0 80 86" class="w-9 h-10 sm:w-11 sm:h-12 overflow-visible drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)]">
+          <g class="rooftop-leg-left">
+            <path d="M 33 50 L 29 73" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="27" cy="75" rx="5.5" ry="3.2" fill="#14532d" />
+          </g>
+          <g class="rooftop-leg-right">
+            <path d="M 45 50 L 49 73" stroke="#16a34a" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="51" cy="75" rx="5.5" ry="3.2" fill="#14532d" />
+          </g>
+          <path d="M 27 52 C 26 35, 52 35, 51 52 Z" fill="#15803d" stroke="#14532d" stroke-width="1.2" />
+          <g class="rooftop-scarf">
+            <path d="M 32 34 Q 19 37 14 44" stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round" fill="none" />
+          </g>
+          <path d="M 31 35 Q 39 39 47 35" stroke="#dc2626" stroke-width="4.8" stroke-linecap="round" fill="none" />
+          <circle cx="39" cy="26" r="8.2" fill="#fed7aa" />
+          <!-- Pointy Elf Hat -->
+          <path d="M 30 23 L 39 5 L 49 23 Z" fill="#16a34a" stroke="#14532d" stroke-width="1" />
+          <rect x="29.5" y="21" width="19.5" height="3.8" rx="1.8" fill="#fef08a" />
+          <circle cx="39" cy="5.5" r="3" fill="#fef08a" />
+          <!-- Warm Star Lantern -->
+          ${lanternLight}
+          <rect x="60" y="43" width="8" height="10" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="1.3" />
+        </svg>
+      `;
+    }
+
+    function triggerRooftopVisitor(forcedSpotIdx = null) {
+      if (state.isPureQrScanMode || state.customBgDataUrl) return;
+      const layer = document.getElementById('rooftopVisitorLayer');
+      if (!layer) return;
+
+      if (rooftopHideTimer) {
+        clearTimeout(rooftopHideTimer);
+        rooftopHideTimer = null;
+      }
+      layer.innerHTML = '';
+      isRooftopVisitorActive = true;
+
+      // Exact perches aligned to the left & right snowy cottage roofs in the background photo
+      const perches = [
+        { left: 16.4, top: 44.6, flip: 1,  label: '左側小屋屋頂' },
+        { left: 84.8, top: 42.2, flip: -1, label: '右側高屋頂' },
+        { left: 77.6, top: 51.0, flip: -1, label: '右側小屋屋簷' }
+      ];
+      const perch = typeof forcedSpotIdx === 'number'
+        ? perches[forcedSpotIdx % perches.length]
+        : perches[Math.floor(Math.random() * perches.length)];
+      const variants = ['elf', 'cocoa', 'santa-rest'];
+      const variant = variants[Math.floor(Math.random() * variants.length)];
+      const isNightGlow = state.currentTimePhase === 'night' || state.currentTimePhase === 'sunset';
+
+      const visitor = document.createElement('div');
+      visitor.className = 'absolute pointer-events-none select-none opacity-0 transition-opacity duration-[1800ms]';
+      visitor.style.left = `${perch.left}%`;
+      visitor.style.top = `${perch.top}%`;
+      visitor.style.transform = `translate(-50%, -62%) scaleX(${perch.flip})`;
+      visitor.innerHTML = buildRooftopVisitorSvg(variant, isNightGlow);
+      layer.appendChild(visitor);
+
+      requestAnimationFrame(() => {
+        visitor.style.opacity = '0.96';
+      });
+
+      const stayDurationMs = 34000 + Math.floor(Math.random() * 18000);
+      rooftopHideTimer = setTimeout(() => {
+        visitor.style.opacity = '0';
+        setTimeout(() => {
+          isRooftopVisitorActive = false;
+          if (visitor.parentNode) visitor.parentNode.removeChild(visitor);
+        }, 1900);
+      }, stayDurationMs);
+    }
+
+    function scheduleNextRooftopVisitor(initialDelayMs = null) {
+      if (rooftopVisitorTimer) clearTimeout(rooftopVisitorTimer);
+      const delay = initialDelayMs !== null ? initialDelayMs : (75000 + Math.floor(Math.random() * 80000));
+      rooftopVisitorTimer = setTimeout(() => {
+        if (!state.isPureQrScanMode && !isRooftopVisitorActive) {
+          triggerRooftopVisitor();
+        }
+        scheduleNextRooftopVisitor();
+      }, delay);
+    }
+
+    function initLivingVillageEasterEggs() {
+      // 1. Living Little Reindeer beside the tree (always present & alive!)
+      livingReindeer.pose = state.currentTimePhase === 'night' ? 'sit' : 'stand';
+      renderLivingReindeerNode();
+      scheduleNextReindeerBehavior(10000);
+      startLivingReindeerBlinkLoop();
+
+      // 2. Wandering Santa Claus (first cameo ~18s after load, then random every ~1.5-2.8 mins)
+      scheduleNextWalkingSanta(18000);
+
+      // 3. Rooftop Mysterious Visitor (first cameo ~30s after load, then random every ~1.2-2.6 mins)
+      scheduleNextRooftopVisitor(30000);
     }
 
     // Spotlight auto-advance timer when in spotlight mode
@@ -3619,9 +6197,33 @@
         bcSync.onmessage = (ev) => {
           if (ev.data && ev.data.type === 'NEW_ORNAMENT' && ev.data.item) {
             handleIncomingRemoteOrnament(ev.data.item);
+          } else if (ev.data && ev.data.type === 'MOVE_ORNAMENT' && ev.data.id) {
+            handleIncomingRemoteMove(ev.data.id, ev.data.x, ev.data.y);
           }
         };
       } catch (e) {}
+
+      function handleIncomingRemoteMove(itemId, x, y) {
+        if (!itemId || typeof x !== 'number' || typeof y !== 'number') return;
+        const target = state.ornaments.find(o => o.id === itemId);
+        if (!target) return;
+        const nx = Math.max(8, Math.min(92, Number(x)));
+        const ny = Math.max(6, Math.min(86, Number(y)));
+        if (target.x === nx && target.y === ny) return;
+        target.x = nx;
+        target.y = ny;
+        state.customPositions[itemId] = { x: nx, y: ny, updatedAtMs: Date.now() };
+        saveStateToStorage();
+        const nodeEl = document.querySelector(`.ornament-node[data-id="${itemId}"]`);
+        if (nodeEl && !state.isDraggingOrnament) {
+          nodeEl.style.left = `${nx}%`;
+          nodeEl.style.top = `${ny}%`;
+          state.lastTreeSignature = computeTreeRenderSignature();
+        } else if (!state.isDraggingOrnament) {
+          renderTreeOrnaments();
+        }
+        renderManageMessagesList();
+      }
 
       function handleIncomingRemoteOrnament(item) {
         if (!item || !item.id) return;
@@ -3657,6 +6259,19 @@
         } catch (e) {}
       };
 
+      window.__pushOrnamentMoveToBigScreen = function(itemId, x, y) {
+        const payload = { type: 'MOVE_ORNAMENT', id: itemId, x: Number(x), y: Number(y) };
+        try {
+          if (bcSync) bcSync.postMessage(payload);
+        } catch (e) {}
+        try {
+          fetch(`https://ntfy.sh/${encodeURIComponent(syncTopic)}`, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch (e) {}
+      };
+
       try {
         const es = new EventSource(`https://ntfy.sh/${encodeURIComponent(syncTopic)}/sse`);
         es.onmessage = (ev) => {
@@ -3666,11 +6281,34 @@
               const parsed = JSON.parse(data.message);
               if (parsed && parsed.type === 'NEW_ORNAMENT' && parsed.item) {
                 handleIncomingRemoteOrnament(parsed.item);
+              } else if (parsed && parsed.type === 'MOVE_ORNAMENT' && parsed.id) {
+                handleIncomingRemoteMove(parsed.id, parsed.x, parsed.y);
               }
             }
           } catch (err) {}
         };
       } catch (e) {}
+
+      // 60-Minute Automatic Page Refresh (Display Mode only) so office screen always stays fresh & synced with Google Sheets
+      const AUTO_PAGE_RELOAD_MS = 60 * 60 * 1000;
+      const scheduleAutoPageRefresh = (delayMs) => {
+        setTimeout(() => {
+          if (state.isPureQrScanMode) return;
+          // Defer briefly if user is actively dragging, viewing mobile form, or watching an active Santa/Sleigh show
+          const mobileEl = document.getElementById('mobileViewSection');
+          const isMobileVisible = mobileEl && !mobileEl.classList.contains('hidden');
+          if (state.isDraggingOrnament || isMobileVisible || isSantaEasterEggActive || isSleighFlybyActive) {
+            scheduleAutoPageRefresh(15000);
+            return;
+          }
+          // Save state and reload so display pulls 100% latest data straight from Google Sheets
+          saveStateToStorage();
+          window.location.reload();
+        }, delayMs);
+      };
+      if (!state.isPureQrScanMode) {
+        scheduleAutoPageRefresh(AUTO_PAGE_RELOAD_MS);
+      }
 
       // 1-Second Heartbeat: Hourly QR Code Auto-Rotation & 48-Hour Ornament -> Shooting Star Check
       setInterval(() => {
@@ -3688,8 +6326,31 @@
         if (currentSlot !== state.qrHourSlot) {
           state.qrHourSlot = currentSlot;
           renderQrCode();
-          showToast('🎅 整點報時！聖誕老人與馴鹿滿載禮物飛越天際（QR Code 已同步更新）！');
-          triggerHourlySantaSleighFlyby();
+        }
+
+        // (A1) Half-Hourly (:00 and :30) Santa Sleigh Sky Flyby wishing everyone Merry Christmas!
+        const currentHalfHourSlot = Math.floor(now / SLEIGH_INTERVAL_MS);
+        if (currentHalfHourSlot !== state.lastSleighHalfHourSlot) {
+          state.lastSleighHalfHourSlot = currentHalfHourSlot;
+          if (!state.isPureQrScanMode) {
+            const dNow = new Date(now);
+            const hh = String(dNow.getHours()).padStart(2, '0');
+            const mm = String(dNow.getMinutes()).padStart(2, '0');
+            const label = dNow.getMinutes() < 15 ? '整點' : '半點';
+            showToast(`🎅🛷 ${hh}:${mm} ${label}祝福！聖誕雪橇飛越天際，祝大家聖誕快樂！`);
+            triggerHourlySantaSleighFlyby();
+          }
+        }
+
+        // (A2) Update live HUD clock & realtime time-of-day sky phase
+        if (!state.isPureQrScanMode) {
+          updateHudClock();
+          if (state.timeMode === 'realtime') {
+            const nextPhase = getTimePhaseFromClock(new Date());
+            if (nextPhase !== state.currentTimePhase) {
+              applyAtmosphereVisuals();
+            }
+          }
         }
 
         // (B) Check if any ornament has reached its 24-hour lifespan -> transform into shooting star!
@@ -3702,10 +6363,14 @@
         }
         state.ornaments.forEach((item) => {
           const exp = item.expiresAtMs || ((item.createdAtMs || now) + ORNAMENT_TTL_MS);
+          const shortTtl = formatShortRemaining24h(item);
           const badgeEl = document.querySelector(`.ornament-ttl-badge[data-ttl-id="${item.id}"]`);
           if (badgeEl) {
-            badgeEl.textContent = `⏳${formatShortRemaining24h(item)}`;
+            badgeEl.textContent = `⏳${shortTtl}`;
           }
+          document.querySelectorAll(`.marquee-ttl-badge[data-ttl-id="${item.id}"]`).forEach((mBadge) => {
+            mBadge.textContent = `⏳ ${shortTtl}`;
+          });
           if (now >= exp && !state.departingIds[item.id]) {
             transformOrnamentToMeteor(item.id);
           }
@@ -3719,28 +6384,21 @@
           e.stopPropagation();
           playMeteorWhooshSound();
           showToast('✈️ 國泰航空 Cathay Pacific 祝全體同仁聖誕快樂、新的一年展翅高飛！');
-          const skyLayer = document.getElementById('meteorSkyLayer');
-          if (skyLayer) {
-            const meteor = document.createElement('div');
-            meteor.className = 'shooting-star-entity';
-            meteor.style.left = '18%';
-            meteor.style.top = '16%';
-            meteor.style.setProperty('--meteor-dx', '560px');
-            meteor.style.setProperty('--meteor-dy', '-180px');
-            meteor.innerHTML = `
-              <div class="relative flex items-center">
-                <div class="w-48 sm:w-64 h-1.5 rounded-full bg-gradient-to-r from-transparent via-teal-200/90 to-white shadow-[0_0_22px_rgba(45,212,191,1)]"></div>
-                <div class="w-6 h-6 -ml-1.5 rounded-full bg-white shadow-[0_0_28px_10px_rgba(20,184,166,1)] flex items-center justify-center text-xs">✈️</div>
-                <div class="ml-2.5 px-2.5 py-0.5 rounded-full bg-[#004d4c]/90 border border-amber-300/70 text-[10px] sm:text-[11px] font-bold text-amber-100 whitespace-nowrap shadow-xl">
-                  ✨ 國泰航空 Cathay Pacific 翹首振翅・聖誕祝福劃過夜空
-                </div>
+          launchDreamyShootingStar({
+            originXPct: 50,
+            originYPct: 10,
+            leftToRight: true,
+            glideDur: 5.4,
+            palette: 'cathay',
+            bannerHtml: `
+              <div class="px-4 py-1.5 rounded-full bg-[#004d4c]/85 backdrop-blur-md border border-teal-200/70 shadow-[0_0_28px_rgba(45,212,191,0.55)] flex items-center gap-2 whitespace-nowrap">
+                <span class="text-sm">✈️</span>
+                <span class="text-[11px] sm:text-xs font-bold text-amber-100 tracking-wide">
+                  ✨ 國泰航空 Cathay Pacific 翹首振翅・聖誕祝福緩緩劃過夜空
+                </span>
               </div>
-            `;
-            skyLayer.appendChild(meteor);
-            setTimeout(() => {
-              if (meteor.parentNode) meteor.parentNode.removeChild(meteor);
-            }, 2300);
-          }
+            `
+          });
         });
       }
 
@@ -3821,20 +6479,31 @@
         }
       });
 
-      // Marquee Mode Cycle Button (Ping-Pong <-> Continuous <-> Spotlight)
+      // Marquee Mode Cycle Button (Left-to-Right <-> Right-to-Left <-> Spotlight)
       document.getElementById('toggleMarqueeModeBtn').addEventListener('click', () => {
         const modes = [
           { key: 'continuous', label: '由左至右循環' },
+          { key: 'continuous-rtl', label: '由右至左循環' },
           { key: 'spotlight', label: '單則焦點切換' }
         ];
         const idx = modes.findIndex(m => m.key === state.marqueeMode);
         const next = modes[(idx + 1) % modes.length];
         state.marqueeMode = next.key;
         document.getElementById('marqueeModeLabel').textContent = next.label;
-        renderMarqueeContent();
+        renderMarqueeContent({ resetPosition: true });
       });
 
-      // Marquee Speed Control (Fixed Left-to-Right continuous scrolling)
+      // Weather & Time-of-Day Controls (HUD Pills + Top Toolbar Buttons)
+      const hudWeatherBtn = document.getElementById('hudWeatherPillBtn');
+      const toolbarWeatherBtn = document.getElementById('toggleWeatherModeBtn');
+      const hudTimeBtn = document.getElementById('hudTimePillBtn');
+      const toolbarTimeBtn = document.getElementById('toggleTimeModeBtn');
+      if (hudWeatherBtn) hudWeatherBtn.addEventListener('click', cycleWeatherMode);
+      if (toolbarWeatherBtn) toolbarWeatherBtn.addEventListener('click', cycleWeatherMode);
+      if (hudTimeBtn) hudTimeBtn.addEventListener('click', cycleTimeMode);
+      if (toolbarTimeBtn) toolbarTimeBtn.addEventListener('click', cycleTimeMode);
+
+      // Marquee Speed Control
       document.getElementById('marqueeSpeedRange').addEventListener('input', (e) => {
         state.marqueeSpeed = Number(e.target.value) || 2;
       });
@@ -3849,14 +6518,34 @@
         renderSpotlightCard();
       });
 
-      // Clicking any Marquee Card highlights its ornament on the Christmas Tree
-      document.getElementById('marqueeViewport').addEventListener('click', (e) => {
-        const card = e.target.closest('.marquee-msg-card');
-        if (!card) return;
-        const ornamentId = card.getAttribute('data-ornament-id');
-        if (ornamentId) {
-          openOrnamentPopover(ornamentId);
-        }
+      // Clicking any Marquee Card highlights its ornament on the Christmas Tree; gentle pause on hover for easy clicking
+      const marqueeViewportEl = document.getElementById('marqueeViewport');
+      if (marqueeViewportEl) {
+        marqueeViewportEl.addEventListener('mouseenter', () => {
+          state.marqueeHoverPaused = true;
+        });
+        marqueeViewportEl.addEventListener('mouseleave', () => {
+          state.marqueeHoverPaused = false;
+        });
+        marqueeViewportEl.addEventListener('click', (e) => {
+          const card = e.target.closest('.marquee-msg-card');
+          if (!card) return;
+          const ornamentId = card.getAttribute('data-ornament-id');
+          if (ornamentId) {
+            openOrnamentPopover(ornamentId);
+          }
+        });
+      }
+
+      // Re-balance marquee copy count on window resize without resetting current scroll offset
+      let marqueeResizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (marqueeResizeTimer) clearTimeout(marqueeResizeTimer);
+        marqueeResizeTimer = setTimeout(() => {
+          if (state.ornaments.length > 0 && state.marqueeMode !== 'spotlight') {
+            renderMarqueeContent({ resetPosition: false });
+          }
+        }, 200);
       });
 
       // Close Popover or Delete Ornament from Popover
@@ -3960,6 +6649,8 @@
             playBellChimeSound();
             showToast('🔔 已開啟鈴鐺與流星「咻～」音效！');
           } else {
+            stopSleighMusic();
+            stopSantaDanceMusic();
             if (iconEl) iconEl.textContent = '🔕';
             if (labelEl) labelEl.textContent = '音效：靜音';
             toggleSoundBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 transition-all';
@@ -3968,32 +6659,59 @@
         });
       }
 
-      // Preview 48-hour expiration shooting star button (Top Toolbar & Popover)
+      // Preview dreamy 24-hour expiration shooting star button (Non-destructive preview so colleagues' ornaments stay safe!)
       document.getElementById('testMeteorEffectBtn').addEventListener('click', () => {
         switchView('display');
-        if (state.ornaments.length === 0) {
-          const demoItem = {
-            id: 'demo-meteor-' + Date.now(),
-            ornamentId: 'gold-star',
-            author: '星願小精靈',
-            message: '24小時祝福期滿化作流星✨',
-            theme: 'amber',
-            x: 48.0,
-            y: 26.0,
-            createdAt: '24 小時前',
-            createdAtMs: Date.now() - ORNAMENT_TTL_MS,
-            expiresAtMs: Date.now()
-          };
-          state.ornaments.push(demoItem);
-          renderTreeOrnaments(demoItem.id);
-          setTimeout(() => transformOrnamentToMeteor(demoItem.id), 300);
-          return;
-        }
-        // Pick the oldest ornament on the tree to demonstrate transforming into a shooting star
-        const target = state.ornaments[state.ornaments.length - 1];
-        showToast(`🌠 模擬滿 24 小時到期：「${target.author}」的吊飾化作流星劃過夜空！`);
-        transformOrnamentToMeteor(target.id);
+        playMeteorWhooshSound();
+        const sample = state.ornaments.length > 0
+          ? state.ornaments[state.ornaments.length - 1]
+          : { author: '星願小精靈', message: '願所有祝福化作星光閃耀夜空✨', x: 48, y: 34 };
+        showToast(`🌠 預覽夢幻流星效果（不刪除樹上任何吊飾）：「${sample.author}」的心願緩緩劃過夜空！`);
+        launchDreamyShootingStar({
+          originXPct: typeof sample.x === 'number' ? sample.x : 48,
+          originYPct: typeof sample.y === 'number' ? sample.y : 34,
+          glideDur: 5.4,
+          bannerHtml: `
+            <div class="px-4 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-amber-300/60 shadow-[0_0_28px_rgba(253,224,71,0.45)] flex items-center gap-2 whitespace-nowrap">
+              <span class="text-sm">🌠</span>
+              <span class="text-[11px] sm:text-xs font-bold text-amber-100 tracking-wide">
+                ${escapeHtml(sample.author)}：「${escapeHtml(sample.message)}」化作流星緩緩劃過夜空 ✨
+              </span>
+            </div>
+          `
+        });
       });
+
+      // 🎄 Preview Living Village Random Easter Eggs Button (Cycles Walking Santa -> Rooftop Visitor -> Little Reindeer)
+      const previewVillageBtn = document.getElementById('previewVillageEasterEggBtn');
+      if (previewVillageBtn) {
+        previewVillageBtn.addEventListener('click', () => {
+          switchView('display');
+          const step = villagePreviewCursor % 5;
+          villagePreviewCursor++;
+          if (step === 0) {
+            isWalkingSantaActive = false;
+            triggerWalkingSantaStroll();
+            showToast('🎅 彩蛋預覽：聖誕老人提著禮物袋與暖光提燈出來散步囉！');
+          } else if (step === 1) {
+            triggerRooftopVisitor();
+            showToast('🏠 彩蛋預覽：快看後方雪地小屋的屋頂，有神祕訪客正坐著賞星吹風！');
+          } else if (step === 2) {
+            livingReindeer.pose = 'sleep';
+            renderLivingReindeerNode();
+            showToast('🦌 彩蛋預覽：聖誕樹旁的小馴鹿蜷縮起來打瞌睡了（Zzz...）！');
+          } else if (step === 3) {
+            livingReindeer.pose = 'sit';
+            renderLivingReindeerNode();
+            showToast('🦌 彩蛋預覽：小馴鹿醒來乖乖坐著欣賞聖誕樹！');
+          } else {
+            const targetX = livingReindeer.xPct > 50 ? 16.5 : 82.5;
+            const targetY = targetX < 50 ? 70.5 : 73.5;
+            walkLivingReindeerTo(targetX, targetY);
+            showToast('🦌 彩蛋預覽：小馴鹿開心地在聖誕樹旁的雪地漫步換位置！');
+          }
+        });
+      }
 
       document.getElementById('triggerPopoverMeteorBtn').addEventListener('click', () => {
         if (!state.activePopoverId) return;
@@ -4184,8 +6902,11 @@
       }
 
       document.getElementById('syncGoogleSheetNowBtn').addEventListener('click', () => {
-        state.googleScriptUrl = document.getElementById('googleScriptUrlInput').value.trim();
+        const inputGas = document.getElementById('googleScriptUrlInput').value.trim();
+        state.googleScriptUrl = inputGas || DEFAULT_GOOGLE_SCRIPT_URL;
         state.googleSheetUrl = document.getElementById('googleSheetUrlInput').value.trim() || DEFAULT_GOOGLE_SHEET_URL;
+        state.deletedIds = {};
+        state.hasCompletedInitialSync = false;
         renderQrCode();
         saveStateToStorage();
         fetchOrnamentsFromGoogleSheet(true);
@@ -4249,6 +6970,10 @@
       });
 
       document.getElementById('resetDemoDataBtn').addEventListener('click', () => {
+        state.deletedIds = {};
+        state.hasCompletedInitialSync = false;
+        if (!state.googleScriptUrl) state.googleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
+        saveStateToStorage();
         fetchOrnamentsFromGoogleSheet(true);
       });
 
