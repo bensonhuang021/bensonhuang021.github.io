@@ -512,6 +512,112 @@
       animation: rainLightningGlow 0.75s ease-out forwards;
     }
 
+    /* ========================================================= */
+    /* OVERFLOW MINI-SANTAS ALONG BOTTOM SNOW (>30 ORNAMENTS)    */
+    /* ========================================================= */
+    @keyframes miniSantaStandSway {
+      0%, 100% { transform: translateY(0px) rotate(-2.2deg); }
+      50% { transform: translateY(-2.5px) rotate(2.4deg); }
+    }
+    @keyframes miniSantaWaveArm {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-18deg); }
+      65% { transform: rotate(8deg); }
+    }
+    @keyframes miniSantaSitBob {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-1.5px) scaleY(1.03); }
+    }
+    @keyframes miniSantaSitBoots {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes miniSantaSleepBreath {
+      0%, 100% { transform: scaleY(1) translateY(0px); }
+      50% { transform: scaleY(1.06) translateY(-1.2px); }
+    }
+    @keyframes miniSantaZzzDrift {
+      0% { opacity: 0; transform: translate(0px, 3px) scale(0.65); }
+      25% { opacity: 0.95; }
+      80% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(7px, -13px) scale(1.1); }
+    }
+    @keyframes miniSantaPopIn {
+      0% { opacity: 0; transform: translate(-50%, -85%) scale(0.35); filter: brightness(1.9) drop-shadow(0 0 12px rgba(253, 224, 71, 0.95)); }
+      60% { opacity: 1; transform: translate(-50%, -56%) scale(1.12); filter: brightness(1.2) drop-shadow(0 0 8px rgba(253, 224, 71, 0.65)); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: none; }
+    }
+    @keyframes miniSantaStarOrbGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.92); box-shadow: 0 0 18px 6px rgba(253, 224, 71, 0.85), 0 0 34px 10px rgba(248, 113, 113, 0.5); }
+      50% { transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 26px 9px rgba(254, 240, 138, 0.98), 0 0 42px 14px rgba(251, 191, 36, 0.6); }
+    }
+
+    .mini-santa-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+    .mini-santa-node:hover {
+      z-index: 95 !important;
+      transform: translate(-50%, -56%) scale(1.22);
+      filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.85));
+    }
+    .mini-santa-node.highlighted {
+      z-index: 96 !important;
+      transform: translate(-50%, -58%) scale(1.25);
+      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95));
+    }
+    .mini-santa-node.just-arrived {
+      animation: miniSantaPopIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .mini-santa-node.departing-meteor {
+      animation: ornamentDissolveToStarlight 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      pointer-events: none;
+    }
+    .mini-santa-stand-body {
+      transform-origin: 50% 88%;
+      animation: miniSantaStandSway 3.1s ease-in-out infinite;
+    }
+    .mini-santa-wave-arm {
+      transform-origin: 65% 56%;
+      animation: miniSantaWaveArm 2.4s ease-in-out infinite;
+    }
+    .mini-santa-sit-body {
+      transform-origin: 50% 88%;
+      animation: miniSantaSitBob 3.6s ease-in-out infinite;
+    }
+    .mini-santa-sit-boots {
+      transform-origin: 50% 80%;
+      animation: miniSantaSitBoots 2.8s ease-in-out infinite;
+    }
+    .mini-santa-sleep-body {
+      transform-origin: 50% 86%;
+      animation: miniSantaSleepBreath 4.2s ease-in-out infinite;
+    }
+    .mini-santa-zzz-1 {
+      animation: miniSantaZzzDrift 3.1s ease-out infinite;
+    }
+    .mini-santa-zzz-2 {
+      animation: miniSantaZzzDrift 3.1s ease-out 1.45s infinite;
+    }
+    .mini-santa-transform-orb {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 45%, #ef4444 88%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      pointer-events: none;
+      z-index: 99;
+      animation: miniSantaStarOrbGlow 0.55s ease-in-out infinite;
+      transition: left 1.25s cubic-bezier(0.22, 1, 0.36, 1), top 1.25s cubic-bezier(0.42, 0, 0.58, 1), opacity 0.3s ease;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -577,13 +683,13 @@
         <span>🎅 預覽群舞彩蛋(20s)</span>
       </button>
 
-      <!-- Preview 48h Expiration Shooting Star Button -->
-      <button id="testMeteorEffectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-950/90 hover:bg-indigo-900 text-amber-200 border border-amber-400/40 transition-all" title="預覽夢幻慢速流星劃過夜空（不刪除樹上吊飾）">
-        <span>🌠 預覽24h流星</span>
+      <!-- Preview 96h Expiration Shooting Star Button -->
+      <button id="testMeteorEffectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-950/90 hover:bg-indigo-900 text-amber-200 border border-amber-400/40 transition-all" title="預覽滿96小時化作夢幻慢速流星劃過夜空（不刪除樹上吊飾）">
+        <span>🌠 預覽96h流星</span>
       </button>
 
-      <!-- Preview Living Village Random Easter Eggs Button (Walking Santa / Rooftop Visitor / Little Reindeer) -->
-      <button id="previewVillageEasterEggBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-400/50 transition-all shadow-sm" title="立即輪流預覽隨機小鎮彩蛋（散步聖誕老人 / 屋頂神秘訪客 / 小馴鹿換動作）">
+      <!-- Preview Living Village Random Easter Eggs Button (Mini-Santas / Reindeer Plea / Walking Santa / Rooftop Visitor / Little Reindeer) -->
+      <button id="previewVillageEasterEggBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900/80 hover:bg-emerald-800 text-emerald-100 border border-emerald-400/50 transition-all shadow-sm" title="立即輪流預覽隨機小鎮彩蛋（雪地小小聖誕老人 / 小馴鹿情勒 / 散步聖誕老人 / 屋頂訪客 / 小馴鹿動作）">
         <span>🎄 預覽小鎮彩蛋</span>
       </button>
 
@@ -678,7 +784,7 @@
           </button>
         </div>
         <h2 class="text-xl font-black mt-2 tracking-wide">掛上你的專屬聖誕吊飾 🎄</h2>
-        <p class="text-xs text-amber-100/90 mt-1">挑選喜歡的吊飾並寫下 30 字內祝福，送出後將直接掛上現場大螢幕聖誕樹（維持 24 小時後化作流星在聖誕樹背景劃過）！</p>
+        <p class="text-xs text-amber-100/90 mt-1">挑選喜歡的吊飾並寫下 30 字內祝福，送出後將直接掛上現場大螢幕聖誕樹（停留 96 小時；樹上最多 30 個，超過會化作小小聖誕老人在螢幕底部陪伴，滿 96 小時後化作流星劃過夜空）！</p>
         <!-- Hourly QR Token Verification Badge -->
         <div id="mobileQrTokenStatusBadge" class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/30 border border-amber-300/30 text-[11px] text-emerald-200 font-semibold">
           <span>🔒</span>
@@ -712,7 +818,7 @@
         <p id="mobileSuccessMsgPreview" class="text-sm text-slate-100 bg-slate-800/90 border border-slate-700 rounded-2xl p-3.5 max-w-sm mx-auto break-words"></p>
         <p class="text-xs text-slate-400 leading-relaxed">
           請抬頭觀看現場大螢幕的聖誕樹與底部跑馬燈 ✨<br/>
-          這顆吊飾與祝福將在畫面上閃耀 <strong class="text-amber-300">24 小時</strong>，時間一到將化作流星從背景夜空劃過！
+          這顆吊飾與祝福將在畫面上閃耀 <strong class="text-amber-300">96 小時</strong>（超過 30 個將化作雪地小小聖誕老人繼續陪伴），時間一到將化作流星從背景夜空劃過！
         </p>
         <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
           <button id="hangAnotherOrnamentBtn" type="button" onclick="window.resetMobileFormForNextOrnament && window.resetMobileFormForNextOrnament()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-bold text-xs sm:text-sm shadow-lg cursor-pointer active:scale-95 transition-transform">
@@ -944,6 +1050,9 @@
       <!-- 🦌 Living Little Reindeer Companion Layer (聖誕樹旁的小馴鹿：或站、或坐、偶爾蜷縮睡覺、偶爾小步漫步) -->
       <div id="livingReindeerLayer" class="absolute inset-0 z-[22] pointer-events-none overflow-hidden"></div>
 
+      <!-- 🎅 Overflow Little Mini-Santas Snow Village Layer (超過 30 個掛飾時化作小小聖誕老人在螢幕底部雪地或坐、或站、或睡覺！) -->
+      <div id="miniSantasLayer" class="absolute inset-0 z-[23] pointer-events-none overflow-hidden"></div>
+
       <!-- Dreamy Shooting Star / Meteor Canvas & Poetic Wish Banner Layer -->
       <canvas id="meteorCanvas" class="absolute inset-0 w-full h-full z-[27] pointer-events-none"></canvas>
       <div id="meteorSkyLayer" class="absolute inset-0 z-[29] pointer-events-none overflow-hidden"></div>
@@ -1096,7 +1205,7 @@
         </div>
         <p id="popoverMessageText" class="mt-2.5 text-xs sm:text-sm text-slate-100 leading-relaxed bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/80 break-words"></p>
         <div class="mt-2 flex items-center justify-between text-[10px] text-amber-300/90 bg-slate-950/60 px-2.5 py-1 rounded-lg border border-amber-400/20">
-          <span id="popoverExpireCountdown">⏳ 24小時倒數計算中...</span>
+          <span id="popoverExpireCountdown">⏳ 96小時倒數計算中...</span>
           <button id="triggerPopoverMeteorBtn" type="button" class="text-amber-200 hover:text-white font-semibold underline">🌠 化作流星</button>
         </div>
         <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
@@ -1224,18 +1333,18 @@
           </div>
           <div class="sm:col-span-2 bg-emerald-950/40 border border-emerald-400/40 rounded-2xl p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-emerald-300">📊 Google Sheet 雲端留言資料庫（自動撈取 24 小時內裝飾與留言）</span>
-              <span id="gsheetSyncStatusBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 font-semibold">僅顯示 24h 內留言</span>
+              <span class="text-xs sm:text-sm font-bold text-emerald-300">📊 Google Sheet 雲端留言資料庫（自動撈取 96 小時內裝飾與留言）</span>
+              <span id="gsheetSyncStatusBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 font-semibold">僅顯示 96h 內留言</span>
             </div>
             <p class="text-[11px] text-slate-300 leading-relaxed">
               已移除所有系統預設假留言！開啟您的專屬試算表
               <a href="https://docs.google.com/spreadsheets/d/11_ufi19pQPxgv7YBdMtDyBgz-E5LfVNossnYFI4FT0g/edit" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline font-semibold">聖誕許願樹・祝福留言資料庫 (點此開啟 Google Sheet)</a>，
-              依分頁「AppsScript設定說明」將擴充功能部署為網頁應用程式後，將產生的 <code class="text-amber-300">https://script.google.com/macros/s/.../exec</code> 網址貼入下方，即可雙向寫入 Google Sheet 並自動只撈出 <strong>24 小時內</strong>的吊飾與留言！
+              依分頁「AppsScript設定說明」將擴充功能部署為網頁應用程式後，將產生的 <code class="text-amber-300">https://script.google.com/macros/s/.../exec</code> 網址貼入下方，即可雙向寫入 Google Sheet 並自動撈出 <strong>96 小時內</strong>的吊飾與留言（樹上最多 30 個，超過自動化作雪地小小聖誕老人）！
             </p>
             <div class="space-y-2">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                  <label for="googleScriptUrlInput" class="block text-[11px] font-bold text-amber-200">Google Apps Script 網頁應用程式網址 (貼上後同時支援「手機掃碼進選吊飾留言頁」與「24h自動同步」)</label>
+                  <label for="googleScriptUrlInput" class="block text-[11px] font-bold text-amber-200">Google Apps Script 網頁應用程式網址 (貼上後同時支援「手機掃碼進選吊飾留言頁」與「96h自動同步」)</label>
                   <button id="copyUpgradedGasCodeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] font-bold transition-all">
                     📋 複製支援手機掃碼版 Apps Script 程式碼
                   </button>
@@ -1246,7 +1355,7 @@
                 <label for="googleSheetUrlInput" class="block text-[11px] font-bold text-slate-300 mb-1">Google Sheet 試算表網址 (已預設綁定您的專屬試算表)</label>
                 <div class="flex gap-2">
                   <input id="googleSheetUrlInput" type="text" value="https://docs.google.com/spreadsheets/d/11_ufi19pQPxgv7YBdMtDyBgz-E5LfVNossnYFI4FT0g/edit" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-slate-200" />
-                  <button id="syncGoogleSheetNowBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0">🔄 立即撈取24h留言</button>
+                  <button id="syncGoogleSheetNowBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0">🔄 立即撈取96h留言</button>
                 </div>
               </div>
             </div>
@@ -1470,19 +1579,19 @@
       purple:  { bg: 'bg-purple-500/25', border: 'border-purple-400/60', text: 'text-purple-100', name: 'text-purple-300' }
     };
 
-    const ORNAMENT_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+    const ORNAMENT_TTL_MS = 96 * 60 * 60 * 1000; // 96 hours in milliseconds
     const QR_ROTATION_MS = 60 * 60 * 1000;       // 1 hour QR code rotation
 
-    // No fake preset messages! Ornaments start empty and only load real messages within 24 hours from Google Sheet / Storage
+    // No fake preset messages! Ornaments start empty and only load real messages within 96 hours from Google Sheet / Storage
     const DEFAULT_ORNAMENTS = [];
     const DEFAULT_GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/11_ufi19pQPxgv7YBdMtDyBgz-E5LfVNossnYFI4FT0g/edit';
     const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBaxv4HD28alG6VSKiCrN0Tz7bSxHCVT3D-5e4MStosUQc4RNQASRnHPP5_UaerBs0lg/exec';
 
     // =========================================================================
-    // 2. APPLICATION STATE, 24H FILTER & GOOGLE SHEET SYNC HELPERS
+    // 2. APPLICATION STATE, 96H FILTER & GOOGLE SHEET SYNC HELPERS
     // =========================================================================
     const MAX_MESSAGE_LENGTH = 30;
-    const MAX_TREE_ORNAMENTS = 30; // Maximum 30 ornaments on the tree at once; oldest turns into shooting star
+    const MAX_TREE_ORNAMENTS = 30; // Maximum 30 ornaments on the tree at once; excess becomes living mini-Santas at the bottom snow!
     const SANTA_EASTER_EGG_PROBABILITY = 0.10; // 10% chance to trigger 20s Dancing Santa Easter Egg when hanging an ornament
     const SANTA_DANCE_DURATION_MS = 20000; // 20 seconds per Easter Egg performance
     const SANTA_GLOW_DURATION_MS = 60000; // 1 minute (60s) glowing frame on the ornament & message that triggered the Easter Egg
@@ -1507,6 +1616,8 @@
       qrSalt: 'xmas2026',
       isPureQrScanMode: false,
       ornaments: [],
+      miniSantas: [],
+      miniSantaProps: {},
       selectedOrnamentType: 'cathay-bear-captain',
       selectedTreeZone: 'middle',
       selectedTreePos: { x: 50, y: 42 },
@@ -1724,27 +1835,492 @@
       } catch (e) {}
     }
 
-    // 🎄 3. Enforce Maximum 30 Ornaments on the Tree — Oldest Excess Ornaments Transform into Shooting Stars
-    function enforceMax30OrnamentsWithMeteor() {
-      // Ensure ornaments are ordered newest-first (largest createdAtMs at index 0, oldest at the end)
-      state.ornaments.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-      const nonDeparting = state.ornaments.filter(o => !state.departingIds[o.id]);
-      if (nonDeparting.length <= MAX_TREE_ORNAMENTS) return;
+    // =========================================================================
+    // 2B2. 🎅 OVERFLOW MINI-SANTAS ENGINE (>30 Ornaments -> Living Bottom-Snow Mini-Santas)
+    // =========================================================================
+    const MINI_SANTA_POSE_LABELS = {
+      stand: '站著欣賞聖誕樹',
+      sit: '坐在雪地裡休息',
+      sleep: '在雪地裡打瞌睡 Zzz'
+    };
 
-      // Pick the oldest ornaments beyond the 30-ornament cap (from oldest to newest among the overflow)
-      // Keep all rows in Google Sheet intact — only hide them from the display screen after transforming into a meteor!
-      const overflowOldest = nonDeparting.slice(MAX_TREE_ORNAMENTS).reverse();
-      overflowOldest.forEach((oldestItem, idx) => {
-        if (!oldestItem || !oldestItem.id || state.departingIds[oldestItem.id]) return;
-        state.deletedIds[oldestItem.id] = true;
-        setTimeout(() => {
-          if (!state.isPureQrScanMode) {
-            showToast(`🌠 樹上掛飾已滿 ${MAX_TREE_ORNAMENTS} 個，最舊的「${oldestItem.author}」吊飾化作流星劃過夜空（資料已保留於 Google Sheet）！`);
-          }
-          transformOrnamentToMeteor(oldestItem.id);
-        }, 380 + idx * 380);
+    // Curated snow-village spots along the bottom snowy foreground (clear of bottom-left QR card & bottom marquee)
+    const MINI_SANTA_SNOW_SPOTS = [
+      { x: 27.5, y: 83.4 }, { x: 35.5, y: 81.2 }, { x: 43.0, y: 83.8 }, { x: 51.0, y: 81.5 },
+      { x: 59.5, y: 83.7 }, { x: 67.5, y: 81.3 }, { x: 75.5, y: 83.6 }, { x: 83.5, y: 81.4 },
+      { x: 90.2, y: 83.3 }, { x: 31.2, y: 79.8 }, { x: 39.2, y: 82.6 }, { x: 47.0, y: 79.9 },
+      { x: 55.2, y: 82.8 }, { x: 63.4, y: 79.8 }, { x: 71.5, y: 82.7 }, { x: 79.5, y: 79.9 },
+      { x: 87.0, y: 82.4 }, { x: 25.4, y: 80.6 }, { x: 33.4, y: 84.1 }, { x: 41.2, y: 80.2 },
+      { x: 49.0, y: 84.2 }, { x: 57.3, y: 80.4 }, { x: 65.5, y: 84.1 }, { x: 73.6, y: 80.3 },
+      { x: 81.6, y: 84.0 }, { x: 89.0, y: 80.5 }, { x: 29.4, y: 82.1 }, { x: 92.2, y: 81.8 }
+    ];
+
+    let demoPreviewMiniSantas = [];
+    let demoPreviewMiniSantasTimer = null;
+    let miniSantaLivingTimer = null;
+
+    function getAllActiveBlessings() {
+      return [...(state.ornaments || []), ...(state.miniSantas || [])];
+    }
+
+    function findBlessingById(itemId) {
+      if (!itemId) return null;
+      const onTree = (state.ornaments || []).find(o => o.id === itemId);
+      if (onTree) return { item: onTree, isMiniSanta: false, isDemo: false };
+      const inSnow = (state.miniSantas || []).find(o => o.id === itemId);
+      if (inSnow) return { item: inSnow, isMiniSanta: true, isDemo: false };
+      const inDemo = (demoPreviewMiniSantas || []).find(o => o.id === itemId);
+      if (inDemo) return { item: inDemo, isMiniSanta: true, isDemo: true };
+      return null;
+    }
+
+    function hashStringDeterministic(str) {
+      let h = 2166136261;
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0);
+    }
+
+    function pickWeightedMiniSantaPose(seedNum = null) {
+      const isNight = state.currentTimePhase === 'night' || state.currentTimePhase === 'sunset';
+      const r = typeof seedNum === 'number' ? ((seedNum % 100) / 100) : Math.random();
+      if (isNight) {
+        if (r < 0.28) return 'stand';
+        if (r < 0.62) return 'sit';
+        return 'sleep';
+      }
+      if (r < 0.38) return 'stand';
+      if (r < 0.74) return 'sit';
+      return 'sleep';
+    }
+
+    function ensureMiniSantaProps(itemId, fallbackIdx = 0) {
+      if (!state.miniSantaProps) state.miniSantaProps = {};
+      if (state.miniSantaProps[itemId]) {
+        return state.miniSantaProps[itemId];
+      }
+      const h = hashStringDeterministic(itemId);
+      const usedSpots = new Set();
+      Object.entries(state.miniSantaProps).forEach(([k, v]) => {
+        if (k !== itemId && v && typeof v.spotIdx === 'number') usedSpots.add(v.spotIdx);
+      });
+      let spotIdx = (h + fallbackIdx) % MINI_SANTA_SNOW_SPOTS.length;
+      for (let tries = 0; tries < MINI_SANTA_SNOW_SPOTS.length; tries++) {
+        const cand = (spotIdx + tries) % MINI_SANTA_SNOW_SPOTS.length;
+        if (!usedSpots.has(cand)) {
+          spotIdx = cand;
+          break;
+        }
+      }
+      const baseSpot = MINI_SANTA_SNOW_SPOTS[spotIdx];
+      const jitterX = ((h % 17) - 8) * 0.14;
+      const jitterY = (((h >> 5) % 11) - 5) * 0.12;
+      const snowX = Number(Math.max(24.5, Math.min(93.0, baseSpot.x + jitterX)).toFixed(1));
+      const snowY = Number(Math.max(79.2, Math.min(84.8, baseSpot.y + jitterY)).toFixed(1));
+      const props = {
+        spotIdx,
+        snowX,
+        snowY,
+        pose: pickWeightedMiniSantaPose(h),
+        flip: (h % 2 === 0) ? 1 : -1,
+        animDelay: Number(((h % 26) / 10).toFixed(1))
+      };
+      state.miniSantaProps[itemId] = props;
+      return props;
+    }
+
+    function buildChibiMiniSantaSvg(pose, flip = 1, animDelay = 0) {
+      const delayStyle = `animation-delay: -${animDelay}s;`;
+      const flipTransform = flip < 0 ? 'scale(-1, 1) translate(-72, 0)' : '';
+
+      if (pose === 'sleep') {
+        return `
+          <svg viewBox="0 0 72 68" class="w-10 h-10 sm:w-11 sm:h-11 overflow-visible drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]">
+            <!-- Soft Snow Shadow -->
+            <ellipse cx="36" cy="59" rx="22" ry="5" fill="rgba(15,23,42,0.42)" />
+            <!-- Floating Zzz Bubbles -->
+            <text x="50" y="20" fill="#e0f2fe" font-size="9.5" font-weight="900" class="mini-santa-zzz-1" style="${delayStyle}">z</text>
+            <text x="57" y="13" fill="#fef08a" font-size="11.5" font-weight="900" class="mini-santa-zzz-2" style="${delayStyle}">Z</text>
+            <g transform="${flipTransform}">
+              <g class="mini-santa-sleep-body" style="${delayStyle}">
+                <!-- Curled Plump Red Coat Body -->
+                <ellipse cx="37" cy="48" rx="18" ry="11.5" fill="#dc2626" stroke="#991b1b" stroke-width="1.3" />
+                <!-- White Fluffy Trim & Belt -->
+                <path d="M 22 54 Q 37 58 53 53" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" fill="none" />
+                <path d="M 35 37 Q 38 48 35 58" stroke="#1e293b" stroke-width="3.6" fill="none" />
+                <rect x="33.5" y="45" width="5.2" height="5" rx="1.2" fill="#fbbf24" stroke="#92400e" stroke-width="0.9" />
+                <!-- Little Boots Tucked Out -->
+                <ellipse cx="53" cy="54" rx="5.5" ry="3.5" fill="#1e293b" />
+                <ellipse cx="48" cy="56.5" rx="5" ry="3.2" fill="#0f172a" />
+                <!-- Cozy Resting Head -->
+                <circle cx="24" cy="42" r="10.5" fill="#fed7aa" stroke="#ea580c" stroke-width="0.6" />
+                <!-- Fluffy Beard Cushion -->
+                <path d="M 14 45 C 14 55, 29 56, 33 47 C 29 45, 21 44, 14 45 Z" fill="#ffffff" />
+                <!-- Rosy Cheek & Cute Sleeping Eyes -->
+                <circle cx="20" cy="44" r="2.2" fill="#fb7185" opacity="0.65" />
+                <path d="M 18 41 Q 20.5 43.2 23 41" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                <path d="M 25 41.2 Q 27.5 43.2 29.8 41.2" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                <!-- Droopy Sleeping Santa Hat + Pom-Pom -->
+                <path d="M 14 38 C 14 27, 29 24, 38 32 C 33 35, 24 38, 14 38 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+                <rect x="13" y="35.5" width="19" height="4.2" rx="2.1" transform="rotate(-8 22 37)" fill="#ffffff" />
+                <circle cx="40" cy="33" r="3.6" fill="#ffffff" />
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (pose === 'sit') {
+        return `
+          <svg viewBox="0 0 72 74" class="w-10 h-10 sm:w-11 sm:h-11 overflow-visible drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]">
+            <!-- Soft Snow Shadow -->
+            <ellipse cx="36" cy="64" rx="19" ry="5" fill="rgba(15,23,42,0.42)" />
+            <g transform="${flipTransform}">
+              <g class="mini-santa-sit-body" style="${delayStyle}">
+                <!-- Sitting Plump Torso -->
+                <path d="M 20 58 C 19 40, 53 40, 52 58 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+                <!-- White Coat Hem & Gold Buckle Belt -->
+                <rect x="19" y="55" width="34" height="5" rx="2.5" fill="#ffffff" />
+                <rect x="21" y="48.5" width="30" height="4.2" rx="1.5" fill="#1e293b" />
+                <rect x="32.5" y="47.8" width="7" height="5.6" rx="1.2" fill="#fbbf24" stroke="#92400e" stroke-width="0.9" />
+                <!-- Cute Boots Sticking Forward -->
+                <g class="mini-santa-sit-boots" style="${delayStyle}">
+                  <ellipse cx="26" cy="61.5" rx="6.5" ry="4" fill="#1e293b" />
+                  <ellipse cx="46" cy="61.5" rx="6.5" ry="4" fill="#1e293b" />
+                  <circle cx="24" cy="60.5" r="1.4" fill="#475569" />
+                  <circle cx="44" cy="60.5" r="1.4" fill="#475569" />
+                </g>
+                <!-- Cozy Mittens on Lap -->
+                <circle cx="22" cy="49" r="4.2" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" />
+                <circle cx="50" cy="49" r="4.2" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" />
+                <!-- Round Chibi Head -->
+                <circle cx="36" cy="30" r="12" fill="#fed7aa" />
+                <!-- Fluffy White Beard & Mustache -->
+                <path d="M 23.5 32 C 23 44, 49 44, 48.5 32 C 44 35.5, 28 35.5, 23.5 32 Z" fill="#ffffff" />
+                <ellipse cx="32.5" cy="33.5" rx="4.2" ry="2.3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                <ellipse cx="39.5" cy="33.5" rx="4.2" ry="2.3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                <!-- Happy Eyes, Rosy Cheeks & Red Nose -->
+                <circle cx="31.5" cy="28.5" r="1.7" fill="#1e293b" />
+                <circle cx="40.5" cy="28.5" r="1.7" fill="#1e293b" />
+                <circle cx="32" cy="28" r="0.6" fill="#ffffff" />
+                <circle cx="41" cy="28" r="0.6" fill="#ffffff" />
+                <circle cx="28" cy="31" r="2.1" fill="#fb7185" opacity="0.55" />
+                <circle cx="44" cy="31" r="2.1" fill="#fb7185" opacity="0.55" />
+                <circle cx="36" cy="31.2" r="2.2" fill="#ef4444" />
+                <!-- Santa Hat -->
+                <path d="M 23 24 C 26 9, 44 8, 53 19 C 46 21, 35 23, 23 24 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+                <rect x="22" y="21" width="28" height="4.8" rx="2.4" fill="#ffffff" />
+                <circle cx="54" cy="19.5" r="3.8" fill="#ffffff" />
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      // Default: 'stand' (Cheerful Standing Chibi Santa waving gently!)
+      return `
+        <svg viewBox="0 0 72 80" class="w-10 h-11 sm:w-11 sm:h-12 overflow-visible drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]">
+          <!-- Soft Snow Shadow -->
+          <ellipse cx="36" cy="72" rx="17" ry="4.6" fill="rgba(15,23,42,0.42)" />
+          <g transform="${flipTransform}">
+            <g class="mini-santa-stand-body" style="${delayStyle}">
+              <!-- Standing Boots -->
+              <rect x="26" y="61" width="7.5" height="9.5" rx="3" fill="#1e293b" />
+              <rect x="38.5" y="61" width="7.5" height="9.5" rx="3" fill="#1e293b" />
+              <ellipse cx="28.5" cy="70" rx="5.5" ry="2.8" fill="#0f172a" />
+              <ellipse cx="43.5" cy="70" rx="5.5" ry="2.8" fill="#0f172a" />
+              <!-- Left Arm -->
+              <path d="M 22 45 C 14 48, 12 54, 15 57" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" fill="none" />
+              <circle cx="15" cy="57" r="4" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" />
+              <!-- Right Waving Arm -->
+              <g class="mini-santa-wave-arm" style="${delayStyle}">
+                <path d="M 50 45 C 57 40, 59 34, 57 29" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" fill="none" />
+                <circle cx="57" cy="29" r="4" fill="#15803d" stroke="#bbf7d0" stroke-width="0.9" />
+              </g>
+              <!-- Plump Red Coat Body -->
+              <path d="M 21 62 C 19 41, 53 41, 51 62 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+              <rect x="20" y="59" width="32" height="4.8" rx="2.4" fill="#ffffff" />
+              <rect x="22" y="51.5" width="28" height="4.2" rx="1.5" fill="#1e293b" />
+              <rect x="32.5" y="50.8" width="7" height="5.6" rx="1.2" fill="#fbbf24" stroke="#92400e" stroke-width="0.9" />
+              <!-- Round Chibi Head -->
+              <circle cx="36" cy="30" r="12" fill="#fed7aa" />
+              <!-- Fluffy Beard -->
+              <path d="M 23.5 32 C 23 45, 49 45, 48.5 32 C 44 35.5, 28 35.5, 23.5 32 Z" fill="#ffffff" />
+              <ellipse cx="32.5" cy="33.5" rx="4.2" ry="2.3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+              <ellipse cx="39.5" cy="33.5" rx="4.2" ry="2.3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+              <!-- Eyes, Rosy Cheeks & Nose -->
+              <circle cx="31.5" cy="28.5" r="1.7" fill="#1e293b" />
+              <circle cx="40.5" cy="28.5" r="1.7" fill="#1e293b" />
+              <circle cx="32" cy="28" r="0.6" fill="#ffffff" />
+              <circle cx="41" cy="28" r="0.6" fill="#ffffff" />
+              <circle cx="28" cy="31" r="2.1" fill="#fb7185" opacity="0.55" />
+              <circle cx="44" cy="31" r="2.1" fill="#fb7185" opacity="0.55" />
+              <circle cx="36" cy="31.2" r="2.2" fill="#ef4444" />
+              <!-- Santa Hat -->
+              <path d="M 23 24 C 25 8, 44 7, 53 18 C 46 21, 35 23, 23 24 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+              <rect x="22" y="21" width="28" height="4.8" rx="2.4" fill="#ffffff" />
+              <circle cx="54" cy="18.5" r="3.8" fill="#ffffff" />
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function updateOrnamentCountBadge() {
+      const badge = document.getElementById('ornamentCountBadge');
+      if (!badge) return;
+      const treeCnt = Math.min((state.ornaments || []).length, MAX_TREE_ORNAMENTS);
+      const santaCnt = (state.miniSantas || []).length;
+      badge.textContent = santaCnt > 0
+        ? `${treeCnt} / ${MAX_TREE_ORNAMENTS} 吊飾 + ${santaCnt} 小聖誕老人`
+        : `${treeCnt} / ${MAX_TREE_ORNAMENTS} 個吊飾`;
+    }
+
+    function renderMiniSantas(newlyArrivedIdSet = new Set()) {
+      const layer = document.getElementById('miniSantasLayer');
+      if (!layer) return;
+      updateOrnamentCountBadge();
+
+      const combined = [...(state.miniSantas || []), ...(demoPreviewMiniSantas || [])];
+      if (combined.length === 0) {
+        layer.innerHTML = '';
+        return;
+      }
+
+      // Attach snow spot props & sort back-to-front by snowY for natural snow depth layering
+      const enriched = combined.map((item, idx) => {
+        const props = item.__demoProps || ensureMiniSantaProps(item.id, idx);
+        item.snowX = props.snowX;
+        item.snowY = props.snowY;
+        item.santaPose = props.pose;
+        return { item, props };
+      }).sort((a, b) => a.props.snowY - b.props.snowY);
+
+      layer.innerHTML = '';
+      enriched.forEach(({ item, props }, orderIdx) => {
+        const node = document.createElement('div');
+        const isJustArrived = newlyArrivedIdSet && newlyArrivedIdSet.has(item.id);
+        const isHighlighted = state.activePopoverId === item.id;
+        node.className = `mini-santa-node group select-none ${isJustArrived ? 'just-arrived' : ''} ${isHighlighted ? 'highlighted' : ''}`;
+        node.style.left = `${props.snowX}%`;
+        node.style.top = `${props.snowY}%`;
+        node.style.zIndex = String(10 + orderIdx);
+        node.dataset.id = item.id;
+        node.dataset.pose = props.pose;
+        node.title = `🎅 ${item.author}（${MINI_SANTA_POSE_LABELS[props.pose] || '雪地陪伴中'}）— 點擊查看祝福留言`;
+
+        node.innerHTML = `
+          <div class="relative flex flex-col items-center">
+            <div class="mini-santa-svg-slot">
+              ${buildChibiMiniSantaSvg(props.pose, props.flip, props.animDelay)}
+            </div>
+            <div class="-mt-1 px-1.5 py-0.2 rounded-full bg-slate-950/80 border border-red-400/50 text-[9px] font-bold text-amber-100 whitespace-nowrap shadow-md flex items-center gap-0.5 max-w-[82px]">
+              <span class="truncate">${escapeHtml(item.author)}</span>
+            </div>
+          </div>
+        `;
+
+        node.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openOrnamentPopover(item.id);
+        });
+
+        layer.appendChild(node);
       });
     }
+
+    function animateOrnamentDownToMiniSanta(fromX, fromY, toX, toY, onComplete) {
+      const layer = document.getElementById('miniSantasLayer');
+      if (!layer) {
+        if (onComplete) onComplete();
+        return;
+      }
+      const orb = document.createElement('div');
+      orb.className = 'mini-santa-transform-orb';
+      orb.style.left = `${typeof fromX === 'number' ? fromX : 50}%`;
+      orb.style.top = `${typeof fromY === 'number' ? fromY : 45}%`;
+      orb.textContent = '🎅';
+      layer.appendChild(orb);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          orb.style.left = `${toX}%`;
+          orb.style.top = `${toY}%`;
+        });
+      });
+
+      setTimeout(() => {
+        orb.style.opacity = '0';
+        if (onComplete) onComplete();
+        setTimeout(() => {
+          if (orb.parentNode) orb.parentNode.removeChild(orb);
+        }, 320);
+      }, 1220);
+    }
+
+    function startMiniSantaLivingLoop() {
+      if (miniSantaLivingTimer) clearTimeout(miniSantaLivingTimer);
+      const nextDelay = 10000 + Math.floor(Math.random() * 11000);
+      miniSantaLivingTimer = setTimeout(() => {
+        const allSantas = [...(state.miniSantas || []), ...(demoPreviewMiniSantas || [])];
+        if (!state.isPureQrScanMode && allSantas.length > 0) {
+          // Pick 1 to 2 mini-Santas to naturally switch pose (stand / sit / sleep)
+          const changeCount = Math.min(allSantas.length, Math.random() < 0.45 ? 2 : 1);
+          const poses = ['stand', 'sit', 'sleep'];
+          for (let c = 0; c < changeCount; c++) {
+            const target = allSantas[Math.floor(Math.random() * allSantas.length)];
+            if (!target || state.departingIds[target.id]) continue;
+            const props = target.__demoProps || ensureMiniSantaProps(target.id);
+            const otherPoses = poses.filter(p => p !== props.pose);
+            const nextPose = (state.currentTimePhase === 'night' && Math.random() < 0.45)
+              ? 'sleep'
+              : otherPoses[Math.floor(Math.random() * otherPoses.length)];
+            props.pose = nextPose;
+            target.santaPose = nextPose;
+            if (Math.random() < 0.35) props.flip = props.flip * -1;
+
+            const nodeEl = document.querySelector(`.mini-santa-node[data-id="${target.id}"]`);
+            if (nodeEl) {
+              nodeEl.dataset.pose = nextPose;
+              nodeEl.title = `🎅 ${target.author}（${MINI_SANTA_POSE_LABELS[nextPose] || '雪地陪伴中'}）— 點擊查看祝福留言`;
+              const slot = nodeEl.querySelector('.mini-santa-svg-slot');
+              if (slot) {
+                slot.innerHTML = buildChibiMiniSantaSvg(props.pose, props.flip, props.animDelay);
+              }
+            }
+          }
+        }
+        startMiniSantaLivingLoop();
+      }, nextDelay);
+    }
+
+    function triggerMiniSantasPreview() {
+      if (demoPreviewMiniSantasTimer) {
+        clearTimeout(demoPreviewMiniSantasTimer);
+        demoPreviewMiniSantasTimer = null;
+      }
+      const now = Date.now();
+      const samples = [
+        {
+          id: 'demo-minisanta-1',
+          ornamentId: 'cathay-bear-captain',
+          author: '小雪球(預覽)',
+          message: '超過30個吊飾我就變身小聖誕老人坐著陪大家！',
+          theme: 'amber',
+          x: 42, y: 48,
+          createdAt: '預覽中',
+          createdAtMs: now - 3600000,
+          expiresAtMs: now + ORNAMENT_TTL_MS,
+          __demoProps: { snowX: 35.5, snowY: 82.6, pose: 'sit', flip: 1, animDelay: 0.2 }
+        },
+        {
+          id: 'demo-minisanta-2',
+          ornamentId: 'gold-star',
+          author: '暖心小宇(預覽)',
+          message: '站著揮手祝各位同事聖誕快樂、平安順心✨',
+          theme: 'rose',
+          x: 52, y: 40,
+          createdAt: '預覽中',
+          createdAtMs: now - 7200000,
+          expiresAtMs: now + ORNAMENT_TTL_MS,
+          __demoProps: { snowX: 54.0, snowY: 83.2, pose: 'stand', flip: -1, animDelay: 1.1 }
+        },
+        {
+          id: 'demo-minisanta-3',
+          ornamentId: 'gingerbread',
+          author: '睏睏小美(預覽)',
+          message: '掛滿96小時前先在雪地打個盹 Zzz…',
+          theme: 'sky',
+          x: 60, y: 52,
+          createdAt: '預覽中',
+          createdAtMs: now - 10800000,
+          expiresAtMs: now + ORNAMENT_TTL_MS,
+          __demoProps: { snowX: 73.0, snowY: 82.8, pose: 'sleep', flip: 1, animDelay: 0.6 }
+        }
+      ];
+
+      demoPreviewMiniSantas = [];
+      renderMiniSantas();
+
+      samples.forEach((s, idx) => {
+        setTimeout(() => {
+          animateOrnamentDownToMiniSanta(s.x, s.y, s.__demoProps.snowX, s.__demoProps.snowY, () => {
+            demoPreviewMiniSantas.push(s);
+            renderMiniSantas(new Set([s.id]));
+          });
+        }, idx * 320);
+      });
+
+      demoPreviewMiniSantasTimer = setTimeout(() => {
+        demoPreviewMiniSantas = [];
+        renderMiniSantas();
+      }, 26000);
+    }
+
+    // 🎄 3. Enforce Maximum 30 Ornaments on the Tree — Excess Ornaments Transform into Living Mini-Santas at Bottom Snow!
+    function enforceMax30OrnamentsWithMeteor(options = { animate: true }) {
+      // Ensure tree ornaments are ordered newest-first
+      state.ornaments.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      const nonDeparting = state.ornaments.filter(o => !state.departingIds[o.id]);
+      if (nonDeparting.length <= MAX_TREE_ORNAMENTS) {
+        renderMiniSantas();
+        return;
+      }
+
+      // Overflow ornaments beyond the 30-ornament tree cap transform into living mini-Santas at the bottom snow!
+      const keepOnTree = nonDeparting.slice(0, MAX_TREE_ORNAMENTS);
+      const overflowItems = nonDeparting.slice(MAX_TREE_ORNAMENTS);
+      const keepIds = new Set(keepOnTree.map(o => o.id));
+      state.ornaments = state.ornaments.filter(o => keepIds.has(o.id) || state.departingIds[o.id]);
+
+      const shouldAnimate = options && options.animate !== false && !state.isPureQrScanMode;
+      const existingSantaIds = new Set((state.miniSantas || []).map(s => s.id));
+      const freshlyBumped = overflowItems.filter(o => o && o.id && !existingSantaIds.has(o.id));
+
+      if (!shouldAnimate) {
+        freshlyBumped.forEach((item, idx) => {
+          const props = ensureMiniSantaProps(item.id, (state.miniSantas || []).length + idx);
+          item.snowX = props.snowX;
+          item.snowY = props.snowY;
+          item.santaPose = props.pose;
+          state.miniSantas.push(item);
+        });
+        state.miniSantas.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        saveStateToStorage();
+        renderTreeOrnaments();
+        renderMiniSantas();
+        renderMarqueeContent();
+        renderManageMessagesList();
+        return;
+      }
+
+      // Animated live transformation: glowing Santa orb floats down from the tree to its cozy snow spot!
+      saveStateToStorage();
+      renderTreeOrnaments();
+      freshlyBumped.forEach((oldestItem, idx) => {
+        const props = ensureMiniSantaProps(oldestItem.id, (state.miniSantas || []).length + idx);
+        oldestItem.snowX = props.snowX;
+        oldestItem.snowY = props.snowY;
+        oldestItem.santaPose = props.pose;
+        setTimeout(() => {
+          showToast(`🎅 樹上掛飾已滿 ${MAX_TREE_ORNAMENTS} 個，「${oldestItem.author}」的吊飾化作小小聖誕老人到雪地${MINI_SANTA_POSE_LABELS[props.pose] || '陪伴大家'}！`);
+          animateOrnamentDownToMiniSanta(oldestItem.x, oldestItem.y, props.snowX, props.snowY, () => {
+            if (!state.miniSantas.some(s => s.id === oldestItem.id)) {
+              state.miniSantas.unshift(oldestItem);
+              state.miniSantas.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            }
+            saveStateToStorage();
+            renderMiniSantas(new Set([oldestItem.id]));
+            renderMarqueeContent();
+            renderManageMessagesList();
+          });
+        }, 260 + idx * 380);
+      });
+    }
+    const enforceMax30OrnamentsToMiniSantas = enforceMax30OrnamentsWithMeteor;
 
     // =========================================================================
     // 2C. 🎅 10% RANDOM EASTER EGG: 20-SECOND DANCING SANTA CLAUS GROUP DANCE & MUSIC
@@ -2873,7 +3449,7 @@
       sleighFlybyRafId = requestAnimationFrame(animateFlyby);
     }
 
-    // Strict 24-hour filter: only keeps ornaments created within the last 24 hours
+    // Strict 96-hour filter: keeps ornaments created within the last 96 hours
     function filterOrnamentsWithin24Hours(list) {
       if (!Array.isArray(list)) return [];
       const now = Date.now();
@@ -2890,7 +3466,7 @@
         const createdAtMs = Number(rawItem.createdAtMs) || (rawItem.createdAtIso ? new Date(rawItem.createdAtIso).getTime() : 0);
         if (!createdAtMs || isNaN(createdAtMs)) continue;
         const ageMs = now - createdAtMs;
-        // Strictly within 24 hours (allow slight device clock skew)
+        // Strictly within 96 hours (allow slight device clock skew)
         if (ageMs > ORNAMENT_TTL_MS) continue;
         const expiresAtMs = createdAtMs + ORNAMENT_TTL_MS;
         if (now >= expiresAtMs) continue;
@@ -2934,7 +3510,7 @@
           y: useLocalCustomPos ? localCustomPos.y : sheetY,
           sheetX,
           sheetY,
-          createdAt: rawItem.createdAt || formatRelativeTimeText(createdAtMs),
+          createdAt: formatRelativeTimeText(createdAtMs),
           createdAtMs,
           expiresAtMs
         });
@@ -2948,7 +3524,10 @@
       if (diffMins < 1) return '剛剛';
       if (diffMins < 60) return `${diffMins} 分鐘前`;
       const hrs = Math.floor(diffMins / 60);
-      return `${hrs} 小時前`;
+      if (hrs < 24) return `${hrs} 小時前`;
+      const days = Math.floor(hrs / 24);
+      const remHrs = hrs % 24;
+      return remHrs > 0 ? `${days} 天 ${remHrs} 小時前` : `${days} 天前`;
     }
 
     function normalizePublicUrl(urlStr) {
@@ -2974,8 +3553,13 @@
         state.customPositions = { ...state.customPositions, ...parsed.customPositions };
       }
       state.customOrnaments = [];
-      if (isCurrentVersion && state.ornaments.length === 0 && Array.isArray(parsed.ornaments)) {
-        state.ornaments = filterOrnamentsWithin24Hours(parsed.ornaments);
+      if (isCurrentVersion && state.ornaments.length === 0 && (Array.isArray(parsed.ornaments) || Array.isArray(parsed.miniSantas))) {
+        const mergedSaved = filterOrnamentsWithin24Hours([
+          ...(Array.isArray(parsed.ornaments) ? parsed.ornaments : []),
+          ...(Array.isArray(parsed.miniSantas) ? parsed.miniSantas : [])
+        ]);
+        state.ornaments = mergedSaved.slice(0, MAX_TREE_ORNAMENTS);
+        state.miniSantas = mergedSaved.slice(MAX_TREE_ORNAMENTS);
       }
       if (parsed.title && state.title === '聖誕許願樹・祝福互動牆') state.title = parsed.title;
       if (parsed.bgFitMode) state.bgFitMode = parsed.bgFitMode;
@@ -3027,7 +3611,9 @@
     }
 
     function saveStateToStorage() {
-      state.ornaments = filterOrnamentsWithin24Hours(state.ornaments);
+      state.ornaments = filterOrnamentsWithin24Hours(state.ornaments || []);
+      const treeIdSet = new Set(state.ornaments.map(o => o.id));
+      state.miniSantas = filterOrnamentsWithin24Hours(state.miniSantas || []).filter(s => !treeIdSet.has(s.id));
       const payloadStr = JSON.stringify({
         title: state.title,
         bgFitMode: state.bgFitMode,
@@ -3040,7 +3626,8 @@
         deletedIds: state.deletedIds,
         customPositions: state.customPositions,
         customOrnaments: [],
-        ornaments: state.ornaments
+        ornaments: state.ornaments,
+        miniSantas: state.miniSantas
       });
       try {
         localStorage.setItem(STORAGE_KEY, payloadStr);
@@ -3057,7 +3644,8 @@
           timeMode: state.timeMode,
           deletedIds: state.deletedIds,
           customPositions: state.customPositions,
-          ornaments: state.ornaments
+          ornaments: state.ornaments,
+          miniSantas: state.miniSantas
         });
         window.name = '__XMAS_WALL_STATE_V6__:' + lightPayloadStr;
       } catch (e) {}
@@ -3143,70 +3731,15 @@
       } catch (e) {}
     }
 
-    async function fetchOrnamentsFromGoogleSheet(showNotification = false) {
-      const statusBadge = document.getElementById('gsheetSyncStatusBadge');
-      const gasUrl = (state.googleScriptUrl || '').trim();
-
-      // Priority 1: Fetch via Google Apps Script Web App (JSONP + Fetch fallback, supports full read/write & 24h filtering)
-      if (gasUrl && gasUrl.startsWith('https://script.google.com/')) {
-        try {
-          if (statusBadge) statusBadge.textContent = '🔄 Google Sheet 同步中...';
-          const gasEndpoint = gasUrl + (gasUrl.includes('?') ? '&' : '?') + 'format=json&t=' + Date.now();
-          const res = await fetch(gasEndpoint);
-          const data = await res.json();
-          if (data && Array.isArray(data.items)) {
-            if (data.scriptUrl && !state.googleScriptUrl) {
-              state.googleScriptUrl = normalizePublicUrl(data.scriptUrl);
-              renderQrCode();
-            }
-            const prevIds = new Set(state.ornaments.map(o => o.id));
-            const recentLocal = state.ornaments.filter(o => (Date.now() - o.createdAtMs) < 15000);
-            let nextOrnaments = filterOrnamentsWithin24Hours([...data.items, ...recentLocal]);
-            if (!state.hasCompletedInitialSync && nextOrnaments.length > MAX_TREE_ORNAMENTS) {
-              nextOrnaments.slice(MAX_TREE_ORNAMENTS).forEach(oldIt => { state.deletedIds[oldIt.id] = true; });
-              nextOrnaments = nextOrnaments.slice(0, MAX_TREE_ORNAMENTS);
-            }
-            const newlyArrived = nextOrnaments.filter(o => !prevIds.has(o.id));
-            state.ornaments = nextOrnaments;
-            saveStateToStorage();
-            const nextTreeSig = computeTreeRenderSignature();
-            const nextMarqueeSig = computeMarqueeSignature();
-            if (!state.isDraggingOrnament && (newlyArrived.length > 0 || nextTreeSig !== state.lastTreeSignature)) {
-              renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
-            }
-            if (nextMarqueeSig !== state.lastMarqueeSignature) {
-              renderMarqueeContent();
-            }
-            renderManageMessagesList();
-            if (state.hasCompletedInitialSync && newlyArrived.length > 0 && !state.isPureQrScanMode) {
-              playBellChimeSound();
-              showToast(`🔔 新吊飾登場：${newlyArrived[0].author} 掛上了「${getOrnamentName(newlyArrived[0].ornamentId)}」！`);
-              maybeTriggerRandomSantaEasterEgg(newlyArrived[0].author, newlyArrived[0].id);
-            }
-            state.hasCompletedInitialSync = true;
-            enforceMax30OrnamentsWithMeteor();
-            if (statusBadge) statusBadge.textContent = `✅ 已同步 (${state.ornaments.length} 則 24h 內留言)`;
-            if (showNotification) {
-              showToast(`📊 已從 Google Sheet 撈出 ${state.ornaments.length} 則 24 小時內的裝飾與留言！`);
-            }
-            return;
-          }
-        } catch (err) {
-          // Fall through to direct Google Sheet Gviz JSONP reader (which works without CORS in sandboxed iframes!)
-        }
-      }
-
-      // Priority 2: Direct read from Google Sheet via JSONP gviz endpoint if sheet is viewable
-      const sheetId = extractGoogleSheetId(state.googleSheetUrl);
-      if (!sheetId) return;
-
+    function fetchItemsViaGvizJsonp(sheetId) {
+      if (!sheetId) return Promise.resolve(null);
       return new Promise((resolve) => {
         const cbName = '__gsheetCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
         const script = document.createElement('script');
         const timeout = setTimeout(() => {
           cleanup();
-          resolve();
-        }, 6000);
+          resolve(null);
+        }, 6500);
 
         function cleanup() {
           clearTimeout(timeout);
@@ -3245,7 +3778,7 @@
                 }
                 const createdAtIso = String(val(1));
                 const createdAtMs = Number(val(2)) || (createdAtIso ? new Date(createdAtIso).getTime() : 0);
-                const expiresAtMs = Number(val(3)) || (createdAtMs + ORNAMENT_TTL_MS);
+                const expiresAtMs = createdAtMs ? (createdAtMs + ORNAMENT_TTL_MS) : (Number(val(3)) || 0);
                 const author = String(val(4));
                 const message = String(val(5));
                 const ornamentId = String(val(6) || 'red-bauble');
@@ -3256,49 +3789,135 @@
                   id, createdAtIso, createdAtMs, expiresAtMs, author, message, ornamentId, theme, x, y
                 });
               }
-              // Sync with valid 24h items from Google Sheet while preserving any item just submitted in the last 15s
-              const prevIds = new Set(state.ornaments.map(o => o.id));
-              const recentLocal = state.ornaments.filter(o => (Date.now() - o.createdAtMs) < 15000);
-              let combined = filterOrnamentsWithin24Hours([...fetchedItems, ...recentLocal]);
-              if (!state.hasCompletedInitialSync && combined.length > MAX_TREE_ORNAMENTS) {
-                combined.slice(MAX_TREE_ORNAMENTS).forEach(oldIt => { state.deletedIds[oldIt.id] = true; });
-                combined = combined.slice(0, MAX_TREE_ORNAMENTS);
-              }
-              const newlyArrived = combined.filter(o => !prevIds.has(o.id));
-              state.ornaments = combined;
-              saveStateToStorage();
-              const nextTreeSig = computeTreeRenderSignature();
-              const nextMarqueeSig = computeMarqueeSignature();
-              if (!state.isDraggingOrnament && (newlyArrived.length > 0 || nextTreeSig !== state.lastTreeSignature)) {
-                renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
-              }
-              if (nextMarqueeSig !== state.lastMarqueeSignature) {
-                renderMarqueeContent();
-              }
-              renderManageMessagesList();
-              if (state.hasCompletedInitialSync && newlyArrived.length > 0 && !state.isPureQrScanMode) {
-                playBellChimeSound();
-                showToast(`🔔 新吊飾登場：${newlyArrived[0].author} 掛上了「${getOrnamentName(newlyArrived[0].ornamentId)}」！`);
-              maybeTriggerRandomSantaEasterEgg(newlyArrived[0].author, newlyArrived[0].id);
-              }
-              state.hasCompletedInitialSync = true;
-              enforceMax30OrnamentsWithMeteor();
-              if (statusBadge) statusBadge.textContent = `✅ 已連線 (${state.ornaments.length} 則 24h 內留言)`;
-              if (showNotification) {
-                showToast(`📊 已同步 24 小時內的裝飾與留言（共 ${state.ornaments.length} 則）！`);
-              }
+              resolve(fetchedItems);
+              return;
             }
           } catch (e) {}
-          resolve();
+          resolve(null);
         };
 
         script.onerror = () => {
           cleanup();
-          resolve();
+          resolve(null);
         };
         script.src = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json;responseHandler:${cbName}&sheet=Messages&t=${Date.now()}`;
         document.body.appendChild(script);
       });
+    }
+
+    async function fetchItemsViaGasEndpoint(gasUrl) {
+      if (!gasUrl || !gasUrl.startsWith('https://script.google.com/')) return null;
+      try {
+        const gasEndpoint = gasUrl + (gasUrl.includes('?') ? '&' : '?') + 'format=json&t=' + Date.now();
+        const res = await fetch(gasEndpoint);
+        const data = await res.json();
+        if (data && Array.isArray(data.items)) {
+          if (data.scriptUrl && !state.googleScriptUrl) {
+            state.googleScriptUrl = normalizePublicUrl(data.scriptUrl);
+            renderQrCode();
+          }
+          return data.items;
+        }
+      } catch (err) {}
+      return null;
+    }
+
+    async function fetchOrnamentsFromGoogleSheet(showNotification = false) {
+      const statusBadge = document.getElementById('gsheetSyncStatusBadge');
+      const gasUrl = (state.googleScriptUrl || '').trim();
+      const sheetId = extractGoogleSheetId(state.googleSheetUrl);
+      if (!gasUrl && !sheetId) return;
+
+      if (statusBadge) statusBadge.textContent = '🔄 Google Sheet 同步中...';
+
+      // Fetch from BOTH GAS and direct Gviz JSONP in parallel so 96h retention & >30 overflow mini-Santas
+      // work seamlessly right away even if the live GAS deployment hasn't been re-deployed yet!
+      const [gasItems, gvizItems] = await Promise.all([
+        fetchItemsViaGasEndpoint(gasUrl),
+        fetchItemsViaGvizJsonp(sheetId)
+      ]);
+
+      const mergedRaw = [
+        ...(Array.isArray(gasItems) ? gasItems : []),
+        ...(Array.isArray(gvizItems) ? gvizItems : [])
+      ];
+
+      if (!Array.isArray(gasItems) && !Array.isArray(gvizItems)) {
+        if (statusBadge) statusBadge.textContent = '⚠️ 暫時無法連線 Google Sheet';
+        return;
+      }
+
+      const prevAllIds = new Set(getAllActiveBlessings().map(o => o.id));
+      const prevTreeIds = new Set((state.ornaments || []).map(o => o.id));
+      const recentLocal = getAllActiveBlessings().filter(o => (Date.now() - (o.createdAtMs || 0)) < 15000);
+
+      const allValid96h = filterOrnamentsWithin24Hours([...mergedRaw, ...recentLocal]);
+      const nextTree = allValid96h.slice(0, MAX_TREE_ORNAMENTS);
+      const nextMiniSantas = allValid96h.slice(MAX_TREE_ORNAMENTS);
+
+      const newlyArrived = nextTree.filter(o => !prevAllIds.has(o.id));
+      const newlyBumpedToSanta = state.hasCompletedInitialSync
+        ? nextMiniSantas.filter(s => prevTreeIds.has(s.id))
+        : [];
+
+      const prevSantaSig = (state.miniSantas || []).map(s => s.id).join(',');
+      const nextSantaSig = nextMiniSantas.map(s => s.id).join(',');
+
+      state.ornaments = nextTree;
+      if (newlyBumpedToSanta.length > 0 && !state.isPureQrScanMode) {
+        const bumpedIds = new Set(newlyBumpedToSanta.map(s => s.id));
+        state.miniSantas = nextMiniSantas.filter(s => !bumpedIds.has(s.id));
+        newlyBumpedToSanta.forEach((bumpedItem, idx) => {
+          const props = ensureMiniSantaProps(bumpedItem.id, state.miniSantas.length + idx);
+          bumpedItem.snowX = props.snowX;
+          bumpedItem.snowY = props.snowY;
+          bumpedItem.santaPose = props.pose;
+          setTimeout(() => {
+            showToast(`🎅 樹上掛飾已滿 ${MAX_TREE_ORNAMENTS} 個，「${bumpedItem.author}」的吊飾化作小小聖誕老人到雪地${MINI_SANTA_POSE_LABELS[props.pose] || '陪伴大家'}！`);
+            animateOrnamentDownToMiniSanta(bumpedItem.x, bumpedItem.y, props.snowX, props.snowY, () => {
+              if (!state.miniSantas.some(s => s.id === bumpedItem.id)) {
+                state.miniSantas.unshift(bumpedItem);
+                state.miniSantas.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+              }
+              saveStateToStorage();
+              renderMiniSantas(new Set([bumpedItem.id]));
+              renderMarqueeContent();
+              renderManageMessagesList();
+            });
+          }, 260 + idx * 360);
+        });
+      } else {
+        state.miniSantas = nextMiniSantas;
+      }
+
+      saveStateToStorage();
+
+      const nextTreeSig = computeTreeRenderSignature();
+      const nextMarqueeSig = computeMarqueeSignature();
+      if (!state.isDraggingOrnament && (newlyArrived.length > 0 || nextTreeSig !== state.lastTreeSignature)) {
+        renderTreeOrnaments(newlyArrived.length > 0 ? newlyArrived[0].id : null);
+      }
+      if (nextSantaSig !== prevSantaSig || !state.hasCompletedInitialSync) {
+        renderMiniSantas();
+      }
+      if (nextMarqueeSig !== state.lastMarqueeSignature) {
+        renderMarqueeContent();
+      }
+      renderManageMessagesList();
+
+      if (state.hasCompletedInitialSync && newlyArrived.length > 0 && !state.isPureQrScanMode) {
+        playBellChimeSound();
+        showToast(`🔔 新吊飾登場：${newlyArrived[0].author} 掛上了「${getOrnamentName(newlyArrived[0].ornamentId)}」！`);
+        maybeTriggerRandomSantaEasterEgg(newlyArrived[0].author, newlyArrived[0].id);
+      }
+
+      state.hasCompletedInitialSync = true;
+      const totalActive = state.ornaments.length + state.miniSantas.length;
+      const santaSuffix = state.miniSantas.length > 0 ? `，含 ${state.miniSantas.length} 隻雪地小聖誕老人` : '';
+      if (statusBadge) statusBadge.textContent = `✅ 已同步 (${totalActive} 則 96h 內留言${santaSuffix})`;
+      if (showNotification) {
+        showToast(`📊 已同步 96 小時內的裝飾與留言（共 ${totalActive} 則${santaSuffix}）！`);
+      }
     }
 
     function getOrnamentSvg(ornamentId) {
@@ -3860,11 +4479,14 @@
     }
 
     function transformOrnamentToMeteor(itemId) {
-      const item = state.ornaments.find(o => o.id === itemId);
-      if (!item || state.departingIds[itemId]) return;
+      const found = findBlessingById(itemId);
+      if (!found || !found.item || state.departingIds[itemId]) return;
+      const { item, isMiniSanta, isDemo } = found;
       state.departingIds[itemId] = true;
-      // Record in deletedIds (hidden on screen) so it stays hidden on display, while keeping the row in Google Sheet intact!
-      state.deletedIds[itemId] = true;
+      if (!isDemo) {
+        // Record in deletedIds (hidden on screen) so it stays hidden on display, while keeping the row in Google Sheet intact!
+        state.deletedIds[itemId] = true;
+      }
 
       // Play dreamy celestial harp + soft breeze soundscape
       playMeteorWhooshSound();
@@ -3873,20 +4495,28 @@
         closeOrnamentPopover();
       }
 
-      // 1. Gently glow & dissolve the ornament on the tree into starlight (1.45s)
-      const nodeEl = document.querySelector(`.ornament-node[data-id="${itemId}"]`);
+      // 1. Gently glow & dissolve the ornament (or mini-Santa) into starlight (1.45s)
+      const selector = isMiniSanta ? `.mini-santa-node[data-id="${itemId}"]` : `.ornament-node[data-id="${itemId}"]`;
+      const nodeEl = document.querySelector(selector);
       if (nodeEl) {
         nodeEl.classList.add('departing-meteor');
       }
 
+      const originX = isMiniSanta
+        ? (typeof item.snowX === 'number' ? item.snowX : 50)
+        : (typeof item.x === 'number' ? item.x : 50);
+      const originY = isMiniSanta
+        ? (typeof item.snowY === 'number' ? item.snowY : 82)
+        : (typeof item.y === 'number' ? item.y : 38);
+
       // 2. Launch the slow, dreamy shooting star gracefully arcing across the night sky
       launchDreamyShootingStar({
-        originXPct: typeof item.x === 'number' ? item.x : 50,
-        originYPct: typeof item.y === 'number' ? item.y : 38,
+        originXPct: originX,
+        originYPct: originY,
         glideDur: 5.2,
         bannerHtml: `
           <div class="px-4 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-amber-300/60 shadow-[0_0_28px_rgba(253,224,71,0.45)] flex items-center gap-2 whitespace-nowrap">
-            <span class="text-sm">🌠</span>
+            <span class="text-sm">${isMiniSanta ? '🎅🌠' : '🌠'}</span>
             <span class="text-[11px] sm:text-xs font-bold text-amber-100 tracking-wide">
               ${escapeHtml(item.author)}：「${escapeHtml(item.message)}」化作流星緩緩劃過夜空 ✨
             </span>
@@ -3894,12 +4524,20 @@
         `
       });
 
-      // 3. Remove ornament from tree and marquee smoothly after starlight lift-off completes
+      // 3. Remove ornament / mini-Santa smoothly after starlight lift-off completes
       setTimeout(() => {
+        if (isDemo) {
+          demoPreviewMiniSantas = demoPreviewMiniSantas.filter(o => o.id !== itemId);
+          delete state.departingIds[itemId];
+          renderMiniSantas();
+          return;
+        }
         state.ornaments = state.ornaments.filter(o => o.id !== itemId);
+        state.miniSantas = (state.miniSantas || []).filter(o => o.id !== itemId);
         delete state.departingIds[itemId];
         saveStateToStorage();
         renderTreeOrnaments();
+        renderMiniSantas();
         renderMarqueeContent();
         renderManageMessagesList();
       }, 1420);
@@ -3962,14 +4600,10 @@
     // =========================================================================
     function renderTreeOrnaments(newlyAddedId = null) {
       const layer = document.getElementById('ornamentsLayer');
-      const badge = document.getElementById('ornamentCountBadge');
       if (!layer) return;
 
       state.lastTreeSignature = computeTreeRenderSignature();
-
-      if (badge) {
-        badge.textContent = `${ Math.min(state.ornaments.length, MAX_TREE_ORNAMENTS) } / ${MAX_TREE_ORNAMENTS} 個吊飾`;
-      }
+      updateOrnamentCountBadge();
 
       layer.innerHTML = '';
 
@@ -4100,10 +4734,11 @@
     let popoverAutoCloseTimer = null;
 
     function openOrnamentPopover(itemId) {
-      const item = state.ornaments.find(o => o.id === itemId);
+      const found = findBlessingById(itemId);
       const popover = document.getElementById('ornamentDetailPopover');
       const stage = document.getElementById('treeStageContainer');
-      if (!item || !popover || !stage) return;
+      if (!found || !found.item || !popover || !stage) return;
+      const { item, isMiniSanta } = found;
 
       if (popoverAutoCloseTimer) {
         clearTimeout(popoverAutoCloseTimer);
@@ -4112,24 +4747,32 @@
 
       state.activePopoverId = itemId;
       document.getElementById('popoverOrnamentIcon').innerHTML = getOrnamentSvg(item.ornamentId);
-      document.getElementById('popoverAuthorName').textContent = item.author;
-      document.getElementById('popoverTimestamp').textContent = `${getOrnamentName(item.ornamentId)} ・ ${item.createdAt || '剛剛'}`;
+      document.getElementById('popoverAuthorName').textContent = isMiniSanta ? `🎅 ${item.author}` : item.author;
+      const poseNote = isMiniSanta
+        ? `雪地小聖誕老人（${MINI_SANTA_POSE_LABELS[item.santaPose] || '陪伴中'}）`
+        : getOrnamentName(item.ornamentId);
+      document.getElementById('popoverTimestamp').textContent = `${poseNote} ・ ${item.createdAt || '剛剛'}`;
       document.getElementById('popoverMessageText').textContent = item.message;
       const expireEl = document.getElementById('popoverExpireCountdown');
       if (expireEl) {
         expireEl.textContent = `⏳ 距離化作流星還剩：${formatRemaining48h(item)}`;
       }
 
-      // Position popover safely near ornament
-      const leftPct = Math.min(Math.max(item.x, 20), 75);
-      const topPct = Math.min(Math.max(item.y, 15), 65);
+      // Position popover safely near ornament or above mini-Santa
+      const anchorX = isMiniSanta ? (item.snowX || 50) : item.x;
+      const anchorY = isMiniSanta ? Math.max(48, (item.snowY || 82) - 24) : item.y;
+      const leftPct = Math.min(Math.max(anchorX, 20), 78);
+      const topPct = Math.min(Math.max(anchorY, 15), 62);
       popover.style.left = `${leftPct}%`;
       popover.style.top = `${topPct}%`;
       popover.style.transform = 'translate(-50%, -10%)';
       popover.classList.remove('hidden');
 
-      // Highlight ornament node
+      // Highlight ornament or mini-Santa node
       document.querySelectorAll('.ornament-node').forEach(el => {
+        el.classList.toggle('highlighted', el.dataset.id === itemId);
+      });
+      document.querySelectorAll('.mini-santa-node').forEach(el => {
         el.classList.toggle('highlighted', el.dataset.id === itemId);
       });
 
@@ -4148,6 +4791,7 @@
       const popover = document.getElementById('ornamentDetailPopover');
       if (popover) popover.classList.add('hidden');
       document.querySelectorAll('.ornament-node').forEach(el => el.classList.remove('highlighted'));
+      document.querySelectorAll('.mini-santa-node').forEach(el => el.classList.remove('highlighted'));
     }
 
     // =========================================================================
@@ -4163,14 +4807,16 @@
     }
 
     function computeMarqueeSignature() {
-      return `${state.marqueeMode}::` + state.ornaments.map(o =>
-        `${o.id}|${o.ornamentId}|${o.author}|${o.message}|${o.theme}|${isOrnamentEasterEggGlowing(o.id) ? 1 : 0}`
+      const miniSantaIdSet = new Set((state.miniSantas || []).map(s => s.id));
+      return `${state.marqueeMode}::` + getAllActiveBlessings().map(o =>
+        `${o.id}|${o.ornamentId}|${o.author}|${o.message}|${o.theme}|${miniSantaIdSet.has(o.id) ? 1 : 0}|${isOrnamentEasterEggGlowing(o.id) ? 1 : 0}`
       ).join(';;');
     }
 
     function buildMarqueeItemHtml(item) {
       const theme = BADGE_THEMES[item.theme] || BADGE_THEMES.amber;
       const isLuckyGlow = isOrnamentEasterEggGlowing(item.id);
+      const isMiniSanta = (state.miniSantas || []).some(s => s.id === item.id);
       return `
         <div
           data-ornament-id="${item.id}"
@@ -4182,8 +4828,9 @@
           <div class="max-w-sm sm:max-w-xl">
             <div class="flex items-center gap-2">
               ${isLuckyGlow ? '<span class="px-1.5 py-0.2 rounded-full bg-yellow-300 text-slate-950 text-[10px] font-black shadow">🎅彩蛋發光1分鐘</span>' : ''}
+              ${isMiniSanta ? '<span class="px-1.5 py-0.2 rounded-full bg-red-600/80 text-amber-100 border border-amber-300/50 text-[10px] font-bold shadow">🎅雪地小聖誕老人</span>' : ''}
               <span class="text-xs font-extrabold ${isLuckyGlow ? 'text-yellow-200' : theme.name}">${escapeHtml(item.author)}</span>
-              <span class="text-[10px] text-slate-200/90">掛上了 ${getOrnamentName(item.ornamentId, item)}</span>
+              <span class="text-[10px] text-slate-200/90">${isMiniSanta ? '化作小聖誕老人陪伴中' : `掛上了 ${getOrnamentName(item.ornamentId, item)}`}</span>
               <span class="marquee-ttl-badge text-[10px] px-1.5 py-0.2 rounded bg-slate-900/70 text-sky-200 border border-sky-400/30" data-ttl-id="${item.id}">⏳ ${formatShortRemaining24h(item)}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold ${isLuckyGlow ? 'text-white' : theme.text} truncate mt-0.5">
@@ -4201,12 +4848,13 @@
       const countBadge = document.getElementById('marqueeCountBadge');
       if (!trackPrimary || !continuousWrapper || !spotlightWrapper) return;
 
+      const allBlessings = getAllActiveBlessings();
       state.lastMarqueeSignature = computeMarqueeSignature();
       if (countBadge) {
-        countBadge.textContent = `${state.ornaments.length} 則輪播`;
+        countBadge.textContent = `${allBlessings.length} 則輪播`;
       }
 
-      if (state.ornaments.length === 0) {
+      if (allBlessings.length === 0) {
         state.marqueeInitialized = false;
         state.marqueeOffset = 0;
         const emptyHtml = `
@@ -4227,8 +4875,8 @@
         continuousWrapper.classList.remove('hidden');
         spotlightWrapper.classList.add('hidden');
 
-        // Build one complete cycle containing ALL ornaments on the tree with exact trailing gap
-        const cardsHtml = state.ornaments.map(buildMarqueeItemHtml).join('');
+        // Build one complete cycle containing ALL active 96h blessings (tree ornaments + bottom mini-Santas)
+        const cardsHtml = allBlessings.map(buildMarqueeItemHtml).join('');
         const oneCycleHtml = `<div class="marquee-cycle-set flex items-center gap-3 shrink-0 pr-3">${cardsHtml}</div>`;
 
         // Measure 1 cycle width first so we can repeat enough copies to seamlessly fill any screen width
@@ -4261,11 +4909,13 @@
 
     function renderSpotlightCard(slideDir = 'right') {
       const container = document.getElementById('spotlightCardContainer');
-      if (!container || state.ornaments.length === 0) return;
+      const allBlessings = getAllActiveBlessings();
+      if (!container || allBlessings.length === 0) return;
 
-      state.spotlightIndex = (state.spotlightIndex + state.ornaments.length) % state.ornaments.length;
-      const item = state.ornaments[state.spotlightIndex];
+      state.spotlightIndex = (state.spotlightIndex + allBlessings.length) % allBlessings.length;
+      const item = allBlessings[state.spotlightIndex];
       const theme = BADGE_THEMES[item.theme] || BADGE_THEMES.amber;
+      const isMiniSanta = (state.miniSantas || []).some(s => s.id === item.id);
 
       container.innerHTML = `
         <div
@@ -4276,13 +4926,13 @@
             <div class="w-11 h-11 shrink-0">${getOrnamentSvg(item.ornamentId)}</div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-black ${theme.name}">${escapeHtml(item.author)}</span>
-                <span class="text-[11px] text-slate-300">・ 第 ${state.spotlightIndex + 1} / ${state.ornaments.length} 則祝福</span>
+                <span class="text-xs sm:text-sm font-black ${theme.name}">${isMiniSanta ? '🎅 ' : ''}${escapeHtml(item.author)}</span>
+                <span class="text-[11px] text-slate-300">・ 第 ${state.spotlightIndex + 1} / ${allBlessings.length} 則祝福</span>
               </div>
               <p class="text-sm sm:text-base font-bold ${theme.text} truncate mt-0.5">「${escapeHtml(item.message)}」</p>
             </div>
           </div>
-          <span class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-slate-900/70 text-amber-300 shrink-0">點擊點亮吊飾 ✨</span>
+          <span class="hidden sm:inline-block text-[11px] px-2.5 py-1 rounded-full bg-slate-900/70 text-amber-300 shrink-0">${isMiniSanta ? '點擊看小聖誕老人 🎅' : '點擊點亮吊飾 ✨'}</span>
         </div>
       `;
     }
@@ -4304,7 +4954,7 @@
           track &&
           viewport &&
           state.marqueeMode !== 'spotlight' &&
-          state.ornaments.length > 0 &&
+          getAllActiveBlessings().length > 0 &&
           !state.marqueeHoverPaused &&
           !state.marqueePaused
         ) {
@@ -4432,17 +5082,24 @@
       const listEl = document.getElementById('manageMessagesList');
       if (!listEl) return;
 
-      if (state.ornaments.length === 0) {
+      const allItems = getAllActiveBlessings();
+      if (allItems.length === 0) {
         listEl.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">目前尚無吊飾與留言</div>`;
         return;
       }
 
-      listEl.innerHTML = state.ornaments.map((item) => `
+      const miniSantaIdSet = new Set((state.miniSantas || []).map(s => s.id));
+      listEl.innerHTML = allItems.map((item) => {
+        const isMiniSanta = miniSantaIdSet.has(item.id);
+        const locationTag = isMiniSanta
+          ? `<span class="px-1.5 py-0.2 rounded bg-red-600/35 text-amber-200 border border-red-400/40 text-[10px]">🎅 雪地小聖誕老人</span>`
+          : `(${item.x}%, ${item.y}%)`;
+        return `
         <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-8 h-8 shrink-0">${getOrnamentSvg(item.ornamentId)}</div>
             <div class="min-w-0">
-              <div class="text-xs font-bold text-amber-200">${escapeHtml(item.author)} <span class="text-[10px] text-slate-400">(${item.x}%, ${item.y}%) ・ ⏳ 剩餘 ${formatRemaining48h(item)}</span></div>
+              <div class="text-xs font-bold text-amber-200 flex flex-wrap items-center gap-1">${escapeHtml(item.author)} <span class="text-[10px] text-slate-400">${locationTag} ・ ⏳ 剩餘 ${formatRemaining48h(item)}</span></div>
               <p class="text-xs text-slate-300 truncate">${escapeHtml(item.message)}</p>
             </div>
           </div>
@@ -4454,7 +5111,8 @@
             刪除
           </button>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // =========================================================================
@@ -4464,7 +5122,7 @@
       const sClose = '<' + '/script>';
       const stClose = '<' + '/style>';
       return [
-        "const TTL_24H_MS = 24 * 60 * 60 * 1000;",
+        "const TTL_96H_MS = 96 * 60 * 60 * 1000;",
         "const MAX_MSG_LEN = 30;",
         "",
         "function getSheet() {",
@@ -4491,7 +5149,7 @@
         "  } catch (e) {}",
         "}",
         "",
-        "function read24hItems(sheet) {",
+        "function read96hItems(sheet) {",
         "  const rows = sheet.getDataRange().getValues();",
         "  const now = Date.now();",
         "  const items = [];",
@@ -4503,12 +5161,12 @@
         "    const message = String(r[5] || '').trim();",
         "    if (!author && !message) continue;",
         "    const createdAtMs = Number(r[2]) || (r[1] ? new Date(r[1]).getTime() : 0);",
-        "    if (!createdAtMs || (now - createdAtMs) > TTL_24H_MS) continue;",
+        "    if (!createdAtMs || (now - createdAtMs) > TTL_96H_MS) continue;",
         "    items.push({",
         "      id: id,",
         "      createdAtIso: String(r[1] || ''),",
         "      createdAtMs: createdAtMs,",
-        "      expiresAtMs: Number(r[3]) || (createdAtMs + TTL_24H_MS),",
+        "      expiresAtMs: createdAtMs + TTL_96H_MS,",
         "      author: author.slice(0, 20),",
         "      message: message.slice(0, MAX_MSG_LEN),",
         "      ornamentId: String(r[6] || 'cathay-bear-captain'),",
@@ -4518,19 +5176,19 @@
         "    });",
         "  }",
         "  items.sort(function(a, b) { return b.createdAtMs - a.createdAtMs; });",
-        "  return items.slice(0, 30);",
+        "  return items.slice(0, 120);",
         "}",
         "",
         "function doGet(e) {",
         "  const params = (e && e.parameter) ? e.parameter : {};",
         "  if (params.format === 'jsonp' && params.callback) {",
         "    const sheet = getSheet();",
-        "    const payload = JSON.stringify({ status: 'ok', items: read24hItems(sheet) });",
+        "    const payload = JSON.stringify({ status: 'ok', items: read96hItems(sheet) });",
         "    return ContentService.createTextOutput(params.callback + '(' + payload + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);",
         "  }",
         "  if (params.format === 'json') {",
         "    const sheet = getSheet();",
-        "    const payload = JSON.stringify({ status: 'ok', items: read24hItems(sheet) });",
+        "    const payload = JSON.stringify({ status: 'ok', items: read96hItems(sheet) });",
         "    return ContentService.createTextOutput(payload).setMimeType(ContentService.MimeType.JSON);",
         "  }",
         "  return HtmlService.createHtmlOutput(getMobileFormHtml())",
@@ -4546,7 +5204,7 @@
         "    id: 'item-' + now,",
         "    createdAtIso: new Date(now).toISOString(),",
         "    createdAtMs: now,",
-        "    expiresAtMs: now + TTL_24H_MS,",
+        "    expiresAtMs: now + TTL_96H_MS,",
         "    author: String(payload.author || '匿名同事').slice(0, 20),",
         "    message: String(payload.message || '').slice(0, MAX_MSG_LEN),",
         "    ornamentId: String(payload.ornamentId || 'cathay-bear-captain'),",
@@ -4598,7 +5256,7 @@
         "  }",
         "  const now = Date.now();",
         "  const cMs = Number(it.createdAtMs) || now;",
-        "  sheet.appendRow([it.id || ('item-' + now), it.createdAtIso || new Date(cMs).toISOString(), cMs, it.expiresAtMs || (cMs + TTL_24H_MS), author, message, it.ornamentId || 'cathay-bear-captain', it.theme || 'amber', Number(it.x) || 50, Number(it.y) || 42]);",
+        "  sheet.appendRow([it.id || ('item-' + now), it.createdAtIso || new Date(cMs).toISOString(), cMs, cMs + TTL_96H_MS, author, message, it.ornamentId || 'cathay-bear-captain', it.theme || 'amber', Number(it.x) || 50, Number(it.y) || 42]);",
         "  return ContentService.createTextOutput(JSON.stringify({ status: 'saved' })).setMimeType(ContentService.MimeType.JSON);",
         "}",
         "",
@@ -6353,12 +7011,17 @@
 
       // 3. Rooftop Mysterious Visitor (first cameo ~30s after load, then random every ~1.2-2.6 mins)
       scheduleNextRooftopVisitor(30000);
+
+      // 4. Overflow Bottom-Snow Mini-Santas living pose cycle (stand / sit / sleep)
+      renderMiniSantas();
+      startMiniSantaLivingLoop();
     }
 
     // Spotlight auto-advance timer when in spotlight mode
     setInterval(() => {
-      if (!state.marqueePaused && state.marqueeMode === 'spotlight' && state.ornaments.length > 0) {
-        state.spotlightIndex = (state.spotlightIndex + 1) % state.ornaments.length;
+      const total = getAllActiveBlessings().length;
+      if (!state.marqueePaused && state.marqueeMode === 'spotlight' && total > 0) {
+        state.spotlightIndex = (state.spotlightIndex + 1) % total;
         renderSpotlightCard();
       }
     }, 3500);
@@ -6383,9 +7046,10 @@
       }
       renderQrCode();
       renderTreeOrnaments();
+      renderMiniSantas();
       renderMarqueeContent();
       startMarqueeLoop();
-      // Immediately fetch 24-hour ornaments & messages from Google Sheet on load, and poll every 10s
+      // Immediately fetch 96-hour ornaments & messages from Google Sheet on load, and poll every 10s
       fetchOrnamentsFromGoogleSheet(false);
       setInterval(() => {
         if (!state.isPureQrScanMode) {
@@ -6406,6 +7070,7 @@
         if (ev.key === STORAGE_KEY) {
           loadStateFromStorage();
           renderTreeOrnaments();
+          renderMiniSantas();
           renderMarqueeContent();
         }
       });
@@ -6448,7 +7113,7 @@
 
       function handleIncomingRemoteOrnament(item) {
         if (!item || !item.id) return;
-        if (state.ornaments.some(o => o.id === item.id)) return;
+        if (getAllActiveBlessings().some(o => o.id === item.id)) return;
         state.ornaments.unshift(item);
         saveStateToStorage();
         // Play festive Christmas bell chime when a new ornament arrives!
@@ -6464,8 +7129,8 @@
           showToast(`🔔 收到手機掃碼祝福：${item.author} 掛上了「${getOrnamentName(item.ornamentId)}」！`);
           maybeTriggerRandomSantaEasterEgg(item.author, item.id);
         }
-        // If total ornaments on tree exceed 30, transform the oldest one into a shooting star ("咻～")
-        enforceMax30OrnamentsWithMeteor();
+        // If total ornaments on tree exceed 30, transform the oldest excess into a living mini-Santa at bottom snow!
+        enforceMax30OrnamentsWithMeteor({ animate: true });
       }
 
       window.__pushOrnamentToBigScreen = function(newItem) {
@@ -6583,15 +7248,15 @@
           }
         }
 
-        // (B) Check if any ornament has reached its 24-hour lifespan -> transform into shooting star!
+        // (B) Check if any ornament or mini-Santa has reached its 96-hour lifespan -> transform into shooting star!
         if (state.activePopoverId) {
-          const activeItem = state.ornaments.find(o => o.id === state.activePopoverId);
+          const activeFound = findBlessingById(state.activePopoverId);
           const expireEl = document.getElementById('popoverExpireCountdown');
-          if (activeItem && expireEl) {
-            expireEl.textContent = `⏳ 距離化作流星還剩：${formatRemaining48h(activeItem)}`;
+          if (activeFound && activeFound.item && expireEl) {
+            expireEl.textContent = `⏳ 距離化作流星還剩：${formatRemaining48h(activeFound.item)}`;
           }
         }
-        state.ornaments.forEach((item) => {
+        getAllActiveBlessings().forEach((item) => {
           const exp = item.expiresAtMs || ((item.createdAtMs || now) + ORNAMENT_TTL_MS);
           const shortTtl = formatShortRemaining24h(item);
           const badgeEl = document.querySelector(`.ornament-ttl-badge[data-ttl-id="${item.id}"]`);
@@ -6772,13 +7437,13 @@
       window.addEventListener('resize', () => {
         if (marqueeResizeTimer) clearTimeout(marqueeResizeTimer);
         marqueeResizeTimer = setTimeout(() => {
-          if (state.ornaments.length > 0 && state.marqueeMode !== 'spotlight') {
+          if (getAllActiveBlessings().length > 0 && state.marqueeMode !== 'spotlight') {
             renderMarqueeContent({ resetPosition: false });
           }
         }, 200);
       });
 
-      // Close Popover or Delete Ornament from Popover
+      // Close Popover or Delete Ornament / Mini-Santa from Popover
       document.getElementById('closePopoverBtn').addEventListener('click', closeOrnamentPopover);
       document.getElementById('treeStageContainer').addEventListener('click', (e) => {
         if (e.target.id === 'ornamentsLayer' || e.target.id === 'treeStageContainer') {
@@ -6788,14 +7453,24 @@
       document.getElementById('deletePopoverOrnamentBtn').addEventListener('click', () => {
         if (!state.activePopoverId) return;
         const delId = state.activePopoverId;
+        const found = findBlessingById(delId);
+        if (found && found.isDemo) {
+          demoPreviewMiniSantas = demoPreviewMiniSantas.filter(o => o.id !== delId);
+          closeOrnamentPopover();
+          renderMiniSantas();
+          return;
+        }
         state.deletedIds[delId] = true;
         state.ornaments = state.ornaments.filter(o => o.id !== delId);
+        state.miniSantas = (state.miniSantas || []).filter(o => o.id !== delId);
         deleteOrnamentFromGoogleSheet(delId);
         closeOrnamentPopover();
         saveStateToStorage();
         renderTreeOrnaments();
+        renderMiniSantas();
         renderMarqueeContent();
-        showToast('已從聖誕樹與 Google Sheet 移除該吊飾');
+        renderManageMessagesList();
+        showToast('已從聖誕樹與 Google Sheet 移除該祝福');
       });
 
       // Mobile View: Ornament Catalog Selection Delegation
@@ -6889,12 +7564,13 @@
         });
       }
 
-      // Preview dreamy 24-hour expiration shooting star button (Non-destructive preview so colleagues' ornaments stay safe!)
+      // Preview dreamy 96-hour expiration shooting star button (Non-destructive preview so colleagues' ornaments stay safe!)
       document.getElementById('testMeteorEffectBtn').addEventListener('click', () => {
         switchView('display');
         playMeteorWhooshSound();
-        const sample = state.ornaments.length > 0
-          ? state.ornaments[state.ornaments.length - 1]
+        const allItems = getAllActiveBlessings();
+        const sample = allItems.length > 0
+          ? allItems[allItems.length - 1]
           : { author: '星願小精靈', message: '願所有祝福化作星光閃耀夜空✨', x: 48, y: 34 };
         showToast(`🌠 預覽夢幻流星效果（不刪除樹上任何吊飾）：「${sample.author}」的心願緩緩劃過夜空！`);
         launchDreamyShootingStar({
@@ -6912,29 +7588,32 @@
         });
       });
 
-      // 🎄 Preview Living Village Random Easter Eggs Button (Cycles Reindeer Guilt-Trip -> Walking Santa -> Rooftop Visitor -> Little Reindeer)
+      // 🎄 Preview Living Village Random Easter Eggs Button (Cycles Mini-Santas -> Reindeer Guilt-Trip -> Walking Santa -> Rooftop Visitor -> Little Reindeer)
       const previewVillageBtn = document.getElementById('previewVillageEasterEggBtn');
       if (previewVillageBtn) {
         previewVillageBtn.addEventListener('click', () => {
           switchView('display');
-          const step = villagePreviewCursor % 6;
+          const step = villagePreviewCursor % 7;
           villagePreviewCursor++;
           if (step === 0) {
+            triggerMiniSantasPreview();
+            showToast('🎅 彩蛋預覽：樹上超過 30 個掛飾時，多出的吊飾就會化作小小聖誕老人在螢幕底部雪地或坐、或站、或睡覺喔！（可點擊看留言）');
+          } else if (step === 1) {
             triggerReindeerGuiltTripPlea(true);
             showToast('🦌 彩蛋預覽：樹上吊飾不足 5 個時，小馴鹿每小時就會這樣哭哭情勒求掛吊飾！');
-          } else if (step === 1) {
+          } else if (step === 2) {
             isWalkingSantaActive = false;
             triggerWalkingSantaStroll();
             showToast('🎅 彩蛋預覽：聖誕老人提著禮物袋與暖光提燈出來散步囉！');
-          } else if (step === 2) {
+          } else if (step === 3) {
             triggerRooftopVisitor();
             showToast('🏠 彩蛋預覽：快看後方雪地小屋的屋頂，有神祕訪客正坐著賞星吹風！');
-          } else if (step === 3) {
+          } else if (step === 4) {
             livingReindeer.pose = 'sleep';
             livingReindeer.pleaText = '';
             renderLivingReindeerNode();
             showToast('🦌 彩蛋預覽：聖誕樹旁的小馴鹿蜷縮起來打瞌睡了（Zzz...）！');
-          } else if (step === 4) {
+          } else if (step === 5) {
             livingReindeer.pose = 'sit';
             livingReindeer.pleaText = '';
             renderLivingReindeerNode();
@@ -7088,7 +7767,7 @@
           if (mobileSec) mobileSec.scrollTop = 0;
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (err) {}
-        showToast('🎉 已成功送出吊飾與祝福！（將於現場大螢幕閃耀 24 小時）');
+        showToast('🎉 已成功送出吊飾與祝福！（將於現場大螢幕閃耀 96 小時）');
       });
 
       // Manage & Settings Modal
@@ -7198,9 +7877,11 @@
         const targetId = delBtn.getAttribute('data-delete-id');
         state.deletedIds[targetId] = true;
         state.ornaments = state.ornaments.filter(o => o.id !== targetId);
+        state.miniSantas = (state.miniSantas || []).filter(o => o.id !== targetId);
         deleteOrnamentFromGoogleSheet(targetId);
         saveStateToStorage();
         renderTreeOrnaments();
+        renderMiniSantas();
         renderMarqueeContent();
         renderManageMessagesList();
       });
@@ -7214,15 +7895,17 @@
       });
 
       document.getElementById('clearAllOrnamentsBtn').addEventListener('click', () => {
-        state.ornaments.forEach(o => { if (o && o.id) state.deletedIds[o.id] = true; });
+        getAllActiveBlessings().forEach(o => { if (o && o.id) state.deletedIds[o.id] = true; });
         state.ornaments = [];
+        state.miniSantas = [];
         clearAllOrnamentsInGoogleSheet();
         closeOrnamentPopover();
         saveStateToStorage();
         renderTreeOrnaments();
+        renderMiniSantas();
         renderMarqueeContent();
         renderManageMessagesList();
-        showToast('已清空樹上所有吊飾與跑馬燈留言');
+        showToast('已清空樹上所有吊飾、雪地小聖誕老人與跑馬燈留言');
       });
     });
   </script>
